@@ -7,6 +7,7 @@ interface Props {
 
 const { lang = "pl" } = Astro.props;
 const t = lang === "pl" ? videoData.pl : videoData.en;
+const items = t.items.filter((item) => item.src?.trim());
 ---
 
 <section class="section video-showcase">
@@ -18,7 +19,7 @@ const t = lang === "pl" ? videoData.pl : videoData.en;
     </div>
 
     <div class="video-showcase__grid">
-      {t.items.map((item) => (
+      {items.map((item) => (
         <article class="video-card reveal" data-parallax>
           <div class="video-card__badge">{item.badge}</div>
 
@@ -59,19 +60,23 @@ const t = lang === "pl" ? videoData.pl : videoData.en;
       };
 
       const showButton = () => {
-        if (video.paused || video.ended) {
+        if (video.paused || video.ended || video.error) {
           shell.classList.remove("is-playing");
         }
       };
 
-      playBtn.addEventListener("click", () => {
-        video.play();
-        hideButton();
+      playBtn.addEventListener("click", async () => {
+        try {
+          await video.play();
+        } catch {
+          showButton();
+        }
       });
 
-      video.addEventListener("play", hideButton);
+      video.addEventListener("playing", hideButton);
       video.addEventListener("pause", showButton);
       video.addEventListener("ended", showButton);
+      video.addEventListener("error", showButton);
     });
   })();
 </script>

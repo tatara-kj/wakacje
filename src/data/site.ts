@@ -15,6 +15,7 @@ export const navItemsPL = [
 export const navItemsEN = [
   { label: "Home", href: "/en" },
   { label: "Offers", href: "/en/oferta" },
+  { label: "For companies", href: "/en/dla-firm" },
   { label: "About", href: "/en/o-nas" },
   { label: "Gallery", href: "/en/galeria" },
   { label: "Registration", href: "/en/zapisy" },

@@ -32,7 +32,7 @@ const subtitle =
 
     <nav class="site-nav" aria-label={lang === "pl" ? "Główna nawigacja" : "Main navigation"}>
       {navItems.map((item) => (
-        <a href={item.href} class={currentPath === item.href ? "active" : ""}>
+        <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined} class={currentPath === item.href ? "active" : ""}>
           {item.label}
         </a>
       ))}
@@ -64,7 +64,7 @@ const subtitle =
     </div>
   </div>
 
-  <div class="site-mobile" id="mobileMenu">
+  <div class="site-mobile" id="mobileMenu" role="dialog" aria-modal="true" aria-label={lang === "pl" ? "Menu nawigacji" : "Navigation menu"} aria-hidden="true" inert>
     <div class="container">
       <div class="site-mobile__panel">
         <div class="site-mobile__top">
@@ -85,7 +85,7 @@ const subtitle =
 
         <nav class="site-mobile__nav">
           {navItems.map((item) => (
-            <a href={item.href}>{item.label}</a>
+            <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</a>
           ))}
         </nav>
 
@@ -102,6 +102,82 @@ const subtitle =
   </div>
 </header>
 
+<style>
+  /* Keep the header in one row despite the legacy global grid/padding rules. */
+  .site-header {
+    padding-bottom: 0 !important;
+  }
+
+  .site-header > .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: min(1440px, calc(100% - 40px)) !important;
+    max-width: 1440px !important;
+    min-height: 84px;
+    padding-block: 0 !important;
+  }
+
+  .site-brand {
+    flex: 0 0 180px;
+  }
+
+  .site-nav {
+    flex: 1;
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding-bottom: 0;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .site-actions {
+    flex: 0 0 auto;
+    gap: 10px;
+  }
+
+  .header-phone,
+  .header-cta {
+    margin-left: 0;
+    padding-inline: 12px;
+    font-size: 0.875rem;
+  }
+
+  .site-mobile > .container {
+    width: min(1440px, calc(100% - 28px)) !important;
+    max-width: 1440px !important;
+  }
+
+  .site-mobile__panel {
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+  }
+
+  @media (max-width: 1279px) {
+    .site-header > .site-header__inner {
+      width: calc(100% - 28px) !important;
+      min-height: 74px;
+      gap: 12px;
+    }
+
+    .site-brand {
+      flex: 1 1 auto;
+    }
+
+    .site-nav,
+    .header-phone,
+    .header-cta {
+      display: none;
+    }
+
+    .mobile-toggle {
+      display: inline-grid;
+      place-items: center;
+    }
+  }
+</style>
+
 <script is:inline>
   const header = document.getElementById("siteHeader");
   const toggle = document.getElementById("mobileMenuToggle");
@@ -116,15 +192,22 @@ const subtitle =
   function openMenu() {
     if (!menu || !toggle) return;
     menu.classList.add("is-open");
+    menu.inert = false;
+    menu.setAttribute("aria-hidden", "false");
     toggle.setAttribute("aria-expanded", "true");
     document.body.classList.add("nav-open");
+    closeBtn?.focus();
   }
 
-  function closeMenu() {
+  function closeMenu(restoreFocus = true) {
     if (!menu || !toggle) return;
+    const wasOpen = menu.classList.contains("is-open");
     menu.classList.remove("is-open");
+    menu.inert = true;
+    menu.setAttribute("aria-hidden", "true");
     toggle.setAttribute("aria-expanded", "false");
     document.body.classList.remove("nav-open");
+    if (wasOpen && restoreFocus) toggle.focus();
   }
 
   window.addEventListener("scroll", onScrollHeader, { passive: true });
@@ -135,13 +218,37 @@ const subtitle =
     else openMenu();
   });
 
-  closeBtn?.addEventListener("click", closeMenu);
+  closeBtn?.addEventListener("click", () => closeMenu());
+
+  menu?.querySelectorAll("a[href]").forEach((link) => {
+    link.addEventListener("click", () => closeMenu(false));
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (!menu?.classList.contains("is-open")) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeMenu();
+    } else if (event.key === "Tab") {
+      const focusable = Array.from(menu.querySelectorAll("a[href], button:not([disabled])"))
+        .filter((element) => element.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+  });
 
   menu?.addEventListener("click", (event) => {
     if (event.target === menu) closeMenu();
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 980) closeMenu();
+    if (window.innerWidth >= 1280) closeMenu();
   });
 </script>

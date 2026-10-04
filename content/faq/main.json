@@ -18,7 +18,7 @@
       },
       {
         "q": "Jaki jest wiek uczestników?",
-        "a": "Oferta jest przygotowana dla dzieci i młodzieży w wieku od 8 do 16 lat."
+        "a": "Wiek uczestników zależy od wybranego wyjazdu. Sprawdź przedział wieku w szczegółach oferty."
       },
       {
         "q": "Co zrobić, jeśli mam dodatkowe pytania?",
@@ -38,6 +38,10 @@
       {
         "q": "When are payment details sent?",
         "a": "Payment details are sent after registration and contact with the organizer."
+      },
+      {
+        "q": "What is the participants' age range?",
+        "a": "The age range depends on the selected trip. Check the age range in the offer details."
       }
     ]
   }

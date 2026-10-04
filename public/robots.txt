@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 
-Sitemap: https://[twoja-domena-do-uzupelnienia].pl/sitemap.xml
+Sitemap: https://www.mk-sport.pl/sitemap.xml

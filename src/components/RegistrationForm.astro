@@ -1,5 +1,6 @@
 ---
 import { offers } from "../data/offers";
+import { termLabel } from "../data/term-label";
 import registrationData from "../../content/registration/main.json";
 
 interface Props {
@@ -30,7 +31,7 @@ const formOffers = offers
           .filter((term) => term && term.start && term.end)
           .map((term) => ({
             value: `${term.start}_${term.end}`,
-            label: `${term.label || "Termin"} - ${formatDate(term.start)} - ${formatDate(term.end)}`,
+            label: `${termLabel(term.label || (lang === "pl" ? "Termin" : "Session"), lang)} - ${formatDate(term.start)} - ${formatDate(term.end)}`,
           }))
       : [],
   }));
@@ -56,6 +57,9 @@ const childBirthDateLabel =
       <div
         id="formSuccessBox"
         class="form-success-box"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
         style="display:none;"
         data-success={t.success}
         data-error={lang === "pl"
@@ -200,6 +204,7 @@ const childBirthDateLabel =
           <div class="form-field form-field--full">
             <button
               type="submit"
+              disabled
               class="btn btn-primary btn-block"
               data-sending={lang === "pl" ? "Wysylanie..." : "Sending..."}
             >
@@ -208,6 +213,12 @@ const childBirthDateLabel =
           </div>
         </div>
       </form>
+      <noscript>
+        <p class="card card-padding">
+          {lang === "pl" ? "Aby wysłać zgłoszenie online, włącz JavaScript w przeglądarce lub " : "To register online, enable JavaScript in your browser or "}
+          <a href={lang === "pl" ? "/kontakt" : "/en/kontakt"}>{lang === "pl" ? "skontaktuj się z nami" : "contact us"}</a>.
+        </p>
+      </noscript>
 
       <script type="application/json" id="mkRegistrationOffers" set:html={JSON.stringify(formOffers).replace(/</g, "\\u003c")} />
     </div>
@@ -372,7 +383,7 @@ const childBirthDateLabel =
       successBox.textContent = message;
       successBox.classList.toggle("is-error", type === "error");
       successBox.style.display = "block";
-      successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      successBox.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
     }
 
     campSelect.addEventListener("change", (event) => {
@@ -459,6 +470,8 @@ const childBirthDateLabel =
       campSelect.value = selectedSlug;
       renderTerms(selectedSlug);
     }
+    const readyButton = form?.querySelector('button[type="submit"]');
+    if (readyButton) readyButton.disabled = false;
   })();
 </script>
 

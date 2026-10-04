@@ -50,7 +50,7 @@ const t =
             data-counter={item.value}
             data-suffix={item.suffix}
           >
-            0{item.suffix}
+            {item.value}{item.suffix}
           </strong>
           <span class="stats-strip__label">{item.label}</span>
         </article>
@@ -60,7 +60,14 @@ const t =
 </section>
 
 <script is:inline>
+  (() => {
   const counters = document.querySelectorAll("[data-counter]");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    counters.forEach((counter) => {
+      counter.textContent = `${counter.getAttribute("data-counter") || "0"}${counter.getAttribute("data-suffix") || ""}`;
+    });
+    return;
+  }
 
   const animateCounter = (el) => {
     const target = Number(el.getAttribute("data-counter") || 0);
@@ -98,4 +105,5 @@ const t =
   );
 
   counters.forEach((counter) => statsObserver.observe(counter));
+  })();
 </script>

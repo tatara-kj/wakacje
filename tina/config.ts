@@ -622,6 +622,8 @@ export default defineConfig({
                     type: "string",
                     name: "src",
                     label: "Ścieżka do filmu, np. /images/ogolne/tiktok1.mp4",
+                    required: true,
+                    description: "Adres pliku wideo jest wymagany. Puste pole uniemożliwia odtwarzanie filmu.",
                   },
                 ],
               },
@@ -649,7 +651,7 @@ export default defineConfig({
                 fields: [
                   { type: "string", name: "badge", label: "Video label" },
                   { type: "image", name: "poster", label: "Poster image" },
-                  { type: "string", name: "src", label: "Video file path" },
+                  { type: "string", name: "src", label: "Video file path", required: true, description: "The video file URL is required for playback." },
                 ],
               },
             ],

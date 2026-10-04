@@ -20,6 +20,6 @@ const galleryFolders = Object.fromEntries([
     const details = Array.from(document.querySelectorAll("[data-gallery-details]"))
       .find((element) => element.getAttribute("data-gallery-details") === selectedFolder);
     if (details) details.open = true;
-    setTimeout(() => section.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+    setTimeout(() => section.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" }), 250);
   })();
 </script>

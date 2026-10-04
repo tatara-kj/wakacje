@@ -1,5 +1,6 @@
 ---
 import { offers } from "../data/offers";
+import { termLabel } from "../data/term-label";
 
 interface Props {
   lang?: "pl" | "en";
@@ -19,7 +20,7 @@ const allTerms = offers.flatMap((offer) =>
     slug: offer.slug,
     title: lang === "pl" ? offer.pl.title : offer.en.title,
     place: lang === "pl" ? offer.pl.place : offer.en.place,
-    label: term.label,
+    label: termLabel(term.label, lang),
     start: term.start,
     end: term.end,
     startDate: new Date(`${term.start}T00:00:00`),

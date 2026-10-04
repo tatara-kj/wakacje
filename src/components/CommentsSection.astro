@@ -8,36 +8,58 @@ interface Props {
 const { lang = "pl" } = Astro.props;
 const content = lang === "pl" ? reviewsData.pl : reviewsData.en;
 
-const getStars = (rating: number) => {
-  const safeRating = Math.max(1, Math.min(5, Number(rating) || 5));
-  return "★".repeat(safeRating);
+const originalPolishReviews = lang === "en" && reviewsData.en.items.length === 0;
+const items = originalPolishReviews ? reviewsData.pl.items : content.items;
+
+const getRating = (value: unknown) => {
+  const rating = Number(value);
+  return Number.isFinite(rating) && rating >= 1 && rating <= 5 ? rating : null;
 };
+
+const getStars = (rating: number) =>
+  Number.isInteger(rating) ? "★".repeat(rating) : `${rating}/5`;
 ---
 
-<section class="section reviews-section">
-  <div class="container">
-    <div class="section-head center reveal">
-      <div class="eyebrow">{content.eyebrow}</div>
-      <h2 class="section-title">{content.title}</h2>
-      <p class="section-lead">{content.lead}</p>
-    </div>
+{items.length > 0 && (
+  <section class="section reviews-section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="eyebrow">{content.eyebrow}</div>
+        <h2 class="section-title">{content.title}</h2>
+        <p class="section-lead">{content.lead}</p>
+        {originalPolishReviews && (
+          <p class="muted">Reviews are shown in their original Polish.</p>
+        )}
+      </div>
 
-    <div class="reviews-grid">
-      {content.items.map((item) => (
-        <article class="review-card reveal">
-          <div class="review-card__top">
-            <strong>{item.name}</strong>
-            <span class="review-card__stars" aria-label={`Ocena ${item.rating} na 5`}>
-              {getStars(item.rating)}
-            </span>
-          </div>
+      <div class="reviews-grid">
+        {items.map((item) => {
+          const rating = getRating(item.rating);
 
-          <p>{item.text}</p>
-        </article>
-      ))}
+          return (
+            <article class="review-card reveal">
+              <div class="review-card__top">
+                <strong>{item.name}</strong>
+                {rating !== null && (
+                  <span
+                    class="review-card__stars"
+                    aria-label={lang === "pl"
+                      ? `Ocena ${rating} na 5`
+                      : `Rating ${rating} out of 5`}
+                  >
+                    {getStars(rating)}
+                  </span>
+                )}
+              </div>
+
+              <p lang={originalPolishReviews ? "pl" : lang}>{item.text}</p>
+            </article>
+          );
+        })}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+)}
 
 <style>
   .reviews-section {

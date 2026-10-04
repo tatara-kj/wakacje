@@ -22,7 +22,15 @@ const {
 } = Astro.props;
 
 const pageTitle = title.includes("MK SPORT") ? title : `${title} | MK SPORT`;
-const pageUrl = Astro.url?.href ?? "https://example.com/[dane-do-uzupelnienia]";
+const siteUrl = Astro.site ?? new URL("https://www.mk-sport.pl");
+const pagePath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isNotFound = pagePath === "/404" || pagePath === "/404.html";
+const pageUrl = new URL(pagePath, siteUrl).href;
+const plPath = lang === "en" ? pagePath.replace(/^\/en(?=\/|$)/, "") || "/" : pagePath;
+const enPath = plPath === "/" ? "/en" : `/en${plPath}`;
+const plUrl = new URL(plPath, siteUrl).href;
+const enUrl = new URL(enPath, siteUrl).href;
+const socialImage = new URL("/images/ogolne/ess.jpeg", siteUrl).href;
 ---
 
 <!doctype html>
@@ -33,6 +41,16 @@ const pageUrl = Astro.url?.href ?? "https://example.com/[dane-do-uzupelnienia]";
 
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {isNotFound ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <>
+        <link rel="canonical" href={pageUrl} />
+        <link rel="alternate" hreflang="pl" href={plUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={plUrl} />
+      </>
+    )}
     <meta name="theme-color" content="#f5f8fc" />
     <meta name="format-detection" content="telephone=no" />
 
@@ -41,14 +59,16 @@ const pageUrl = Astro.url?.href ?? "https://example.com/[dane-do-uzupelnienia]";
     <meta property="og:description" content={description} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:site_name" content="MK SPORT" />
-    <meta property="og:image" content="/images/ogolne/ess.jpeg" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:locale" content={lang === "pl" ? "pl_PL" : "en_GB"} />
+    <meta property="og:locale:alternate" content={lang === "pl" ? "en_GB" : "pl_PL"} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/images/ogolne/ess.jpeg" />
+    <meta name="twitter:image" content={socialImage} />
 
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/images/logo/logo.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -62,7 +82,7 @@ const pageUrl = Astro.url?.href ?? "https://example.com/[dane-do-uzupelnienia]";
   </head>
 
   <body>
-    <div class="site-loader" id="siteLoader">
+    <div class="site-loader is-hidden" id="siteLoader" aria-hidden="true">
       <div class="site-loader__orb"></div>
       <div class="site-loader__logo">
         <img src="/images/logo/logo.png" alt="MK SPORT" />
@@ -87,19 +107,16 @@ const pageUrl = Astro.url?.href ?? "https://example.com/[dane-do-uzupelnienia]";
     {showStickyBar && <MobileStickyBar lang={lang} />}
 
     <script is:inline>
-      const loaderEl = document.getElementById("siteLoader");
-
-      window.addEventListener("load", () => {
-        setTimeout(() => {
-          loaderEl?.classList.add("is-hidden");
-        }, 550);
-      });
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const revealTargets = document.querySelectorAll(
   ".section-head, .hero-stage__panel, .hero-stage__aside, .offer-card, .offer-detail, .doc-card--clean, .social-real__card, .gallery-band, .contact-premium, .faq-item, .process-card, .home-bottom-banner, .about-premium__media, .about-premium__content, .cta-banner, .register-form-card, .register-info-card, .countdown-card, .testimonial-card, .stat-counter-card, .video-card, .page-hero"
 );
 
-      revealTargets.forEach((el) => el.setAttribute("data-reveal", ""));
+      revealTargets.forEach((el) => {
+        if (prefersReducedMotion) el.classList.add("is-visible");
+        else el.setAttribute("data-reveal", "");
+      });
 
       const revealFxObserver = new IntersectionObserver(
         (entries) => {
@@ -131,11 +148,11 @@ const revealTargets = document.querySelectorAll(
           scrollProgressEl.style.width = ratio + "%";
         }
 
-        if (heroParallaxImg) {
+        if (!prefersReducedMotion && heroParallaxImg) {
           heroParallaxImg.style.transform = `scale(1.05) translateY(${y * 0.04}px)`;
         }
 
-        parallaxTargets.forEach((el, index) => {
+        if (!prefersReducedMotion) parallaxTargets.forEach((el, index) => {
           const speed = 0.01 + index * 0.002;
           el.style.transform = `translateY(${y * speed}px)`;
         });
@@ -156,7 +173,7 @@ const revealTargets = document.querySelectorAll(
       }
 
       window.addEventListener("scroll", handleScrollEffects, { passive: true });
-      window.addEventListener("mousemove", handleMouseParallax, { passive: true });
+      if (!prefersReducedMotion) window.addEventListener("mousemove", handleMouseParallax, { passive: true });
 
       window.addEventListener("mouseleave", () => {
         floatTargets.forEach((el) => {
@@ -201,7 +218,9 @@ const revealTargets = document.querySelectorAll(
       );
 
       document.querySelectorAll(".stat-counter__value").forEach((el) => {
-        statCounterObserver.observe(el);
+        if (prefersReducedMotion) {
+          el.textContent = `${Number(el.dataset.counterTarget || 0)}${el.dataset.counterSuffix || ""}`;
+        } else statCounterObserver.observe(el);
       });
     </script>
   </body>

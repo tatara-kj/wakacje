@@ -4,15 +4,18 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import PageHero from "../../components/PageHero.astro";
 import { siteConfig } from "../../data/site";
+import contactData from "../../../content/contact/main.json";
+
+const contact = contactData.en;
 ---
 
 <MainLayout title="Contact" description="MK SPORT contact" lang="en">
   <Header lang="en" currentPath="/en/kontakt" />
 
   <PageHero
-    eyebrow="Contact"
-    title="Get in touch with the organizer"
-    lead="Parents should immediately know where to call, where to write and how to proceed to registration. No confusion and no searching through the whole website."
+    eyebrow={contact.pageEyebrow}
+    title={contact.pageTitle}
+    lead={contact.pageLead}
   />
 
   <section class="section">
@@ -20,62 +23,70 @@ import { siteConfig } from "../../data/site";
       <div class="contact-premium">
         <div class="contact-premium__main card">
           <div class="contact-premium__top">
-            <div class="eyebrow">MK SPORT</div>
-            <h2 class="section-title">Main contact details</h2>
-            <p class="section-lead">
-              The fastest way is phone or e-mail. For registration and trip details, parents can also go directly to the form.
-            </p>
+            <div class="eyebrow">{contact.mainEyebrow}</div>
+            <h2 class="section-title">{contact.mainTitle}</h2>
+            <p class="section-lead">{contact.mainLead}</p>
           </div>
 
           <div class="contact-premium__cards">
             <div class="contact-box card">
-              <strong>Phone</strong>
+              <strong>{contact.phoneLabel}</strong>
               <a href={`tel:${siteConfig.phoneRaw}`}>{siteConfig.phone}</a>
-              <span>Direct contact with the organizer</span>
+              <span>{contact.phoneText}</span>
             </div>
 
             <div class="contact-box card">
-              <strong>E-mail</strong>
+              <strong>{contact.emailLabel}</strong>
               <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-              <span>Messages and registrations from the website</span>
+              <span>{contact.emailText}</span>
             </div>
 
             <div class="contact-box card">
-              <strong>Contact person</strong>
+              <strong>{contact.ownerLabel}</strong>
               <span>{siteConfig.owner}</span>
-              <span>MK SPORT</span>
+              <span>{contact.ownerText}</span>
             </div>
           </div>
 
           <div class="contact-premium__actions">
-            <a href="/en/zapisy" class="btn btn-primary">Go to registration</a>
-            <a href={siteConfig.facebook} target="_blank" rel="noreferrer" class="btn btn-secondary">
-              Facebook
-            </a>
-            <a href={siteConfig.instagram} target="_blank" rel="noreferrer" class="btn btn-secondary">
-              Instagram
-            </a>
+            <a href="/en/zapisy" class="btn btn-primary">{contact.registrationButton}</a>
+
+            {siteConfig.facebook && (
+              <a href={siteConfig.facebook} target="_blank" rel="noreferrer" class="btn btn-secondary">
+                Facebook
+              </a>
+            )}
+
+            {siteConfig.instagram && (
+              <a href={siteConfig.instagram} target="_blank" rel="noreferrer" class="btn btn-secondary">
+                Instagram
+              </a>
+            )}
           </div>
         </div>
 
         <div class="contact-premium__side">
           <div class="card card-padding-lg contact-note">
-            <div class="eyebrow">For parents</div>
-            <h3>What happens after registration?</h3>
+            <div class="eyebrow">{contact.parentEyebrow}</div>
+            <h3>{contact.parentTitle}</h3>
+
             <ul class="list-check">
-              <li>the registration is sent directly to the organizer's e-mail</li>
-              <li>the parent receives further information after contact</li>
-              <li>payment details are sent after registration</li>
-              <li>documents can be downloaded without searching through messages</li>
+              {contact.parentItems.map((item) => (
+                <li>{item}</li>
+              ))}
             </ul>
           </div>
 
           <div class="card card-padding-lg contact-note">
-            <div class="eyebrow">Information</div>
-            <h3>Formal details</h3>
-            <p class="muted">
-              [address to complete]<br />
-              [full organizer data to complete]
+            <div class="eyebrow">{contact.infoEyebrow}</div>
+            <h3>{contact.infoTitle}</h3>
+
+            <p class="muted">{contact.infoText}</p>
+
+            <p class="muted contact-formal-data">
+              {siteConfig.phone}<br />
+              {siteConfig.email}<br />
+              {siteConfig.owner}
             </p>
           </div>
         </div>
@@ -84,4 +95,14 @@ import { siteConfig } from "../../data/site";
   </section>
 
   <Footer lang="en" />
+
+  <style>
+    .contact-formal-data {
+      margin-top: 18px;
+      font-weight: 800;
+      color: #173252;
+      line-height: 1.75;
+      word-break: break-word;
+    }
+  </style>
 </MainLayout>

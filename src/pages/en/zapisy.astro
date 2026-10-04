@@ -7,15 +7,18 @@ import RegistrationForm from "../../components/RegistrationForm.astro";
 import FAQSection from "../../components/FAQSection.astro";
 import ProcessSection from "../../components/ProcessSection.astro";
 import { siteConfig } from "../../data/site";
+import registrationData from "../../../content/registration/main.json";
+
+const registration = registrationData.en;
 ---
 
 <MainLayout title="Registration" description="MK SPORT registration form" lang="en">
   <Header lang="en" currentPath="/en/zapisy" />
 
   <PageHero
-    eyebrow="Registration"
-    title="Register your child for the trip"
-    lead="The form should be simple, fast and clear. A parent should instantly know what to do next."
+    eyebrow={registration.pageEyebrow}
+    title={registration.pageTitle}
+    lead={registration.pageLead}
   />
 
   <section class="section">
@@ -27,22 +30,20 @@ import { siteConfig } from "../../data/site";
 
         <div class="registration-premium__side">
           <div class="card card-padding-lg register-info-card">
-            <div class="eyebrow">How it works</div>
-            <h3>What happens after the form is sent?</h3>
+            <div class="eyebrow">{registration.sideProcessEyebrow}</div>
+            <h3>{registration.sideProcessTitle}</h3>
+
             <ul class="list-check">
-              <li>the registration is sent to: {siteConfig.email}</li>
-              <li>the organizer contacts the parent with further details</li>
-              <li>payment information is sent after registration</li>
-              <li>documents can be downloaded directly from the website</li>
+              {registration.sideProcessItems.map((item) => (
+                <li>{item}</li>
+              ))}
             </ul>
           </div>
 
           <div class="card card-padding-lg register-info-card">
-            <div class="eyebrow">Contact</div>
-            <h3>Questions before registration?</h3>
-            <p class="muted">
-              The fastest way is phone or e-mail contact.
-            </p>
+            <div class="eyebrow">{registration.sideContactEyebrow}</div>
+            <h3>{registration.sideContactTitle}</h3>
+            <p class="muted">{registration.sideContactText}</p>
 
             <div class="register-contact-list">
               <a href={`tel:${siteConfig.phoneRaw}`}>{siteConfig.phone}</a>
@@ -51,17 +52,14 @@ import { siteConfig } from "../../data/site";
             </div>
 
             <div style="margin-top:18px;">
-              <a href="/en/kontakt" class="btn btn-secondary">Go to contact</a>
+              <a href="/en/kontakt" class="btn btn-secondary">{registration.sideContactButton}</a>
             </div>
           </div>
 
           <div class="card card-padding-lg register-info-card">
-            <div class="eyebrow">Important</div>
-            <h3>Information for parents</h3>
-            <p class="muted">
-              Some data on the website is still temporary and will be updated,
-              but the contact form already works as the basis for the first contact.
-            </p>
+            <div class="eyebrow">{registration.sideImportantEyebrow}</div>
+            <h3>{registration.sideImportantTitle}</h3>
+            <p class="muted">{registration.sideImportantText}</p>
           </div>
         </div>
       </div>

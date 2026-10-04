@@ -1,0 +1,128 @@
+---
+import type { GallerySection } from "../data/gallery";
+interface Props { sections: GallerySection[]; lang: "pl" | "en" }
+const { sections, lang } = Astro.props;
+const pl = lang === "pl";
+---
+
+{sections.map((section) => (
+  <section class="section photo-section" id={`galeria-${section.folder}`} data-gallery-section={section.folder}>
+    <div class="container">
+      <header class="photo-intro card card-padding-lg">
+        <div class="eyebrow">{pl ? "Galeria" : "Gallery"}</div>
+        <h2 class="section-title">{section.title}</h2>
+        <p class="section-lead">{section.subtitle}</p>
+        <p class="photo-description">{section.description}</p>
+      </header>
+      <div class="photo-grid">
+        {section.images.slice(0, 8).map((image, index) => (
+          <button class="photo-card" type="button" data-photo-src={image.src} data-photo-group={section.folder}
+            data-photo-title={section.title} aria-label={`${pl ? "Powiększ zdjęcie" : "Enlarge photo"} ${index + 1} — ${section.title}`}>
+            <img src={image.src} width={image.width} height={image.height} alt={`${section.title} — ${pl ? "zdjęcie" : "photo"} ${index + 1}`} loading="lazy" decoding="async" />
+            <span class="photo-caption"><span>{section.title}</span><span aria-hidden="true">{String(index + 1).padStart(2, "0")} ↗</span></span>
+          </button>
+        ))}
+      </div>
+      {section.images.length > 8 && (
+        <details class="photo-more" data-gallery-details={section.folder}>
+          <summary>{pl ? "Pokaż pozostałe zdjęcia" : "Show more photos"} <span>({section.images.length - 8})</span></summary>
+          <div class="photo-grid">
+            {section.images.slice(8).map((image, index) => (
+              <button class="photo-card" type="button" data-photo-src={image.src} data-photo-group={section.folder}
+                data-photo-title={section.title} aria-label={`${pl ? "Powiększ zdjęcie" : "Enlarge photo"} ${index + 9} — ${section.title}`}>
+                <img src={image.src} width={image.width} height={image.height} alt={`${section.title} — ${pl ? "zdjęcie" : "photo"} ${index + 9}`} loading="lazy" decoding="async" />
+                <span class="photo-caption"><span>{section.title}</span><span aria-hidden="true">{String(index + 9).padStart(2, "0")} ↗</span></span>
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
+  </section>
+))}
+
+<dialog class="photo-dialog" aria-label={pl ? "Powiększone zdjęcie" : "Enlarged photo"}>
+  <div class="photo-dialog-toolbar">
+    <p class="photo-dialog-caption" aria-live="polite"></p>
+    <button type="button" data-photo-close aria-label={pl ? "Zamknij zdjęcie" : "Close photo"}>✕</button>
+  </div>
+  <img class="photo-dialog-image" alt="" />
+  <div class="photo-dialog-navigation">
+    <button type="button" data-photo-prev aria-label={pl ? "Poprzednie zdjęcie" : "Previous photo"}>← {pl ? "Poprzednie" : "Previous"}</button>
+    <span class="photo-dialog-counter"></span>
+    <button type="button" data-photo-next aria-label={pl ? "Następne zdjęcie" : "Next photo"}>{pl ? "Następne" : "Next"} →</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(".photo-dialog");
+  const image = dialog?.querySelector<HTMLImageElement>(".photo-dialog-image");
+  const caption = dialog?.querySelector<HTMLElement>(".photo-dialog-caption");
+  const counter = dialog?.querySelector<HTMLElement>(".photo-dialog-counter");
+  let photos: HTMLButtonElement[] = [];
+  let current = 0;
+  let opener: HTMLButtonElement | null = null;
+  const show = (index: number) => {
+    if (!image || !caption || !counter || !photos.length) return;
+    current = (index + photos.length) % photos.length;
+    const photo = photos[current];
+    image.src = photo.dataset.photoSrc!;
+    image.alt = photo.querySelector("img")?.alt || photo.dataset.photoTitle || "";
+    caption.textContent = photo.dataset.photoTitle || "";
+    counter.textContent = `${current + 1} / ${photos.length}`;
+  };
+  document.querySelectorAll<HTMLButtonElement>("[data-photo-src]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!dialog) return;
+      opener = button;
+      photos = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-photo-src]"))
+        .filter((photo) => photo.dataset.photoGroup === button.dataset.photoGroup);
+      show(photos.indexOf(button));
+      dialog.showModal();
+    });
+  });
+  dialog?.querySelector("[data-photo-close]")?.addEventListener("click", () => dialog.close());
+  dialog?.querySelector("[data-photo-prev]")?.addEventListener("click", () => show(current - 1));
+  dialog?.querySelector("[data-photo-next]")?.addEventListener("click", () => show(current + 1));
+  dialog?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      show(current + (event.key === "ArrowRight" ? 1 : -1));
+    }
+  });
+  dialog?.addEventListener("click", (event) => {
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog?.addEventListener("close", () => {
+    opener?.focus({ preventScroll: true });
+    image?.removeAttribute("src");
+  });
+</script>
+
+<style>
+  .photo-section { scroll-margin-top: 120px; }
+  .photo-intro { max-width: 980px; margin: 0 auto 28px; text-align: center; background: linear-gradient(135deg, #fff, #f5fafc); }
+  .photo-description { max-width: 760px; margin: 12px auto 0; color: #5d728a; line-height: 1.8; }
+  .photo-grid { columns: 3; column-gap: 20px; }
+  .photo-card { display: inline-block; width: 100%; margin: 0 0 20px; break-inside: avoid; padding: 7px; border: 1px solid rgba(16,44,76,.09); border-radius: 20px; background: #fff; color: #173252; box-shadow: 0 8px 24px rgba(16,39,68,.07); transition: border-color .2s, box-shadow .2s; }
+  .photo-card img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 14px; }
+  .photo-card:hover { border-color: #8cc6d1; box-shadow: 0 12px 30px rgba(16,39,68,.14); }
+  .photo-card:focus-visible, .photo-more summary:focus-visible, .photo-dialog button:focus-visible { outline: 3px solid #147e9a; outline-offset: 4px; }
+  .photo-caption { display: flex; justify-content: space-between; gap: 12px; padding: 10px 7px 4px; font-size: .8rem; font-weight: 700; text-align: left; }
+  .photo-caption span:last-child { color: #667a8e; }
+  .photo-more { margin-top: 6px; }
+  .photo-more summary { width: fit-content; margin: 0 auto 28px; padding: 14px 24px; border-radius: 999px; border: 1px solid #cbdde3; color: #173252; background: #fff; font-weight: 800; cursor: pointer; }
+  .photo-more summary span { color: #667a8e; font-weight: 600; }
+  .photo-dialog { width: min(94vw, 1200px); max-height: 94dvh; margin: auto; padding: 16px; border: 0; border-radius: 24px; background: #f5f8fc; color: #173252; box-shadow: 0 28px 90px rgba(0,0,0,.3); }
+  .photo-dialog::backdrop { background: rgba(6,18,35,.84); backdrop-filter: blur(6px); }
+  .photo-dialog-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+  .photo-dialog-caption { margin: 0; font-weight: 800; }
+  .photo-dialog-image { width: 100%; height: auto; max-height: calc(94dvh - 140px); object-fit: contain; border-radius: 10px; }
+  .photo-dialog-navigation { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; }
+  .photo-dialog button { min-height: 42px; min-width: 42px; padding: 8px 12px; border: 1px solid #d3dfe8; border-radius: 12px; background: #fff; color: #173252; font-weight: 700; }
+  .photo-dialog-counter { white-space: nowrap; font-size: .85rem; color: #5d728a; }
+  @media (max-width: 900px) { .photo-grid { columns: 2; column-gap: 14px; } .photo-card { margin-bottom: 14px; } }
+  @media (max-width: 520px) { .photo-grid { columns: 1; } .photo-dialog { padding: 12px; } .photo-dialog-navigation button { font-size: .8rem; padding: 8px; } }
+  @media (prefers-reduced-motion: reduce) { .photo-card { transition: none; } }
+</style>

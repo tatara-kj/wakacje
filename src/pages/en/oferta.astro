@@ -36,7 +36,7 @@ import OfferLegacyLinks from "../../components/OfferLegacyLinks.astro";
               </div>
 
               <h2 class="section-title">{content.title}</h2>
-              <p class="section-lead">{content.short}</p>
+              <p class="section-lead offer-detail__lead">{content.short}</p>
 
               <div class="offer-detail__facts">
                 <div class="offer-detail__fact">
@@ -99,4 +99,7 @@ import OfferLegacyLinks from "../../components/OfferLegacyLinks.astro";
 
   <OfferLegacyLinks />
   <Footer lang="en" />
+  <style>
+    .offer-detail__lead { white-space: pre-line; }
+  </style>
 </MainLayout>
