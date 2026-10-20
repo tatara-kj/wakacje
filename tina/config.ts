@@ -1,5 +1,6 @@
 import { defineConfig } from "tinacms";
 import { offerCollection } from "./offer-collection";
+import { campaignCollection, privacyCollection, trackingCollection } from "./campaign-collections";
 
 const branch =
   process.env.TINA_BRANCH ||
@@ -26,6 +27,9 @@ export default defineConfig({
 
   schema: {
     collections: [
+      campaignCollection,
+      privacyCollection,
+      trackingCollection,
       {
         name: "companiesPage",
         label: "12. DLA FIRM — kolonie dla pracowników",

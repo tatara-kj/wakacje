@@ -11,3 +11,9 @@ Na koniec włącz „Pokazuj ofertę na stronie” i kliknij Save. Jeśli oferta
 Możesz też kliknąć menu przy podobnej ofercie i Duplicate, żeby skopiować ją jako punkt wyjścia. Nadaj kopii inną nazwę i popraw jej dane. Kopiują się również pola angielskie, więc po zmianie ceny czy opisu popraw je albo wyczyść — puste pola korzystają z polskiej treści.
 
 Po Save daj stronie kilka minut na publikację i odśwież ją. Wersji angielskiej nie musisz uzupełniać od razu.
+
+Dorzuciłem też osobną podstronę zimowiska: https://www.mk-sport.pl/zimowisko-poronin-2027. Masz tam porównanie START i PRO, program, zdjęcia, opinie i krótki formularz prośby o telefon. Ceny i terminy bierze z Twoich ofert, więc nie musisz zmieniać ich drugi raz.
+
+W panelu doszły trzy zakładki: „13. PORONIN” do opisów i FAQ nowej strony, „14. PRYWATNOŚĆ” do polityki i danych firmy oraz „15. POMIAR” do kodów analityki. Jest już polityka prywatności, ustawienia cookies i osobna zgoda na Instagram. Formularz kontaktowy działa także wtedy, gdy ktoś nie zgodzi się na analitykę albo reklamy.
+
+Do uruchomienia statystyk potrzebne są jeszcze prawdziwe identyfikatory narzędzi z Twoich kont. Wpisujesz je w „15. POMIAR” i włączasz pomiar. Jeśli Sebastian korzysta z GTM, niech poda numer kontenera i ustawi w nim zdarzenia oraz warunki zgód. Nie przesyłaj haseł. O zaliczkę, rabaty i numer zgłoszenia wypoczynku trzeba jeszcze uzupełnić konkretne, potwierdzone informacje.

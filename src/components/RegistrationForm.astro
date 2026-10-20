@@ -2,6 +2,7 @@
 import { offers } from "../data/offers";
 import { termLabel } from "../data/term-label";
 import registrationData from "../../content/registration/main.json";
+import PrivacyNotice from "./PrivacyNotice.astro";
 
 interface Props {
   lang?: "pl" | "en";
@@ -75,6 +76,7 @@ const childBirthDateLabel =
         id="mkRegistrationForm"
         action={formAction}
         method="POST"
+        data-clarity-mask="true"
       >
         <input type="hidden" name="access_key" value={web3FormsAccessKey} />
         <input type="hidden" name="subject" value="Nowe zgloszenie MK SPORT" />
@@ -201,6 +203,8 @@ const childBirthDateLabel =
             </label>
           </div>
 
+          <div class="form-field form-field--full"><PrivacyNotice lang={lang} /><p class="muted">{lang === "pl" ? "Nie wpisuj w formularzu danych o zdrowiu dziecka ani numeru PESEL." : "Do not include health information or national identification numbers."}</p></div>
+
           <div class="form-field form-field--full">
             <button
               type="submit"
@@ -242,6 +246,10 @@ const childBirthDateLabel =
     const childBirthDateFormatted = document.getElementById("childBirthDateFormatted");
 
     const form = document.getElementById("mkRegistrationForm");
+    let formStarted = false;
+    form?.addEventListener("change", () => {
+      if (!formStarted) { window.mkTrack?.("form_start", { form_type: "registration" }); formStarted = true; }
+    });
     const successBox = document.getElementById("formSuccessBox");
 
     if (!campSelect || !termSelect) return;
@@ -442,6 +450,7 @@ const childBirthDateLabel =
           successBox?.getAttribute("data-success") ||
           "Dziekujemy, formularz zostal wyslany.";
 
+        window.mkTrack?.("lead_submit", { camp: campSelect.value, term: termSelect.value, form_type: "registration" });
         showMessage(successMessage, "success");
 
         form.reset();

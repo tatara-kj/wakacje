@@ -5,6 +5,7 @@ import Footer from "../../components/Footer.astro";
 import PageHero from "../../components/PageHero.astro";
 import { siteConfig } from "../../data/site";
 import contactData from "../../../content/contact/main.json";
+import privacy from "../../../content/privacy/main.json";
 
 const contact = contactData.en;
 ---
@@ -84,9 +85,9 @@ const contact = contactData.en;
             <p class="muted">{contact.infoText}</p>
 
             <p class="muted contact-formal-data">
-              {siteConfig.phone}<br />
-              {siteConfig.email}<br />
-              {siteConfig.owner}
+              {privacy.administrator}<br />
+              {privacy.address}<br />
+              NIP: {privacy.nip}<br />REGON: {privacy.regon}
             </p>
           </div>
         </div>

@@ -1,0 +1,25 @@
+---
+import config from "../../content/tracking/main.json";
+import { trackingIds } from "../data/tracking-utils";
+interface Props { lang?: "pl" | "en" }
+const { lang = "pl" } = Astro.props;
+const pl = lang === "pl";
+---
+<script type="application/json" id="mkTrackingConfig" set:html={JSON.stringify(trackingIds(config))} />
+<section id="cookieBanner" class="cookie-banner" aria-label={pl ? "Prywatność i cookies" : "Privacy and cookies"} hidden>
+  <div><strong>{pl ? "Twój wybór prywatności" : "Your privacy choices"}</strong><p>{pl ? "Możesz włączyć statystyki, pomiar reklam i treści z Instagrama. Formularze i podstawowe funkcje działają także bez tych zgód." : "You can enable analytics, advertising measurement and Instagram content. Forms and essential features work without these choices."} <a href={pl ? "/polityka-prywatnosci" : "/en/polityka-prywatnosci"}>{pl ? "Polityka prywatności" : "Privacy policy"}</a></p></div>
+  <div class="cookie-actions"><button type="button" data-consent-choice="none">{pl ? "Tylko niezbędne" : "Essential only"}</button><button type="button" data-cookie-settings>{pl ? "Dostosuj" : "Customize"}</button><button type="button" data-consent-choice="all">{pl ? "Zezwól na wszystkie" : "Allow all"}</button></div>
+</section>
+<dialog id="cookieSettings" class="cookie-dialog" aria-labelledby="cookieTitle">
+  <div class="cookie-heading"><h2 id="cookieTitle">{pl ? "Ustawienia prywatności" : "Privacy settings"}</h2><button type="button" data-consent-close aria-label={pl ? "Zamknij ustawienia" : "Close settings"}>✕</button></div>
+  <p>{pl ? "Zmień swój wybór w dowolnej chwili przez link w stopce. Preferencje zapisujemy na 180 dni." : "Change your choices at any time using the footer link. Preferences are saved for 180 days."}</p>
+  <label><input type="checkbox" checked disabled /> <span><strong>{pl ? "Niezbędne" : "Essential"}</strong><small>{pl ? "Zapamiętanie Twoich preferencji i obsługa podstawowych funkcji." : "Saving your preferences and providing essential features."}</small></span></label>
+  <label><input type="checkbox" name="functional" /> <span><strong>{pl ? "Treści zewnętrzne" : "External content"}</strong><small>{pl ? "Instagram przez Elfsight. Dostawca otrzymuje informacje o połączeniu." : "Instagram via Elfsight. The provider receives connection information."}</small></span></label>
+  <label><input type="checkbox" name="analytics" /> <span><strong>{pl ? "Analityczne" : "Analytics"}</strong><small>{pl ? "Statystyki i analiza korzystania ze strony, jeśli narzędzia są aktywne." : "Usage statistics and analysis, when the tools are enabled."}</small></span></label>
+  <label><input type="checkbox" name="marketing" /> <span><strong>{pl ? "Marketingowe" : "Marketing"}</strong><small>{pl ? "Pomiar reklam i remarketing, jeśli narzędzia są aktywne." : "Advertising measurement and remarketing, when the tools are enabled."}</small></span></label>
+  <div class="cookie-actions"><button type="button" data-consent-choice="none">{pl ? "Odrzuć opcjonalne" : "Reject optional"}</button><button type="button" data-consent-save>{pl ? "Zapisz wybór" : "Save choices"}</button></div>
+</dialog>
+<script>import { initializeConsent } from "../scripts/consent"; initializeConsent();</script>
+<style>
+  .cookie-banner[hidden]{display:none}.cookie-banner{position:fixed;z-index:10000;bottom:18px;left:18px;right:18px;max-width:1160px;margin:auto;padding:22px 26px;border:1px solid #d4e1e9;border-radius:22px;background:#fff;box-shadow:0 15px 70px #0b234044;color:#173252;display:flex;gap:24px;align-items:center;font-size:14px}.cookie-banner p{margin:6px 0 0;max-width:650px;line-height:1.6}.cookie-actions{display:flex;flex-wrap:wrap;gap:9px;flex-shrink:0}.cookie-actions button,.cookie-heading button{border:1px solid #a8bdc8;border-radius:12px;background:#fff;color:#173252;padding:11px 15px;min-height:44px;font-weight:700;cursor:pointer}.cookie-actions button:last-child{background:#fff0b8}.cookie-dialog{width:min(94vw,560px);max-height:88dvh;overflow:auto;border:1px solid #d4e1e9;border-radius:24px;padding:26px;color:#173252;background:#fff}.cookie-dialog::backdrop{background:#081c36aa}.cookie-heading{display:flex;gap:16px;justify-content:space-between;align-items:center}.cookie-heading h2{font-size:24px;margin:0}.cookie-dialog p{font-size:14px;line-height:1.7}.cookie-dialog label{display:flex;gap:14px;margin:18px 0;padding:14px 0;border-top:1px solid #e7edf2}.cookie-dialog input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:#173252}.cookie-dialog small{display:block;margin-top:5px;line-height:1.5;color:#526b80}button:focus-visible{outline:3px solid #147e9a;outline-offset:3px}@media(max-width:1000px){.cookie-banner{flex-direction:column;align-items:stretch;gap:14px}.cookie-actions{flex-shrink:1}}@media(max-width:520px){.cookie-banner{left:8px;right:8px;bottom:8px;padding:16px;max-height:75dvh;overflow:auto}.cookie-actions button{flex:1;font-size:12px;padding:10px}.cookie-dialog{padding:20px}}
+</style>

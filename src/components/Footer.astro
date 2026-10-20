@@ -82,12 +82,13 @@ const t =
 
     <div class="footer-premium__bottom">
       <span>© 2026 MK SPORT. {t.rights}</span>
-      <span>{lang === "pl" ? "Strona internetowa MK SPORT" : "MK SPORT website"}</span>
+      <div class="footer-privacy"><a href={lang === "pl" ? "/polityka-prywatnosci" : "/en/polityka-prywatnosci"}>{lang === "pl" ? "Polityka prywatności" : "Privacy policy"}</a><button type="button" data-cookie-settings>{lang === "pl" ? "Ustawienia cookies" : "Cookie settings"}</button></div>
     </div>
   </div>
 </footer>
 
 <style>
+  .footer-privacy{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.footer-privacy button{font:inherit;color:inherit;border:0;padding:8px 0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.footer-privacy button:focus-visible{outline:3px solid #147e9a;outline-offset:3px}
   .footer-premium__grid--clean {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

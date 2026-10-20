@@ -5,10 +5,12 @@ import Footer from "../components/Footer.astro";
 import PageHero from "../components/PageHero.astro";
 import { offers, offerGalleryHref, offerRegistrationHref } from "../data/offers";
 import OfferLegacyLinks from "../components/OfferLegacyLinks.astro";
+import WinterBanner from "../components/WinterBanner.astro";
 ---
 
 <MainLayout title="Oferta" description="Oferta obozów MK SPORT" lang="pl">
   <Header lang="pl" currentPath="/oferta" />
+  <WinterBanner lang="pl" />
 
   <PageHero
     eyebrow="Oferta"

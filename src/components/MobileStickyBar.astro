@@ -3,9 +3,11 @@ import { siteConfig } from "../data/site";
 
 interface Props {
   lang?: "pl" | "en";
+  href?: string;
+  text?: string;
 }
 
-const { lang = "pl" } = Astro.props;
+const { lang = "pl", href, text } = Astro.props;
 
 const t =
   lang === "pl"
@@ -22,7 +24,7 @@ const t =
         registerValue: "Register",
       };
 
-const registerHref = lang === "pl" ? "/zapisy" : "/en/zapisy";
+const registerHref = href || (lang === "pl" ? "/zapisy" : "/en/zapisy");
 ---
 
 <div class="mobile-sticky-bar">
@@ -33,6 +35,6 @@ const registerHref = lang === "pl" ? "/zapisy" : "/en/zapisy";
 
   <a href={registerHref} class="mobile-sticky-bar__btn mobile-sticky-bar__btn--primary">
     <span class="mobile-sticky-bar__kicker">{t.registerLabel}</span>
-    <strong>{t.registerValue}</strong>
+    <strong>{text || t.registerValue}</strong>
   </a>
 </div>

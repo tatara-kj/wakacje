@@ -1,0 +1,40 @@
+{
+  "offerSlugs": ["poronin-2027-start", "poronin-2027-pro"],
+  "heroImage": "/images/ogolne/poronin_oferta.jpeg",
+  "pl": {
+    "title": "Zimowisko Poronin 2027",
+    "headline": "Ferie w górach. Wszystko w cenie.",
+    "lead": "Narty z instruktorem, zimowe atrakcje i czas z ekipą. Wyjazd autokarem z Częstochowy — wybierz naukę od podstaw lub jazdę dla zaawansowanych.",
+    "startFor": "Pierwszy raz na nartach lub dopiero początki. Nauka z instruktorem na wyciągu U Pyrnicki.",
+    "proFor": "Dla dobrze jeżdżących i zaawansowanych. Doskonalenie jazdy na stoku Małe Ciche.",
+    "day": [
+      { "title": "Rano — na stok", "text": "Śniadanie i zajęcia narciarskie dopasowane do poziomu grupy START lub PRO." },
+      { "title": "Po południu — zimowe atrakcje", "text": "Obiad i program wyjazdu: wycieczki, termy, kulig lub zajęcia sportowe. Kolejność zależy od dnia i warunków." },
+      { "title": "Wieczorem — czas z ekipą", "text": "Kolacja, gry, turnieje, kino i dyskoteki. Wspólny czas i nowe znajomości." }
+    ],
+    "faq": [
+      { "title": "Czy dziecko musi umieć jeździć na nartach?", "text": "Nie. START jest dla osób niejeżdżących i początkujących, a PRO dla dobrze jeżdżących i zaawansowanych. Jeśli nie masz pewności, zostaw numer — dobierzemy pakiet podczas rozmowy." },
+      { "title": "Czy sprzęt i karnety są w cenie?", "text": "Tak. Obie oferty obejmują sprzęt narciarski, karnety i instruktorów. Szczegóły przygotowania do wyjazdu omawiamy z rodzicem." },
+      { "title": "Skąd odbywa się wyjazd?", "text": "Transport autokarem z Częstochowy. Dokładne miejsce i godzinę zbiórki otrzymasz od organizatora przed wyjazdem." },
+      { "title": "Jak wyglądają płatności i rezerwacja?", "text": "Po kontakcie ustalamy dostępność miejsca, zasady płatności i dokumenty. Sama prośba o telefon nie jest rezerwacją ani zobowiązaniem do zapłaty. O zaliczkę, raty, rabaty i warunki rezygnacji zapytaj organizatora przed potwierdzeniem udziału." }
+    ]
+  },
+  "en": {
+    "title": "Poronin Winter Camp 2027",
+    "headline": "A winter in the mountains. One inclusive price.",
+    "lead": "Skiing with instructors, winter activities and time with friends. Coach departure from Częstochowa — choose beginner lessons or skiing for confident participants.",
+    "startFor": "For first-time and beginner skiers. Lessons with an instructor at U Pyrnicki.",
+    "proFor": "For confident and advanced skiers. Improve your technique at Małe Ciche.",
+    "day": [
+      { "title": "Morning — skiing", "text": "Breakfast followed by skiing appropriate for the START or PRO group's ability." },
+      { "title": "Afternoon — winter adventures", "text": "Lunch and activities: trips, thermal baths, a sleigh ride or sport. The order depends on the day and conditions." },
+      { "title": "Evening — time together", "text": "Dinner, games, tournaments, cinema and discos. A chance to make new friends." }
+    ],
+    "faq": [
+      { "title": "Does my child need to know how to ski?", "text": "No. START is for first-time and beginner skiers; PRO is for confident and advanced skiers. If you are unsure, leave your number and we will help you choose." },
+      { "title": "Are equipment and lift passes included?", "text": "Yes. Both packages include ski equipment, lift passes and instructors. We discuss preparation with the parent." },
+      { "title": "Where does the coach leave from?", "text": "The coach leaves from Częstochowa. The organizer provides the exact meeting point and time before the trip." },
+      { "title": "How do payment and booking work?", "text": "After contact, we discuss availability, payment and documents. A callback request is not a booking or a payment commitment. Ask the organizer about deposits, instalments, discounts and cancellation terms before confirming participation." }
+    ]
+  }
+}

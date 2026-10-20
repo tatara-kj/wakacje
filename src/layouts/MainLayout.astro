@@ -6,12 +6,17 @@ import "../styles/responsive.css";
 import "../styles/fixes.css";
 import { siteConfig } from "../data/site";
 import MobileStickyBar from "../components/MobileStickyBar.astro";
+import ConsentManager from "../components/ConsentManager.astro";
+import tracking from "../../content/tracking/main.json";
 
 interface Props {
   title?: string;
   description?: string;
   lang?: "pl" | "en";
   showStickyBar?: boolean;
+  socialImage?: string;
+  stickyHref?: string;
+  stickyText?: string;
 }
 
 const {
@@ -19,6 +24,9 @@ const {
   description = siteConfig.pl.shortDescription,
   lang = "pl",
   showStickyBar = true,
+  socialImage: imagePath = "/images/ogolne/ess.jpeg",
+  stickyHref,
+  stickyText,
 } = Astro.props;
 
 const pageTitle = title.includes("MK SPORT") ? title : `${title} | MK SPORT`;
@@ -30,7 +38,7 @@ const plPath = lang === "en" ? pagePath.replace(/^\/en(?=\/|$)/, "") || "/" : pa
 const enPath = plPath === "/" ? "/en" : `/en${plPath}`;
 const plUrl = new URL(plPath, siteUrl).href;
 const enUrl = new URL(enPath, siteUrl).href;
-const socialImage = new URL("/images/ogolne/ess.jpeg", siteUrl).href;
+const socialImage = new URL(imagePath, siteUrl).href;
 ---
 
 <!doctype html>
@@ -71,14 +79,9 @@ const socialImage = new URL("/images/ogolne/ess.jpeg", siteUrl).href;
     <link rel="icon" type="image/png" href="/images/logo/logo.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <script src="https://static.elfsight.com/platform/platform.js" async></script>
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    {tracking.googleVerification && /^[A-Za-z0-9_-]+$/.test(tracking.googleVerification) && <meta name="google-site-verification" content={tracking.googleVerification} />}
+    {tracking.metaVerification && /^[A-Za-z0-9_-]+$/.test(tracking.metaVerification) && <meta name="facebook-domain-verification" content={tracking.metaVerification} />}
   </head>
 
   <body>
@@ -104,7 +107,8 @@ const socialImage = new URL("/images/ogolne/ess.jpeg", siteUrl).href;
       <slot />
     </main>
 
-    {showStickyBar && <MobileStickyBar lang={lang} />}
+    {showStickyBar && <MobileStickyBar lang={lang} href={stickyHref} text={stickyText} />}
+    <ConsentManager lang={lang} />
 
     <script is:inline>
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

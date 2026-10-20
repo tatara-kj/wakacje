@@ -14,12 +14,14 @@ import VideoShowcase from "../../components/VideoShowcase.astro";
 import { siteConfig } from "../../data/site";
 import { offers } from "../../data/offers";
 import { homeContent } from "../../data/home";
+import WinterBanner from "../../components/WinterBanner.astro";
 
 const home = homeContent.en;
 ---
 
 <MainLayout title={siteConfig.en.siteName} description={siteConfig.en.shortDescription} lang="en">
   <Header lang="en" currentPath="/en" />
+  <WinterBanner lang="en" />
 
   <section class="hero hero--immersive hero--sunny hero-home-clean">
     <div class="container">
