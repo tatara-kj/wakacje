@@ -1,0 +1,21 @@
+---
+import data from "../../content/documents/main.json";
+import { readFileSync } from "node:fs";
+import { resolve, sep } from "node:path";
+interface Props { lang: "pl" | "en" }
+const pl = Astro.props.lang === "pl";
+interface Item { file: string; titlePL: string; titleEN: string; instructionsPL: string; instructionsEN: string }
+const docs = (data.items as Item[]).filter(item => {
+  if (!item.file?.startsWith("/images/") || !/\.pdf$/i.test(item.file)) return false;
+  const path = resolve("public", "." + item.file);
+  if (!path.startsWith(resolve("public/images") + sep)) return false;
+  try { return readFileSync(path).subarray(0,5).toString() === "%PDF-"; } catch { return false; }
+});
+---
+<section id="dokumenty" class="card card-padding-lg register-info-card" style="scroll-margin-top:100px">
+  <h2>{pl ? "Dokumenty dla rodziców" : "Parent documents"}</h2>
+  {docs.map(doc => <p><a href={encodeURI(doc.file)}>{pl ? doc.titlePL : doc.titleEN} (PDF)</a><br />{pl ? doc.instructionsPL : doc.instructionsEN}</p>)}
+  {!docs.length && <p>{pl ? "Potrzebujesz karty kwalifikacyjnej lub warunków uczestnictwa? Podaj organizatorowi nazwę obozu i turnus. Poproś o aktualne dokumenty i instrukcję ich przekazania." : "For the participant form or booking terms, tell the organizer your camp and session and ask for the current documents and instructions."}</p>}
+  <p><a href={pl ? "/kontakt" : "/en/kontakt"}>{pl ? "Kontakt z organizatorem" : "Contact the organizer"}</a></p>
+  <p><a href={pl ? "/polityka-prywatnosci" : "/en/polityka-prywatnosci"}>{pl ? "Jak przetwarzamy dane z formularza" : "How we use registration data"}</a></p>
+</section>

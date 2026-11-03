@@ -31,6 +31,19 @@ export default defineConfig({
       privacyCollection,
       trackingCollection,
       {
+        name: "campDocuments", label: "16. DOKUMENTY — dla rodziców", path: "content/documents", format: "json",
+        ui: { allowedActions: { create: false, delete: false } },
+        fields: [{ type: "object", name: "items", label: "Zatwierdzone dokumenty", list: true,
+          ui: { itemProps: (item) => ({ label: item.titlePL }) },
+          fields: [
+            { type: "image", name: "file", label: "Plik PDF z biblioteki mediów", required: true },
+            ...(["PL", "EN"] as const).flatMap(language => [
+              { type: "string" as const, name: "title" + language, label: "Nazwa " + language, required: true },
+              { type: "string" as const, name: "instructions" + language, label: "Dla kogo, czy podpisać, kiedy i jak przekazać (" + language + ")", required: true }
+            ])
+          ] }]
+      },
+      {
         name: "companiesPage",
         label: "12. DLA FIRM — kolonie dla pracowników",
         path: "content/companies",

@@ -188,7 +188,7 @@ const childBirthDateLabel =
           </div>
 
           <div class="form-field form-field--full">
-            <label for="notes">{t.notes}</label>
+            <label for="notes">{t.notes} ({lang === "pl" ? "opcjonalnie" : "optional"})</label>
             <textarea
               id="notes"
               name="Dodatkowe informacje"
@@ -442,7 +442,7 @@ const childBirthDateLabel =
 
         const data = await response.json();
 
-        if (!response.ok || !data.success) {
+        if (!response.ok || data.success !== true) {
           throw new Error(data.message || "Formularz nie zostal wyslany.");
         }
 
