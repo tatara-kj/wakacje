@@ -46,7 +46,7 @@ const selectedReviews = reviews.pl.items.filter((review) => ["Malwina T.", "Mart
     {selectedReviews.length > 0 && <section class="winter-section"><div class="winter-heading"><div class="eyebrow">{pl ? "Opinie rodziców" : "Parent reviews"}</div><h2>{pl ? "Wspomnienia z naszych wyjazdów" : "Memories from our trips"}</h2>{!pl && <p>Reviews in their original Polish.</p>}</div><div class="winter-reviews">{selectedReviews.map((review) => <figure><blockquote lang="pl">{review.text}</blockquote><figcaption>{review.name}</figcaption></figure>)}</div></section>}
     <section id="pytania" class="winter-section"><div class="winter-heading"><div class="eyebrow">FAQ</div><h2>{pl ? "O co pytają rodzice?" : "Parents' questions"}</h2></div><div class="winter-faq">{t.faq.map((item) => <details><summary>{item.title}</summary><p>{item.text}</p></details>)}</div></section>
     <CallbackForm lang={lang} />
-    <div class="winter-end"><a href={`${prefix}/oferta`}>{pl ? "Pozostałe obozy MK SPORT" : "Other MK SPORT camps"} ↗</a><a href={`${prefix}/galeria?oboz=poronin-zimowy`}>{pl ? "Pełna galeria Poronina" : "Full Poronin gallery"} ↗</a></div>
+    <div class="winter-end"><a href={`${prefix}/zapisy#dokumenty`}>{pl ? "Karty kwalifikacyjne i dokumenty" : "Participant forms and documents"} →</a><a href={`${prefix}/oferta`}>{pl ? "Pozostałe obozy MK SPORT" : "Other MK SPORT camps"} ↗</a><a href={`${prefix}/galeria?oboz=poronin-zimowy`}>{pl ? "Pełna galeria Poronina" : "Full Poronin gallery"} ↗</a></div>
   </div><Footer lang={lang} />
 </MainLayout>
 <style>

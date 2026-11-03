@@ -52,6 +52,7 @@ const childBirthDateLabel =
       <div class="eyebrow">{t.formEyebrow}</div>
       <h2 class="section-title">{t.formTitle}</h2>
       <p class="section-lead">{t.formLead}</p>
+      <a href="#dokumenty">{lang === "pl" ? "Pobierz kartę kwalifikacyjną i dokumenty wyjazdowe" : "Download the participant form and camp documents"}</a>
     </div>
 
     <div class="register-form-shell reveal">
@@ -212,11 +213,17 @@ const childBirthDateLabel =
               class="btn btn-primary btn-block"
               data-sending={lang === "pl" ? "Wysylanie..." : "Sending..."}
             >
-              {t.submit}
+              {lang === "pl" ? "Sprawdź zgłoszenie" : "Review application"}
             </button>
           </div>
         </div>
       </form>
+      <dialog id="applicationReview" class="application-review" aria-labelledby="reviewTitle" data-clarity-mask="true">
+        <h2 id="reviewTitle">{lang === "pl" ? "Sprawdź zgłoszenie" : "Review application"}</h2>
+        <p>{lang === "pl" ? "Sprawdź turnus i dane kontaktowe. Po wysłaniu organizator skontaktuje się w sprawie miejsca." : "Check your session and contact details. The organizer will contact you about availability."}</p>
+        <dl>{[["campSelect", t.camp], ["termSelect", t.term], ["city", t.city], ["childName", t.childName], ["childBirthDate", childBirthDateLabel], ["parentName", t.parentName], ["email", t.email], ["phone", t.phone], ["notes", t.notes]].map(([id,label]) => <div><dt>{label}</dt><dd data-review={id}></dd></div>)}</dl>
+        <div class="review-actions"><button type="button" class="btn btn-secondary" data-edit autofocus>{lang === "pl" ? "Popraw dane" : "Edit details"}</button><button type="button" class="btn btn-primary" data-confirm>{t.submit}</button></div>
+      </dialog>
       <noscript>
         <p class="card card-padding">
           {lang === "pl" ? "Aby wysłać zgłoszenie online, włącz JavaScript w przeglądarce lub " : "To register online, enable JavaScript in your browser or "}
@@ -407,8 +414,28 @@ const childBirthDateLabel =
       updateBirthDateHiddenField();
     });
 
+    const review = document.getElementById("applicationReview");
+    let confirmed = false;
+    review.querySelector("[data-edit]").addEventListener("click", () => review.close());
+    review.querySelector("[data-confirm]").addEventListener("click", () => {
+      review.close();
+      confirmed = true;
+      form.requestSubmit();
+      confirmed = false;
+    });
     form?.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (form.querySelector('button[type="submit"]').disabled) return;
+      if (!confirmed) {
+        for (const cell of review.querySelectorAll("[data-review]")) {
+          const field = document.getElementById(cell.dataset.review);
+          const value = field.tagName === "SELECT" ? field.selectedOptions[0]?.textContent :
+            field.type === "date" ? formatDateForEmail(field.value) : field.value;
+          cell.textContent = value || "—";
+        }
+        review.showModal();
+        return;
+      }
 
       const selectedOffer = offersData.find((offer) => offer.slug === campSelect.value);
       updateHiddenFields(selectedOffer);
@@ -485,6 +512,12 @@ const childBirthDateLabel =
 </script>
 
 <style>
+  .application-review {color:#173252; width:min(520px,calc(100% - 24px)); max-height:85dvh; overflow:auto; border:0; border-radius:18px; padding:24px; margin:auto}
+  .application-review::backdrop {background:#132b42aa}
+  .application-review dl div {padding:7px 0; border-bottom:1px solid #dce4e8}
+  .application-review dt {font-size:.8rem; color:#435b70}
+  .application-review dd {font-weight:600; margin:0; overflow-wrap:anywhere; white-space:pre-wrap}
+  .review-actions {display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
   .register-form-shell {
     display: flex;
     flex-direction: column;
