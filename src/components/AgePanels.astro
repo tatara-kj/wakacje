@@ -1,0 +1,151 @@
+---
+/**
+ * „Wybierz po wieku dziecka”: rozsuwane panele.
+ * Komputer: trzy panele obok siebie, aktywny (najechany, kliknięty albo wybrany klawiaturą)
+ * płynnie się rozszerza i pokazuje opis z linkiem, pozostałe zwężają się do samego wieku.
+ * Telefon: harmonijka, aktywny panel rozwija opis.
+ * Bez JS: otwarty jest pierwszy panel, reszta pokazuje wiek i link.
+ */
+import { ages } from "@/data/site";
+import Icon from "./Icon.astro";
+
+const tone = {
+  jade: "bg-jade text-foreground",
+  ocean: "bg-primary text-primary-foreground",
+  tomato: "bg-cta text-cta-foreground",
+} as const;
+---
+<div class="age-panels flex flex-col gap-3 md:h-[420px] md:flex-row lg:h-[380px]" data-age-panels>
+  {ages.map((a, i) => {
+    const [num] = a.range.split(" ");
+    return (
+      <div class={`age-panel relative overflow-hidden rounded-photo ${tone[a.tone]}`} data-active={i === 0 ? "" : undefined}>
+        <button type="button" class="age-head flex w-full items-baseline gap-2 px-7 pt-6 text-left md:h-full md:flex-col md:items-start md:gap-0 md:pb-7" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`wiek-${i}`}>
+          <span class="font-display text-3xl font-extrabold whitespace-nowrap md:text-5xl">{num}</span>
+          <span class="font-display text-xl font-bold md:text-2xl">lat</span>
+        </button>
+        <div id={`wiek-${i}`} class="age-body" inert={i === 0 ? undefined : true}>
+          <div class="min-h-0 overflow-hidden">
+            <div class="age-inner px-7 pb-7 pt-3 md:absolute md:bottom-7 md:left-7 md:flex md:w-[21rem] md:flex-col md:p-0 lg:top-0 lg:bottom-0 lg:left-48 lg:w-[22rem] lg:justify-center xl:left-56 xl:w-[24rem]">
+              <p class="text-[17px] md:text-[19px] md:leading-snug">{a.text}</p>
+              <ul class="mt-4 space-y-2">
+                {a.trips.map((t) => (
+                  <li>
+                    <a href={t.href} class="btn btn-light flex items-center justify-between gap-3 rounded-2xl bg-background px-4 py-2.5 text-foreground">
+                      <span class="min-w-0 leading-tight"><span class="block font-display text-[15px] font-bold">{t.label}</span><span class="block text-[13px] opacity-70">{t.sub}</span></span>
+                      <Icon name="arrow-right" class="h-4 w-4 shrink-0" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .age-panel {
+    transition: flex-grow 500ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .age-head {
+    cursor: pointer;
+  }
+  /* Harmonijka (telefon) i treść panelu: płynne rozwijanie wysokości. */
+  .age-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 400ms cubic-bezier(0.25, 0.8, 0.25, 1),
+      opacity 250ms ease;
+  }
+  .age-panel[data-active] .age-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0ms, 150ms;
+  }
+  .age-panel:not([data-active]) .age-head {
+    padding-bottom: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .age-panel {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .age-panel[data-active] {
+      flex-grow: 3.2;
+    }
+    .age-panel:not([data-active]) .age-head {
+      padding-bottom: 1.75rem;
+    }
+    /* Na komputerze treść jest stałej szerokości i tylko się odsłania, bez przelewania tekstu. */
+    .age-body {
+      position: absolute;
+      inset: 0;
+      display: block;
+      pointer-events: none;
+    }
+    .age-panel[data-active] .age-body {
+      pointer-events: auto;
+    }
+    .age-body > div {
+      height: 100%;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-age-panels]").forEach((root) => {
+    const panels = [...root.querySelectorAll<HTMLElement>(".age-panel")];
+    const hoverable = window.matchMedia("(hover: hover) and (min-width: 768px)");
+    const activate = (panel: HTMLElement) => {
+      panels.forEach((p) => {
+        const on = p === panel;
+        p.toggleAttribute("data-active", on);
+        p.querySelector(".age-head")!.setAttribute("aria-expanded", String(on));
+        p.querySelector<HTMLElement>(".age-body")!.inert = !on;
+      });
+    };
+    panels.forEach((p) => {
+      p.querySelector(".age-head")!.addEventListener("click", () => activate(p));
+    });
+
+    // Najechanie: panel otwiera się, gdy kursor chwilę na nim zostanie, a w trakcie
+    // animacji nic się nie przełącza. Panele przesuwają się wtedy pod kursorem,
+    // więc bez tego mógłby się otworzyć sąsiedni panel albo całość by migała.
+    const ANIM = 520;
+    const INTENT = 90;
+    let lockedUntil = 0;
+    let timer = 0;
+    let pointer: { x: number; y: number } | null = null;
+    const panelUnderPointer = () => {
+      if (!pointer) return null;
+      const el = document.elementFromPoint(pointer.x, pointer.y);
+      return el ? (el.closest(".age-panel") as HTMLElement | null) : null;
+    };
+    const settle = () => {
+      window.clearTimeout(timer);
+      const wait = Math.max(INTENT, lockedUntil - performance.now());
+      timer = window.setTimeout(() => {
+        const p = panelUnderPointer();
+        if (!p || !root.contains(p) || p.hasAttribute("data-active")) return;
+        activate(p);
+        lockedUntil = performance.now() + ANIM;
+        settle(); // po animacji sprawdź jeszcze raz, co jest pod kursorem
+      }, wait);
+    };
+    root.addEventListener("pointermove", (e) => {
+      if (!hoverable.matches || e.pointerType !== "mouse") return;
+      pointer = { x: e.clientX, y: e.clientY };
+      settle();
+    });
+    root.addEventListener("pointerleave", () => {
+      pointer = null;
+      window.clearTimeout(timer);
+    });
+  });
+</script>

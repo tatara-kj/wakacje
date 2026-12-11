@@ -1,0 +1,272 @@
+{
+  "title": "Zimowisko Poronin 2027",
+  "kolejnosc": 1,
+  "seo": {
+    "title": "Zimowisko Poronin 2027 dla dzieci 8–17 lat – MK SPORT",
+    "description": "Ferie w Poroninie: narty z instruktorem, Zakopane, Gubałówka, Termy Chochołowskie i kulig. Turnusy 16–22.01 i 23–29.01.2027, od 2500 zł.",
+    "ogTitle": "Zimowisko Poronin 2027 – MK SPORT",
+    "ogDescription": "Tydzień w Poroninie, wszystko w cenie. Wyjazd z Częstochowy, od 2500 zł."
+  },
+  "miejsce": "Poronin",
+  "wiek": "8–17 lat",
+  "wyjazdZ": "z Częstochowy",
+  "hero": {
+    "glowne": {
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/hero/glowne/zdjecie.jpg",
+      "alt": "Uczestnicy zimowiska w Poroninie"
+    },
+    "boczne1": {
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/hero/boczne1/zdjecie.jpg",
+      "alt": "Zimowisko MK SPORT w Poroninie"
+    },
+    "boczne2": {
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/hero/boczne2/zdjecie.jpg",
+      "alt": "Grupa na zimowisku w Poroninie"
+    }
+  },
+  "facts": [
+    "Turnus 1: 16–22.01.2027",
+    "Turnus 2: 23–29.01.2027",
+    "8–17 lat",
+    "wyjazd z Częstochowy, Katowic i Krakowa",
+    "od 2500 zł"
+  ],
+  "turnusy": [
+    {
+      "nazwa": "Turnus 1",
+      "termin": "16–22.01.2027",
+      "start": "2027-01-16",
+      "wolne": 3,
+      "wszystkie": null
+    },
+    {
+      "nazwa": "Turnus 2",
+      "termin": "23–29.01.2027",
+      "start": "2027-01-23",
+      "wolne": 14,
+      "wszystkie": null
+    }
+  ],
+  "pakiety": [
+    {
+      "id": "start",
+      "nazwa": "START",
+      "cena": 2500,
+      "punkty": [
+        "Codziennie rano nauka z instruktorem na łagodnym wyciągu U Pyrnicki",
+        "Dla dzieci, które nie jeździły lub jeżdżą niepewnie",
+        "Małe grupy według umiejętności"
+      ],
+      "okres": "/ 7 dni"
+    },
+    {
+      "id": "pro",
+      "nazwa": "PRO",
+      "cena": 2900,
+      "punkty": [
+        "Poranki na stoku Małe Ciche, dłuższe i trudniejsze trasy",
+        "Doskonalenie techniki",
+        "Można zabrać własne narty"
+      ],
+      "okres": "/ 7 dni"
+    }
+  ],
+  "packagesTitle": "Który pakiet dla Twojego dziecka?",
+  "packagesNote": "Różnica jest tylko w porannych zajęciach na stoku. Reszta programu jest taka sama.",
+  "bookingNote": "Nie wiesz, który pakiet? Zostaw numer, dobierzemy go razem.",
+  "includedTitle": "Jedna cena, żadnych dopłat na miejscu",
+  "included": [
+    {
+      "t": "Autokar z Częstochowy, Katowic i Krakowa",
+      "d": "Zbiórki na trasie do Poronina, przejazd pod opieką wychowawców w obie strony."
+    },
+    {
+      "t": "Narty, buty i karnety",
+      "d": "Sprzęt dobrany na miejscu, codzienne zajęcia z instruktorem."
+    },
+    {
+      "t": "Nocleg i 3 posiłki",
+      "d": "Pokoje 3–5-osobowe w OW Weronika Inn."
+    },
+    {
+      "t": "Opieka i ubezpieczenie NNW",
+      "d": ""
+    },
+    {
+      "t": "Zakopane i Gubałówka",
+      "d": ""
+    },
+    {
+      "t": "Termy Chochołowskie i Snowlandia",
+      "d": ""
+    },
+    {
+      "t": "Kulig z ogniskiem",
+      "d": ""
+    },
+    {
+      "t": "Wieczory z ekipą",
+      "d": "Hala sportowa, turnieje, kino, dyskoteki."
+    }
+  ],
+  "day": [
+    {
+      "time": "Rano",
+      "text": "Śniadanie, START na U Pyrnicki, PRO na Małe Ciche",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/day/0/zdjecie.jpg",
+      "alt": "Zimowisko MK SPORT w Poroninie"
+    },
+    {
+      "time": "Południe",
+      "text": "Obiad w ośrodku i odpoczynek",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/day/1/zdjecie.jpg",
+      "alt": "Uczestnicy zimowiska w Poroninie"
+    },
+    {
+      "time": "Popołudnie",
+      "text": "Wycieczka dnia: Krupówki, Gubałówka, Termy Chochołowskie, Snowlandia albo kulig",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/day/2/zdjecie.jpg",
+      "alt": "Grupa na zimowisku w Poroninie"
+    },
+    {
+      "time": "Wieczór",
+      "text": "Kolacja, turnieje, hala sportowa, kino, dyskoteka",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/day/3/zdjecie.jpg",
+      "alt": "Wspólny czas na zimowisku"
+    },
+    {
+      "time": "Noc",
+      "text": "Cisza nocna, wychowawcy czuwają całą dobę",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/day/4/zdjecie.jpg",
+      "alt": "Zimowe zajęcia w Poroninie"
+    }
+  ],
+  "dayNote": "Chcesz znać program dzień po dniu? Zadzwoń:",
+  "attractions": [
+    {
+      "t": "Termy Chochołowskie",
+      "d": "",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/attractions/0/zdjecie.jpg"
+    },
+    {
+      "t": "Gubałówka",
+      "d": "",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/attractions/1/zdjecie.jpg"
+    },
+    {
+      "t": "Snowlandia",
+      "d": "",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/attractions/2/zdjecie.jpg"
+    },
+    {
+      "t": "Kulig",
+      "d": "",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/attractions/3/zdjecie.jpg"
+    },
+    {
+      "t": "Ognisko",
+      "d": "",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/attractions/4/zdjecie.jpg"
+    },
+    {
+      "t": "Hala sportowa",
+      "d": "",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/attractions/5/zdjecie.jpg"
+    },
+    {
+      "t": "Zawody na koniec",
+      "d": "Medale i podium dla każdej grupy"
+    }
+  ],
+  "venue": {
+    "title": "Ośrodek Weronika Inn, Poronin",
+    "text": "Sprawdzony ośrodek w Poroninie, do którego chętnie wracamy. Wygodne warunki, dobre wyżywienie i miejsce dobrze przygotowane na przyjęcie młodych uczestników zimowych wyjazdów.",
+    "facts": [
+      "Pokoje 3–5-osobowe",
+      "Śniadanie, obiad i kolacja",
+      "Adres: Suche 7A, 34-520 Poronin",
+      "Autokar z Częstochowy, Katowic i Krakowa"
+    ],
+    "zdjecie": "/src/assets/zimowiska/poronin-2027/venue/zdjecie.jpg"
+  },
+  "dojazdNotka": "z Częstochowy, Katowic albo Krakowa",
+  "pickups": [
+    {
+      "city": "Częstochowa",
+      "role": "Start",
+      "note": "Autokar rusza stąd.",
+      "time": "",
+      "place": "",
+      "lat": 50.81,
+      "lon": 19.12
+    },
+    {
+      "city": "Katowice",
+      "role": "Zbiórka po drodze",
+      "note": "Dziecko wsiada w Katowicach.",
+      "time": "",
+      "place": "",
+      "lat": 50.26,
+      "lon": 19.02
+    },
+    {
+      "city": "Kraków",
+      "role": "Zbiórka po drodze",
+      "note": "Dziecko wsiada w Krakowie.",
+      "time": "",
+      "place": "",
+      "lat": 50.06,
+      "lon": 19.94
+    },
+    {
+      "city": "Poronin",
+      "role": "Na miejscu",
+      "note": "OW Weronika Inn, Suche 7A.",
+      "time": "",
+      "place": "",
+      "lat": 49.34,
+      "lon": 20.01
+    }
+  ],
+  "faq": [
+    {
+      "q": "Czy wyjazd jest zgłoszony do Kuratorium Oświaty?",
+      "a": "Tak. Turnus 1 (16–22.01.2027) ma numer zgłoszenia 159/SLA/2027-Z, a turnus 2 (23–29.01.2027) numer 123/SLA/2027-Z. Zgłoszenie można sprawdzić w bazie wypoczynku na wypoczynek.mein.gov.pl."
+    },
+    {
+      "q": "Czy dziecko musi umieć jeździć na nartach?",
+      "a": "Nie. START jest dla niejeżdżących i początkujących, a PRO dla dobrze jeżdżących i zaawansowanych. Jeśli nie masz pewności, zostaw numer, a dobierzemy pakiet podczas rozmowy."
+    },
+    {
+      "q": "Czy sprzęt i karnety są w cenie?",
+      "a": "Tak. Oba pakiety obejmują sprzęt narciarski, karnety i instruktorów. Szczegóły przygotowania do wyjazdu omawiamy z rodzicem."
+    },
+    {
+      "q": "Skąd jest wyjazd?",
+      "a": "Autokar rusza z Częstochowy, a po drodze zabiera dzieci z Katowic i Krakowa. Dokładne miejsca i godziny zbiórek podamy przed wyjazdem."
+    },
+    {
+      "q": "Jak wyglądają płatności i rezerwacja?",
+      "a": "Po kontakcie ustalamy dostępność miejsca, zasady płatności i dokumenty. Sama prośba o telefon nie jest rezerwacją ani zobowiązaniem do zapłaty. O zaliczkę, raty, rabaty i warunki rezygnacji zapytaj przed potwierdzeniem udziału."
+    }
+  ],
+  "form": {
+    "title": "Zostaw numer, oddzwonimy",
+    "sub": "Oddzwonimy, odpowiemy na pytania i pomożemy wybrać pakiet.",
+    "skill": [
+      "Nie jeździło albo początki (START)",
+      "Jeździ dobrze (PRO)",
+      "Jeździ trochę, potrzebuję porady"
+    ],
+    "ages": [
+      "8–10 lat",
+      "11–13 lat",
+      "14–17 lat",
+      "Więcej niż jedno dziecko"
+    ],
+    "consent": "Proszę o kontakt telefoniczny lub mailowy w sprawie zimowiska Poronin 2027.",
+    "marketing": "Chcę dostawać informacje o kolejnych wyjazdach MK SPORT. Zgodę mogę wycofać w każdej chwili (opcjonalnie).",
+    "notBooking": "To prośba o kontakt, a nie rezerwacja ani zobowiązanie do zapłaty.",
+    "done": "Oddzwonimy, odpowiemy na pytania i pomożemy wybrać pakiet."
+  }
+}

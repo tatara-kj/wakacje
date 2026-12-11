@@ -1,0 +1,122 @@
+---
+/**
+ * Mapa dojazdu na zimowisko: własna, uproszczona mapa regionu (SVG, bez zewnętrznych map i licencji).
+ * Pozycje miast liczone z prawdziwych współrzędnych (rzut liniowy), trasa jako rysowana przerywana linia,
+ * po trasie jedzie autokar (animacja SVG, zatrzymana przy „ograniczeniu ruchu”). Obok lista przystanków.
+ */
+import Icon from "./Icon.astro";
+import { phone, phoneHref, poronin as main } from "@/data/site";
+import type { WinterTrip } from "@/data/winter";
+interface Props {
+  trip?: WinterTrip;
+}
+const { trip: poronin = main } = Astro.props;
+
+const W = 300;
+const H = 480;
+// Rzut: lon 18.7–20.4, lat 49.15–50.95 na prostokąt z marginesem 30 px.
+const px = (lon: number) => 30 + ((lon - 18.7) / 1.7) * 240;
+const py = (lat: number) => 30 + ((50.95 - lat) / 1.8) * 420;
+const pts = poronin.pickups.map((p) => ({ ...p, x: px(p.lon), y: py(p.lat) }));
+// Czy któraś zbiórka nie ma jeszcze godziny albo miejsca (wtedy pod listą pokazujemy zdanie o potwierdzeniu).
+const pending = pts.slice(0, -1).some((p) => !p.time || !p.place);
+
+// Gładka linia przez punkty (Catmull-Rom zamieniony na krzywe Béziera).
+const smooth = (ps: { x: number; y: number }[]) => {
+  let d = `M${ps[0]!.x.toFixed(1)},${ps[0]!.y.toFixed(1)}`;
+  for (let i = 0; i < ps.length - 1; i++) {
+    const p0 = ps[i - 1] ?? ps[i]!, p1 = ps[i]!, p2 = ps[i + 1]!, p3 = ps[i + 2] ?? p2;
+    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
+    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
+    d += ` C${c1.x.toFixed(1)},${c1.y.toFixed(1)} ${c2.x.toFixed(1)},${c2.y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+  }
+  return d;
+};
+const route = smooth(pts);
+const river = `M${px(18.86)},${py(49.65)} C${px(18.95)},${py(49.85)} ${px(19.05)},${py(50.0)} ${px(19.2)},${py(50.04)} C${px(19.5)},${py(50.08)} ${px(19.75)},${py(50.03)} ${px(19.94)},${py(50.05)} C${px(20.1)},${py(50.08)} ${px(20.25)},${py(50.15)} ${px(20.4)},${py(50.2)}`;
+// Tatry: zygzak szczytów tuż na południe od Poronina.
+const tatry = "M120,480 L138,452 L150,462 L166,438 L180,456 L196,432 L212,450 L226,428 L242,448 L258,436 L272,456 L290,446 L300,456 L300,480 Z";
+const last = pts.length - 1;
+const labelSide = (i: number) => (i === 1 ? "start" : "start");
+---
+<div class="grid gap-8 md:grid-cols-[minmax(0,300px)_1fr] md:items-center">
+  <figure class="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-photo bg-accent" aria-label="Mapa trasy autokaru: Częstochowa, Katowice, Kraków, Poronin">
+    <svg viewBox={`0 0 ${W} ${H}`} class="block h-auto w-full" role="img" aria-labelledby="pickup-map-title" data-pickup-map>
+      <title id="pickup-map-title">Trasa autokaru z Częstochowy przez Katowice i Kraków do Poronina</title>
+      <!-- Delikatna siatka jak na mapie -->
+      {Array.from({ length: 6 }, (_, i) => <line x1="0" x2={W} y1={40 + i * 80} y2={40 + i * 80} stroke="currentColor" class="text-primary/10" stroke-width="1" />)}
+      {Array.from({ length: 4 }, (_, i) => <line y1="0" y2={H} x1={30 + i * 80} x2={30 + i * 80} stroke="currentColor" class="text-primary/10" stroke-width="1" />)}
+      <!-- Wisła -->
+      <path d={river} fill="none" stroke="currentColor" class="text-primary/35" stroke-width="3" stroke-linecap="round" />
+      <text x={px(19.3)} y={py(50.04) + 18} class="fill-primary/60 text-[10px] italic">Wisła</text>
+      <!-- Tatry -->
+      <path d={tatry} class="fill-background/80" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      <text x="232" y="474" text-anchor="middle" class="fill-muted-foreground text-[11px] font-semibold tracking-[0.2em]">TATRY</text>
+      <!-- Trasa: tło i rysowana przerywana linia -->
+      <path d={route} fill="none" stroke="var(--background)" stroke-width="9" stroke-linecap="round" />
+      <path id="pickup-route" d={route} fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" />
+      <!-- Punkty i nazwy -->
+      {pts.map((p, i) => (
+        <g>
+          {i === last ? (
+            <>
+              <circle cx={p.x} cy={p.y} r="13" fill="var(--foreground)" />
+              <path d={`M${p.x - 5},${p.y + 4} L${p.x},${p.y - 5} L${p.x + 5},${p.y + 4} Z`} fill="var(--background)" />
+            </>
+          ) : (
+            <>
+              <circle cx={p.x} cy={p.y} r={i === 0 ? 10 : 8} fill={i === 0 ? "var(--primary)" : "var(--jade)"} stroke="var(--background)" stroke-width="3" />
+            </>
+          )}
+          <text x={p.x + (i === last ? 20 : 15)} y={p.y + 5} text-anchor={labelSide(i)} class="fill-foreground font-display text-[15px] font-extrabold" paint-order="stroke" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round">{p.city}</text>
+        </g>
+      ))}
+      <!-- Autokar jadący po trasie -->
+      <g class="pickup-bus">
+        <circle r="13" fill="var(--primary)" stroke="var(--background)" stroke-width="3" />
+        <g transform="translate(-7.5 -7.5) scale(0.625)" fill="none" stroke="var(--primary-foreground)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 6v6" /><path d="M15 6v6" /><path d="M2 12h19.6" /><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /><circle cx="7" cy="18" r="2" /><path d="M9 18h5" /><circle cx="16" cy="18" r="2" />
+        </g>
+        <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear"><mpath href="#pickup-route" /></animateMotion>
+      </g>
+    </svg>
+    <figcaption class="sr-only">Mapa poglądowa, bez skali.</figcaption>
+  </figure>
+
+  <ol class="relative space-y-3">
+    {pts.map((p, i) => (
+      <li class="flex items-start gap-4 rounded-[20px] border border-border bg-background p-4">
+        <span class={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-display font-extrabold ${i === 0 ? "bg-primary text-primary-foreground" : i === last ? "bg-foreground text-background" : "bg-jade text-foreground"}`}>{i === last ? <Icon name="map-pin" class="h-5 w-5" /> : i + 1}</span>
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-muted-foreground">{p.role}</p>
+          <p class="font-display text-xl font-extrabold">{p.city}</p>
+          <p class="text-[15px] text-muted-foreground">{p.note}</p>
+          {i !== last && (p.time || p.place) && (
+            <p class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-snow px-3 py-1 text-[15px] font-semibold">
+              <Icon name="map-pin" class="h-4 w-4 shrink-0 text-primary" />{[p.time && `godz. ${p.time}`, p.place].filter(Boolean).join(" · ")}
+            </p>
+          )}
+        </div>
+      </li>
+    ))}
+    <li class="flex items-center gap-3 px-1 pt-1 text-[15px] font-semibold">
+      <Icon name="bus" class="h-5 w-5 shrink-0 text-primary" /> Przejazd w obie strony pod opieką wychowawców.
+    </li>
+    {pending && (
+      <li class="rounded-[20px] bg-snow p-4 text-[15px]">
+        <p class="font-semibold">Dokładne miejsce i godzinę zbiórki potwierdzamy z każdym rodzicem przed wyjazdem.</p>
+        <p class="mt-1 text-muted-foreground">Chcesz wiedzieć już teraz? <a href={phoneHref} class="inline-flex items-center gap-1 font-semibold text-primary underline underline-offset-4"><Icon name="phone" class="h-4 w-4" />{phone}</a></p>
+      </li>
+    )}
+  </ol>
+</div>
+
+<script>
+  // Przy „ograniczeniu ruchu” autokar stoi na mecie zamiast jeździć w kółko.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll<SVGSVGElement>("[data-pickup-map]").forEach((svg) => {
+      svg.pauseAnimations();
+      svg.setCurrentTime(8);
+    });
+  }
+</script>

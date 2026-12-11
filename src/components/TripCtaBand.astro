@@ -1,0 +1,16 @@
+---
+import { poronin } from "@/data/site";
+import { signupHref } from "@/data/links";
+import Patch from "./Patch.astro";
+---
+<section class="mt-24 px-3 print:hidden">
+  <div class="mx-auto flex max-w-[1240px] flex-col gap-6 rounded-photo bg-accent p-8 md:flex-row md:items-center md:p-12">
+    <Patch kind="zima" size={96} />
+    <div class="min-w-0 flex-1">
+      <p class="font-display text-sm font-bold text-primary">Teraz zapisujemy</p>
+      <h2 class="mt-1 text-3xl font-extrabold md:text-4xl">{poronin.title}</h2>
+      <p class="mt-2 text-muted-foreground">{poronin.turnusy.length > 1 ? "Turnusy" : "Termin"} {poronin.dates}, od {poronin.priceFrom} zł.</p>
+    </div>
+    <a href={signupHref({ wyjazd: poronin.slug })} class="btn btn-cta rounded-full bg-cta px-6 py-3.5 text-center font-display font-bold text-cta-foreground">Zapisz dziecko</a>
+  </div>
+</section>

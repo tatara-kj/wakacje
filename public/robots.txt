@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
+Disallow: /podglad/
 
-Sitemap: https://www.mk-sport.pl/sitemap.xml
+Sitemap: https://www.mk-sport.pl/sitemap-index.xml

@@ -1,0 +1,248 @@
+---
+/**
+ * Oferta dla pracodawców (dawna zakładka „Dla firm” na mk-sport.pl, stary adres /dla-firm przekierowuje tutaj).
+ * W menu jako „Dla firm” (zastąpiła stronę Imprezy tematyczne, stary adres /imprezy-tematyczne też tu przekierowuje).
+ * Research fraz (Ahrefs, 23.11.2026): „kolonie dla dzieci pracowników” prawie nikt nie wpisuje, firmy szukają
+ * „benefity pracownicze” (500/mies.) i dofinansowania wypoczynku dzieci z ZFŚS (ok. 90/mies.). Stąd sekcja o ZFŚS i FAQ.
+ * Treść na podstawie starej strony, bez dopisywania faktów (szczegóły rozliczeń do potwierdzenia u Mateusza).
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import Icon from "@/components/Icon.astro";
+import Patch from "@/components/Patch.astro";
+import Scribble from "@/components/Scribble.astro";
+import Photo from "@/components/Photo.astro";
+import SectionTitle from "@/components/SectionTitle.astro";
+import ThankYou from "@/components/ThankYou.astro";
+import { field, label } from "@/data/forms";
+import { photoOf } from "@/data/gallery";
+import { email, phone, phoneHref, poronin } from "@/data/site";
+import { summerTrips } from "@/data/summer";
+
+const hero = photoOf("jaroslawiec", "12")!;
+// Korzyści jako mozaika: każda ze zdjęciem z naszych wyjazdów i własnym kolorem (Ocean, Jade, jasny, Obsidian).
+const benefits = [
+  { t: "Wsparcie dla rodziców", d: "Pomagasz pracownikom rozwiązać jeden z największych wakacyjnych problemów: opiekę nad dziećmi i organizację ich czasu." },
+  { t: "Aktywne wakacje dla dzieci", d: "Ruch, integracja, wycieczki i zabawa, a przez cały wyjazd opieka kadry pedagogów." },
+  { t: "Dobry wizerunek pracodawcy", d: "Taki benefit zwiększa atrakcyjność firmy i pokazuje, że dbasz o życie rodzinne pracowników." },
+  { t: "Prosta organizacja", d: "MK SPORT przygotowuje ofertę, program i obsługę wyjazdu. Firma dostaje gotowe rozwiązanie." },
+];
+const benefitPhotos = [photoOf("jaroslawiec", "14")!, photoOf("poronin", "25")!, photoOf("jaroslawiec", "20")!, photoOf("poronin", "05")!];
+const steps = [
+  { t: "Zapytanie", d: "Piszesz albo dzwonisz: ile dzieci, w jakim wieku i w jakim terminie." },
+  { t: "Propozycja", d: "Przygotowujemy ofertę dopasowaną do potrzeb firmy, liczby uczestników i terminu." },
+  { t: "Wyjazd", d: "Zajmujemy się programem, transportem, opieką i całą obsługą kolonii." },
+];
+// Jak firma może sfinansować wyjazd. Ogólne zasady; konkretny sposób rozliczenia ustalamy w ofercie.
+// Pasek „kto płaci” pokazuje przykładowy podział (bez kwot): faktyczny zależy od regulaminu ZFŚS i oferty.
+type Payer = "fundusz" | "firma" | "rodzic";
+const payers: Record<Payer, { label: string; cls: string }> = {
+  fundusz: { label: "Fundusz socjalny", cls: "bg-jade text-foreground" },
+  firma: { label: "Firma", cls: "bg-primary text-primary-foreground" },
+  rodzic: { label: "Rodzic", cls: "payer-rodzic text-foreground" },
+};
+const funding: { t: string; short: string; d: string; split: [Payer, number][] }[] = [
+  { t: "Z funduszu socjalnego (ZFŚS)", short: "Fundusz socjalny", split: [["fundusz", 65], ["rodzic", 35]], d: "Wypoczynek dzieci to jedno z typowych świadczeń z Zakładowego Funduszu Świadczeń Socjalnych. Kto i w jakiej wysokości dostaje dofinansowanie, określa regulamin funduszu w Twojej firmie." },
+  { t: "Jako benefit pracowniczy", short: "Benefit firmy", split: [["firma", 100]], d: "Firma opłaca wyjazd w całości. Dla pracowników z dziećmi to odczuwalna pomoc w wakacje i w ferie." },
+  { t: "Dopłata firmy, reszta rodzic", short: "Dopłata firmy", split: [["firma", 50], ["rodzic", 50]], d: "Firma pokrywa część ceny, a resztę dopłaca rodzic. Podział ustalamy przy przygotowaniu oferty." },
+];
+const from = Math.min(...poronin.packages.map((p) => p.price));
+const faq = [
+  { q: "Czy kolonie dla dzieci pracowników można dofinansować z ZFŚS?", a: "Tak. Wypoczynek dzieci to jedno z typowych świadczeń z Zakładowego Funduszu Świadczeń Socjalnych. O tym, kto dostaje dofinansowanie i w jakiej wysokości, decyduje regulamin funduszu w Twojej firmie. Sposób rozliczenia, także podatkowego, warto potwierdzić z księgową lub działem kadr." },
+  { q: "Na jakie wyjazdy mogą pojechać dzieci pracowników?", a: `Na kolonie letnie w Jarosławcu (${summerTrips[0]!.dates}) i na Mazurach w Ostrowie Pieckowskim (${summerTrips[1]!.dates}) oraz na zimowisko w Poroninie (${poronin.turnusy.map((t) => t.replace(/^Turnus \d: /, "")).join(" lub ")}). Wyjazd autokarem z Częstochowy.` },
+  { q: "W jakim wieku mogą być dzieci?", a: "Zapraszamy dzieci i młodzież w wieku 8–17 lat." },
+  { q: "Ile kosztuje wyjazd?", a: `Zimowisko w Poroninie kosztuje od ${from} zł za 7 dni, ceny kolonii 2027 podamy w marcu. Ofertę dla firmy przygotowujemy indywidualnie, zależnie od liczby dzieci i terminu.` },
+  { q: "Kto opiekuje się dziećmi?", a: "Przez cały wyjazd dziećmi opiekuje się kadra pedagogów z doświadczeniem w pracy z dziećmi. MK SPORT zajmuje się programem, transportem i całą obsługą wyjazdu." },
+];
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+const trips = [
+  ...summerTrips.map((t) => ({ title: t.title, sub: `${t.dates} · ${t.age}`, href: `/kolonie-letnie/${t.slug}`, img: photoOf(t.albumId, t.cover[0])! })),
+  { title: "Zimowisko Poronin 2027", sub: "16–22.01 i 23–29.01.2027 · 8–17 lat", href: "/zimowiska/poronin-2027", img: photoOf("poronin", "16")! },
+];
+---
+<BaseLayout
+  title="Kolonie dla dzieci pracowników: benefit i dofinansowanie z ZFŚS – MK SPORT"
+  description="Kolonie i zimowiska dla dzieci pracowników jako benefit pracowniczy lub z dofinansowaniem z ZFŚS. Dzieci 8–17 lat, wyjazd z Częstochowy. Przygotujemy ofertę dla firmy."
+  ogTitle="Kolonie dla dzieci pracowników – MK SPORT dla firm"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <section class="container-site pt-10">
+    <Breadcrumbs items={[{ label: "Dla firm" }]} />
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+      <div>
+        <p class="font-display text-sm font-bold uppercase tracking-wider text-primary">Dla firm · benefit pracowniczy i ZFŚS</p>
+        <h1 class="mt-3 text-[38px] font-extrabold md:text-6xl">Kolonie dla dzieci pracowników</h1>
+        <p class="mt-5 max-w-xl text-[19px] text-muted-foreground">Praktyczny benefit, który realnie wspiera rodziców w czasie wakacji, a dzieciom Twoich pracowników daje aktywny i bezpieczny wypoczynek.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#zapytanie" class="btn btn-primary inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-display font-bold text-primary-foreground">Poproś o ofertę <Icon name="arrow-right" class="h-4 w-4" /></a>
+          <a href={phoneHref} class="btn btn-outline inline-flex items-center gap-2 rounded-full border-2 border-primary px-6 py-2.5 font-display font-bold text-primary"><Icon name="phone" class="h-4 w-4" /> {phone}</a>
+        </div>
+      </div>
+      <Photo src={hero.src} alt={hero.alt} eager sizes="(min-width: 1024px) 620px, 100vw" class="h-72 w-full rounded-photo object-cover md:h-[440px]" />
+    </div>
+  </section>
+
+  <div class="h-20 md:h-28" aria-hidden="true"></div>
+
+  <section class="container-site">
+    <SectionTitle kicker="Dlaczego warto?" title="Co zyskuje firma?" />
+    <ol class="grid gap-5 md:grid-cols-6">
+      {benefits.map((b, i) => {
+        const img = benefitPhotos[i]!;
+        // 0 i 3: szerokie karty poziome (zdjęcie + kolorowy panel), 1 i 2: wąskie karty pionowe.
+        const wide = i === 0 || i === 3;
+        const tone = ["bg-primary text-primary-foreground", "bg-jade text-foreground", "bg-accent text-foreground", "bg-foreground text-background"][i];
+        const sub = ["text-primary-foreground/85", "text-foreground/80", "text-muted-foreground", "text-background/80"][i];
+        return (
+          <li class={`benefit group overflow-hidden rounded-photo ${tone} ${wide ? "md:col-span-4 md:grid md:grid-cols-[1.1fr_1fr]" : "md:col-span-2 flex flex-col"} ${i === 3 ? "md:grid-cols-[1fr_1.1fr]" : ""}`}>
+            <div class={`relative overflow-hidden ${wide ? "h-56 md:h-full md:min-h-[300px]" : "h-52"} ${i === 3 ? "md:order-2" : ""}`}>
+              <Photo src={img.src} alt={img.alt} sizes={wide ? "(min-width: 768px) 440px, 100vw" : "(min-width: 768px) 400px, 100vw"} class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col p-6 md:p-8">
+              <span class="font-display text-5xl font-extrabold leading-none opacity-90 md:text-6xl" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="mt-4 text-2xl font-extrabold">{b.t}</h3>
+              <p class={`mt-2 text-[17px] ${sub}`}>{b.d}</p>
+              {i === 3 && <div class="mt-5 text-background [&_.scribble-text]:text-jade [&_svg]:text-jade"><Scribble text="Ty decydujesz, my organizujemy" arrow="up-left" /></div>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+
+  <div class="h-20 md:h-28" aria-hidden="true"></div>
+
+  <section class="container-site">
+    <SectionTitle kicker="Finansowanie" title="Jak firma może sfinansować wyjazd?" />
+    <div class="grid gap-6 lg:grid-cols-[340px_1fr]" data-funding>
+      <div class="flex flex-col gap-2" role="tablist" aria-label="Sposób finansowania">
+        {funding.map((f, i) => (
+          <button type="button" role="tab" id={`fund-tab-${i}`} aria-controls={`fund-panel-${i}`} aria-selected={i === 0 ? "true" : "false"} data-fund-tab={i}
+            class="fund-tab flex items-center gap-4 rounded-[20px] border-2 border-border bg-background px-5 py-3 lg:py-4 text-left transition-colors hover:border-primary">
+            <span class="fund-num grid h-10 w-10 shrink-0 place-items-center rounded-full bg-muted font-display font-extrabold">{i + 1}</span>
+            <span class="font-display text-lg font-bold leading-tight">{f.short}</span>
+          </button>
+        ))}
+      </div>
+      <div class="rounded-photo bg-snow p-6 md:p-10">
+        {funding.map((f, i) => (
+          <div role="tabpanel" id={`fund-panel-${i}`} aria-labelledby={`fund-tab-${i}`} data-fund-panel={i} hidden={i > 0}>
+            <p class="text-sm font-semibold text-muted-foreground">Kto płaci za wyjazd? <span class="font-normal">(przykładowy podział)</span></p>
+            <div class="mt-3 flex h-16 gap-1.5 overflow-hidden rounded-full md:h-20">
+              {f.split.map(([who, w]) => (
+                <div class={`fund-seg flex min-w-0 items-center justify-center rounded-full px-4 font-display text-sm font-extrabold md:text-lg ${payers[who].cls}`} style={`--w:${w}%`}>
+                  <span class="truncate">{payers[who].label}</span>
+                </div>
+              ))}
+            </div>
+            <h3 class="mt-8 text-2xl font-extrabold md:text-3xl">{f.t}</h3>
+            <p class="mt-2 text-[17px] text-muted-foreground">{f.d}</p>
+            <a href="#zapytanie" class="btn btn-primary mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-display font-bold text-primary-foreground">Poproś o ofertę <Icon name="arrow-right" class="h-4 w-4" /></a>
+          </div>
+        ))}
+        <p class="mt-8 border-t border-border pt-5 text-[15px] text-muted-foreground">Proporcje na pasku są przykładowe. Sposób rozliczenia, także podatkowego, warto potwierdzić z księgową lub działem kadr. Przygotujemy ofertę w formie, która ułatwi decyzję w firmie.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="h-20 md:h-28" aria-hidden="true"></div>
+
+  <section class="container-site">
+    <SectionTitle kicker="Wyjazdy" title="Co możemy zaproponować?" />
+    <div class="grid gap-6 md:grid-cols-3">
+      {trips.map((t) => (
+        <a href={t.href} class="card-hover group overflow-hidden rounded-photo border border-border hover:border-primary">
+          <Photo src={t.img.src} alt={t.img.alt} sizes="(min-width: 768px) 400px, 100vw" class="h-52 w-full object-cover" />
+          <div class="p-6">
+            <p class="font-display text-xl font-extrabold group-hover:text-primary">{t.title}</p>
+            <p class="mt-1 text-muted-foreground">{t.sub}</p>
+            <span class="mt-4 inline-flex items-center gap-2 font-display font-bold text-primary">Zobacz wyjazd <Icon name="arrow-right" class="h-4 w-4" /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <div class="h-20 md:h-28" aria-hidden="true"></div>
+
+  <section class="container-site grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+    <div>
+      <SectionTitle kicker="Jak to działa?" title="Trzy kroki" />
+      <ol>
+        {steps.map((s, i) => (
+          <li class="relative grid grid-cols-[2.75rem_1fr] gap-x-5 pb-9 last:pb-0">
+            {i < steps.length - 1 && <span class="absolute bottom-0 left-[21px] top-11 border-l-2 border-dashed border-primary" aria-hidden="true"></span>}
+            <span class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-primary bg-background font-display text-lg font-extrabold text-primary" aria-hidden="true">{i + 1}</span>
+            <div class="min-w-0">
+              <h3 class="flex min-h-11 items-center text-xl font-bold">{s.t}</h3>
+              <p class="mt-1 text-muted-foreground">{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10 flex items-center gap-4 rounded-photo bg-snow p-6">
+        <Patch kind="lato" size={64} />
+        <p class="text-[15px]">Wolisz porozmawiać? Zadzwoń: <a href={phoneHref} class="font-semibold text-primary">{phone}</a> albo napisz: <a href={`mailto:${email}`} class="break-all font-semibold text-primary">{email}</a></p>
+      </div>
+    </div>
+    <div id="zapytanie" class="scroll-mt-28 rounded-photo bg-accent p-3 md:p-5" data-send="kolonie dla dzieci pracowników, zapytanie firmy">
+      <form class="grid gap-4 rounded-[24px] bg-background p-6 sm:grid-cols-2 md:p-8">
+        <div class="sm:col-span-2">
+          <h2 class="text-3xl font-extrabold">Poproś o ofertę</h2>
+          <p class="mt-1 text-muted-foreground">Przygotujemy propozycję dla Twojej firmy.</p>
+        </div>
+        <label class={label}>Firma<input required name="Firma" autocomplete="organization" class={field} /></label>
+        <label class={label}>Imię i nazwisko<input required name="Imię i nazwisko" autocomplete="name" class={field} /></label>
+        <label class={label}>Telefon lub e-mail<input required name="Telefon lub e-mail" class={field} /></label>
+        <label class={label}>Liczba dzieci (około)<input name="Liczba uczestników" type="number" min="1" class={field} /></label>
+        <label class={`${label} sm:col-span-2`}>Wyjazd i termin<input name="Termin" class={field} placeholder="np. kolonie w lipcu 2027" /></label>
+        <label class={`${label} sm:col-span-2`}>Wiadomość<textarea name="Opis" rows="3" class={field}></textarea></label>
+        <label class="flex gap-3 text-[15px] sm:col-span-2"><input required type="checkbox" name="Zgoda na kontakt" class="mt-1 h-4 w-4 shrink-0 accent-primary" /> Zgadzam się na kontakt w sprawie oferty dla firmy.</label>
+        <button class="btn btn-primary rounded-full bg-primary py-3.5 font-display font-bold text-primary-foreground sm:col-span-2">Wyślij zapytanie</button>
+      </form>
+      <ThankYou text="Dziękujemy!" note="Odezwiemy się z propozycją dla Twojej firmy." />
+    </div>
+  </section>
+
+  <div class="h-20 md:h-28" aria-hidden="true"></div>
+
+  <section class="container-site">
+    <SectionTitle kicker="Pytania" title="Pytania firm" />
+    <Faq items={faq} />
+  </section>
+</BaseLayout>
+
+<style>
+  .fund-seg { flex: 0 0 calc(var(--w) - 0.375rem); animation: fund-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: left; }
+  .fund-seg:only-child { flex-basis: 100%; }
+  [data-fund-panel]:not([hidden]) .fund-seg:nth-child(2) { animation-delay: 0.12s; }
+  @keyframes fund-grow { from { transform: scaleX(0.05); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .fund-seg { animation: none; } }
+  .payer-rodzic { background: repeating-linear-gradient(-45deg, var(--muted), var(--muted) 10px, var(--background) 10px, var(--background) 20px); border: 2px solid var(--border); }
+  .fund-tab[aria-selected="true"] { border-color: var(--primary); background: var(--accent); }
+  .fund-tab[aria-selected="true"] .fund-num { background: var(--primary); color: var(--primary-foreground); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-funding]").forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-fund-tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-fund-panel]")];
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => t.setAttribute("aria-selected", String(i === j)));
+      panels.forEach((p, j) => (p.hidden = i !== j));
+      if (focus) tabs[i]!.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); select((i + 1) % tabs.length, true); }
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+  });
+</script>

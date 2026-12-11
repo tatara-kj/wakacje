@@ -1,0 +1,32 @@
+---
+/**
+ * Pionowy baner aktualnego zimowiska do bocznej kolumny (artykuły „Dla rodziców”).
+ * Zdjęcie z naszywką, termin, wiek, cena i dwa przyciski; na dole link do wszystkich zimowisk.
+ */
+import { poronin } from "@/data/site";
+import { signupHref } from "@/data/links";
+import Icon from "./Icon.astro";
+import Patch from "./Patch.astro";
+import Photo from "./Photo.astro";
+const p = poronin.hero[0];
+const from = poronin.priceFrom;
+---
+<div class="trip-banner overflow-hidden rounded-photo border border-border bg-background shadow-lg">
+  <a href={poronin.href} class="group relative block" aria-label={`${poronin.title}: zobacz wyjazd`}>
+    {p ? <Photo src={p.src} alt="" sizes="300px" class="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : <div class="h-40 w-full bg-placeholder"></div>}
+    <span class="absolute left-3 top-3 rounded-full bg-jade px-3 py-0.5 text-sm font-semibold text-foreground">Zapisy trwają</span>
+    <span class="absolute -bottom-7 right-4 rounded-full bg-background p-1.5"><Patch kind="zima" size={64} /></span>
+  </a>
+  <div class="p-5 pt-4">
+    <p class="font-display text-sm font-bold text-primary">Teraz zapisujemy</p>
+    <p class="mt-1 pr-16 font-display text-xl font-extrabold leading-tight">{poronin.title}</p>
+    <ul class="mt-4 space-y-1.5 text-[15px] text-muted-foreground">
+      {poronin.turnusy.map((t) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-jade" />{t}</li>)}
+      <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-jade" />{poronin.age}, wyjazd {poronin.from}</li>
+    </ul>
+    <p class="mt-4"><span class="text-muted-foreground">od</span> <span class="font-display text-3xl font-extrabold">{from} zł</span></p>
+    <a href={poronin.href} class="btn btn-primary mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3 font-display font-bold text-primary-foreground">Zobacz wyjazd <Icon name="arrow-right" class="h-4 w-4" /></a>
+    <a href={signupHref({ wyjazd: poronin.slug })} class="btn btn-cta mt-2 flex w-full justify-center rounded-full bg-cta py-3 font-display font-bold text-cta-foreground">Zapisz dziecko</a>
+  </div>
+  <a href="/zimowiska" class="flex items-center justify-between border-t border-border px-5 py-3.5 font-display text-[15px] font-bold text-primary transition-colors hover:bg-accent">Wszystkie zimowiska <Icon name="arrow-right" class="h-4 w-4" /></a>
+</div>

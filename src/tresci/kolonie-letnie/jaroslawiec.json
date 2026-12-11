@@ -1,0 +1,75 @@
+{
+  "nazwa": "Jarosławiec",
+  "kolejnosc": 1,
+  "title": "Kolonie Jarosławiec 2027",
+  "short": "Morze, plaża i domki w sosnowym lesie",
+  "place": "Jarosławiec, morze",
+  "region": "Morze",
+  "dates": "05–14.07.2027",
+  "age": "8–17 lat",
+  "ages": [
+    "8–11",
+    "12–14",
+    "15–17"
+  ],
+  "price": "od marca",
+  "status": "Zapisy trwają",
+  "albumId": "jaroslawiec",
+  "cover": {
+    "okladka": "09",
+    "mozaika1": "03",
+    "mozaika2": "05"
+  },
+  "intro": [
+    "Kolonie w Jarosławcu to dziesięć dni ruchu, zabawy i nadmorskiego klimatu. Program jest wypełniony atrakcjami, a czas spędzamy przede wszystkim aktywnie, na świeżym powietrzu.",
+    "Mieszkamy w sprawdzonym ośrodku w sosnowym lesie, tuż przy plaży. Bliskość natury idzie tu w parze z bezpieczeństwem i wygodą."
+  ],
+  "program": [
+    "Wycieczka do Darłówka",
+    "Rejs statkiem po morzu",
+    "Wyjazd do aquaparku",
+    "Dmuchane miasteczko zabaw",
+    "Kajaki i deski SUP",
+    "Wycieczki rowerowe",
+    "Park linowy",
+    "Wyprawa na wydmy, zwane „Dubajską plażą”",
+    "Gry terenowe, zawody sportowe, zabawy integracyjne i dyskoteki",
+    "Boisko piłkarskie i treningi z trenerami",
+    "Chrzest kolonijny, dzień wojskowy i festiwal kolorów"
+  ],
+  "included": [
+    "Bilety wstępu na wszystkie zaplanowane atrakcje",
+    "Przejazd autokarem z Częstochowy",
+    "Nocleg w 6-osobowych domkach",
+    "Trzy posiłki dziennie: śniadanie, obiad i kolacja",
+    "Ubezpieczenie NNW na czas kolonii",
+    "Opieka doświadczonej kadry pedagogów"
+  ],
+  "details": [
+    {
+      "t": "Termin",
+      "v": "05–14.07.2027"
+    },
+    {
+      "t": "Wiek uczestników",
+      "v": "8–17 lat"
+    },
+    {
+      "t": "Cena",
+      "v": "dostępna od marca"
+    },
+    {
+      "t": "Zakwaterowanie",
+      "v": "Ośrodek wypoczynkowy w Jarosławcu, domki 6-osobowe"
+    },
+    {
+      "t": "Wyżywienie",
+      "v": "3 posiłki dziennie"
+    },
+    {
+      "t": "Transport",
+      "v": "Autokar z Częstochowy"
+    }
+  ],
+  "closing": "Jedna cena obejmuje wszystko, co potrzebne do bezpiecznego i aktywnego wypoczynku."
+}

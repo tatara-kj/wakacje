@@ -1,50 +1,50 @@
-import fs from "node:fs";
-import path from "node:path";
-import sharp from "sharp";
-import { offers } from "./offers";
+/**
+ * Albumy galerii. Edycja w panelu Keystatic („Galeria”): src/tresci/albumy/<album>.json,
+ * zdjęcia w src/assets/galeria/<album>/zdjecia/<nazwa-pliku>/plik.jpg (tak zapisuje je panel).
+ * Kolejność zdjęć: jak w panelu. Nazwa pliku (np. „09”) służy do wskazania zdjęcia w kodzie: photoOf("jaroslawiec", "09").
+ * Źródło pierwszych zdjęć: galeria na obecnej stronie mk-sport.pl (pobrane 23.11.2026, bez plakatów i kolaży).
+ */
+import type { ImageMetadata } from "astro";
 
-export interface GalleryImage { src: string; width: number; height: number }
-export interface GallerySection { folder: string; title: string; subtitle: string; description: string; images: GalleryImage[] }
-const imageCache = new Map<string, Promise<GalleryImage[]>>();
-function readImages(folder: string) {
-  if (imageCache.has(folder)) return imageCache.get(folder)!;
-  const root = path.resolve(process.cwd(), "public/images");
-  const dir = path.resolve(root, folder);
-  if (!dir.startsWith(root + path.sep) || !fs.existsSync(dir)) return Promise.resolve([]);
-  const priority = (name: string) => /^main\./i.test(name) ? 0 : /^1\./.test(name) ? 1 : 2;
-  const result = Promise.all(fs.readdirSync(dir, { withFileTypes: true })
-    .filter((file) => file.isFile() && /\.(jpe?g|jfif|png|webp)$/i.test(file.name))
-    .map((file) => file.name)
-    .sort((a, b) => priority(a) - priority(b) || a.localeCompare(b, "pl", { numeric: true }))
-    .map(async (name) => {
-      const metadata = await sharp(path.join(dir, name)).metadata();
-      const rotated = (metadata.orientation || 1) >= 5;
-      return {
-        src: `/images/${encodeURIComponent(folder)}/${encodeURIComponent(name)}`,
-        width: (rotated ? metadata.height : metadata.width) || 1,
-        height: (rotated ? metadata.width : metadata.height) || 1,
-      };
-    }));
-  imageCache.set(folder, result);
-  return result;
-}
+const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/galeria/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}", { eager: true });
 
-export async function getGallerySections(lang: "pl" | "en"): Promise<GallerySection[]> {
-  const sections = lang === "pl" ? [
-    { folder: "jaroslawiec", title: "Jarosławiec", subtitle: "Nadmorski klimat i wakacyjna energia", description: "Wspólne aktywności, integracja i codzienna radość podczas kolonii nad morzem." },
-    { folder: "ostrow-pieckowskie", title: "Ostrów Pieckowskie", subtitle: "Mazury, jezioro i aktywny wypoczynek", description: "Natura, zabawa i wspólne przygody podczas wyjazdów na Mazury." },
-    { folder: "poronin-zimowy", title: "Poronin", subtitle: "Góry, narty i zimowe atrakcje", description: "Zimowe kadry, górskie krajobrazy i wspólne chwile podczas zimowiska." },
-  ] : [
-    { folder: "jaroslawiec", title: "Jarosławiec", subtitle: "Seaside atmosphere and summer energy", description: "Shared activities, new friendships and everyday joy at our seaside camps." },
-    { folder: "ostrow-pieckowskie", title: "Ostrów Pieckowskie", subtitle: "Masuria, lakes and outdoor adventures", description: "Nature, games and shared adventures during our trips to Masuria." },
-    { folder: "poronin-zimowy", title: "Poronin", subtitle: "Mountains, skiing and winter fun", description: "Winter landscapes and shared moments from our mountain camps." },
-  ];
-  for (const offer of offers) {
-    if (offer.galleryFolder && !sections.some((section) => section.folder === offer.galleryFolder)) {
-      const content = offer[lang];
-      sections.push({ folder: offer.galleryFolder, title: content.title, subtitle: content.place, description: content.short });
-    }
-  }
-  return (await Promise.all(sections.map(async (section) => ({ ...section, images: await readImages(section.folder) }))))
-    .filter((section) => section.images.length > 0);
-}
+type AlbumJson = {
+  nazwa: string;
+  kolejnosc?: number | null;
+  rodzaj: "zima" | "lato";
+  podpis: string;
+  link: string;
+  zdjecia: { opis: { name: string; slug: string }; plik: string | null }[];
+};
+const files = import.meta.glob<AlbumJson>("../tresci/albumy/*.json", { eager: true, import: "default" });
+
+export type GalleryPhoto = { src: ImageMetadata; alt: string; file: string };
+export type Album = {
+  id: string;
+  /** Dawne identyfikatory z ?oboz= na starej stronie. */
+  aliases: string[];
+  title: string;
+  kind: "zima" | "lato";
+  sub: string;
+  href: string;
+  photos: GalleryPhoto[];
+};
+
+/** Dawne adresy albumów ze starej strony (?oboz=…). */
+const aliases: Record<string, string[]> = { poronin: ["poronin-zimowy"] };
+
+export const albums: Album[] = Object.entries(files)
+  .map(([path, a]) => {
+    const id = path.split("/").pop()!.replace(/\.json$/, "");
+    const photos = a.zdjecia
+      .filter((z) => z.plik && images[z.plik])
+      .map((z) => ({ src: images[z.plik!]!.default, alt: z.opis.name, file: z.opis.slug }));
+    return { id, aliases: aliases[id] ?? [], title: a.nazwa, kind: a.rodzaj, sub: a.podpis, href: a.link, photos, order: a.kolejnosc ?? 99 };
+  })
+  .sort((a, b) => a.order - b.order)
+  .map(({ order: _o, ...a }) => a);
+
+export const albumById = (id: string) => albums.find((a) => a.id === id || a.aliases.includes(id));
+
+/** Zdjęcie z albumu po nazwie pliku, np. photoOf("jaroslawiec", "09"). */
+export const photoOf = (album: string, file: string) => albumById(album)?.photos.find((p) => p.file === file);

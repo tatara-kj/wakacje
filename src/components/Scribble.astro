@@ -1,0 +1,56 @@
+---
+/**
+ * Odręczny dopisek ze strzałką, jak notatka na marginesie.
+ * Używać oszczędnie i tylko z prawdziwymi informacjami (bez zmyślonej presji typu „ostatnie miejsca”).
+ *
+ * arrow: gdzie jest cel względem dopisku.
+ *   "left"      cel po lewej w tym samym wierszu (przycisk, krótki nagłówek).
+ *               Rodzic musi być flexem BEZ zawijania (flex items-center), żeby dopisek nie spadł pod cel.
+ *               Tekst dopisku sam się zawija, strzałka zostaje przy celu.
+ *   "up-left"   cel nad dopiskiem (nagłówek sekcji). Dopisek stoi pod nagłówkiem.
+ *   "down-left" cel pod dopiskiem, strzałka przy lewym brzegu (karta pod spodem).
+ *   "down"      cel pod dopiskiem, strzałka na środku (przycisk na całą szerokość).
+ *   "curl-down" strzałka stoi przed tekstem: wychodzi spod jego początku i zakręca w dół do celu
+ *               (przycisk na całą szerokość pod dopiskiem). Grot sięga dolnej krawędzi dopisku.
+ */
+interface Props {
+  text: string;
+  arrow?: "left" | "up-left" | "down-left" | "down" | "curl-down";
+  class?: string;
+}
+const { text, arrow = "left", class: cls = "" } = Astro.props;
+const shapes = {
+  // Łagodna linia z prawej, grot poziomo w lewo na wysokości środka (y = 18 z 36).
+  left: { box: "0 0 64 36", size: "h-9 w-16", line: "M58 12 C 44 22, 26 24, 8 18", head: "M19 13 L8 18 L16 27" },
+  "up-left": { box: "0 0 64 40", size: "h-9 w-14", line: "M58 34 C 44 34, 22 28, 10 8", head: "M9 19 L10 8 L20 13" },
+  "down-left": { box: "0 0 64 44", size: "h-10 w-14", line: "M52 6 C 38 8, 20 18, 12 38", head: "M10 27 L12 38 L22 33" },
+  down: { box: "0 0 40 44", size: "h-10 w-9", line: "M22 4 C 12 14, 28 24, 20 40", head: "M19 30 L20 40 L29 35" },
+  // Od tekstu (prawy górny róg) łukiem w lewo i w dół, grot pionowo w dół.
+  "curl-down": { box: "0 0 56 64", size: "h-16 w-14", line: "M52 12 C 34 6, 16 16, 15 58", head: "M7 49 L15 59 L22 49" },
+} as const;
+const s = shapes[arrow];
+const layout = {
+  left: "flex-row items-center gap-1",
+  "up-left": "flex-row items-start gap-1",
+  "down-left": "flex-col items-start",
+  down: "flex-col items-center text-center",
+  "curl-down": "flex-row items-start",
+}[arrow];
+const svgPos = { left: "", "up-left": "-mt-3", "down-left": "ml-2", down: "", "curl-down": "" }[arrow];
+const arrowFirst = arrow === "left" || arrow === "up-left" || arrow === "curl-down";
+---
+<span class={`scribble inline-flex min-w-0 text-primary ${layout} ${cls}`}>
+  {arrowFirst && (
+    <svg viewBox={s.box} class={`${s.size} ${svgPos} shrink-0`} fill="none" aria-hidden="true">
+      <path d={s.line} stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      <path d={s.head} stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  )}
+  <span class="scribble-text min-w-0">{text}</span>
+  {!arrowFirst && (
+    <svg viewBox={s.box} class={`${s.size} ${svgPos} shrink-0`} fill="none" aria-hidden="true">
+      <path d={s.line} stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      <path d={s.head} stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  )}
+</span>

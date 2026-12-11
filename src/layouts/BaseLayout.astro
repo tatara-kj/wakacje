@@ -1,0 +1,71 @@
+---
+import "@/styles/global.css";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import MobileBar from "@/components/MobileBar.astro";
+import ConsentManager from "@/components/ConsentManager.astro";
+import { TRACKING_ENABLED } from "@/data/forms";
+import { phone, social } from "@/data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+const { title, description, ogTitle = title, ogDescription = description, noindex: pageNoindex = false, bodyClass = "" } = Astro.props;
+// Wersja testowa (npm run build:test) nigdy nie trafia do Google.
+declare const __TEST_BUILD__: boolean;
+const noindex = pageNoindex || __TEST_BUILD__;
+// Adresy bez ukośnika na końcu (build.format "file"), strona główna to "/".
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1"), Astro.site);
+const org = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "MK SPORT",
+  url: Astro.site?.href,
+  telephone: `+48 ${phone}`,
+  email: "mksport.zgrupowania@gmail.com",
+  address: { "@type": "PostalAddress", streetAddress: "ul. Księcia Leszka Białego 1", postalCode: "42-202", addressLocality: "Częstochowa", addressCountry: "PL" },
+  // Profile w mediach społecznościowych: ta sama lista co w stopce (data/site.ts).
+  sameAs: [social.facebook, social.instagram, social.tiktok],
+};
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical.href} />}
+    <meta name="author" content="MK SPORT" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="MK SPORT" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={canonical.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  </head>
+  <body class={bodyClass}>
+    <a href="#tresc" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Przejdź do treści</a>
+    <Header />
+    <main id="tresc" class="pb-20 lg:pb-0">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar />
+    {TRACKING_ENABLED && <ConsentManager />}
+    <script>
+      import "@/scripts/forms";
+    </script>
+  </body>
+</html>

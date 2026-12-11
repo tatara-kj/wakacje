@@ -1,0 +1,39 @@
+# MK SPORT: statyczna strona z Astro (build.format "file").
+# Adresy bez .html i bez ukośnika: /kontakt -> kontakt.html, /zimowiska/poronin-2027 -> zimowiska/poronin-2027.html.
+
+Options -MultiViews -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Ukośnik na końcu -> adres bez ukośnika (poza stroną główną).
+  RewriteCond %{REQUEST_URI} ^(.+)/$
+  RewriteRule ^ %1 [R=301,L]
+
+  # Stary adres z .html -> adres bez .html.
+  RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # /nazwa -> nazwa.html, także gdy istnieje katalog o tej samej nazwie (np. /zimowiska i /zimowiska/...).
+  RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]+$
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)$ /$1.html [L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>

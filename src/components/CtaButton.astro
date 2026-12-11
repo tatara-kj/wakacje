@@ -1,0 +1,10 @@
+---
+/** Jedyny przycisk w kolorze Tomato: „Zapisz dziecko”. */
+import { signupHref, type SignupSearch } from "@/data/links";
+interface Props {
+  class?: string;
+  search?: SignupSearch;
+}
+const { class: cls = "", search = {} } = Astro.props;
+---
+<a href={signupHref(search)} class={`btn btn-cta inline-flex items-center justify-center rounded-full bg-cta px-5 py-3 font-display text-[15px] font-bold text-cta-foreground ${cls}`}>Zapisz dziecko</a>

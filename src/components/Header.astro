@@ -1,254 +1,84 @@
 ---
-import { navItemsPL, navItemsEN, siteConfig } from "../data/site";
-import LanguageSwitch from "./LanguageSwitch.astro";
+import { Image } from "astro:assets";
+import { logo, nav, phone, phoneHref } from "@/data/site";
+import CtaButton from "./CtaButton.astro";
+import Icon from "./Icon.astro";
 
-interface Props {
-  lang?: "pl" | "en";
-  currentPath?: string;
-}
-
-const { lang = "pl", currentPath = "/" } = Astro.props;
-
-const navItems = lang === "pl" ? navItemsPL : navItemsEN;
-const homeHref = lang === "pl" ? "/" : "/en";
-const ctaHref = lang === "pl" ? "/zapisy" : "/en/zapisy";
-const ctaLabel = lang === "pl" ? "Zapisz dziecko" : "Register";
-const subtitle =
-  lang === "pl" ? "Obozy i kolonie dla dzieci" : "Camps for children";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => href !== "/" && (path === href || path.startsWith(`${href}/`));
+const item = "nav-link rounded-full px-3 py-2 text-[15px] font-semibold hover:text-primary";
 ---
-
-<header class="site-header" id="siteHeader">
-  <div class="container site-header__inner">
-    <a href={homeHref} class="site-brand" aria-label="MK SPORT">
-      <div class="site-brand__logo site-brand__logo--image">
-        <img src="/images/logo/logo.png" alt="MK SPORT" width="40" height="40" />
-      </div>
-
-      <div class="site-brand__text">
-        <span class="site-brand__title">MK SPORT</span>
-        <span class="site-brand__subtitle">{subtitle}</span>
-      </div>
+<header class="print:hidden sticky top-3 z-40 px-3" data-header>
+  <div class="mx-auto flex max-w-[1240px] items-center gap-4 rounded-3xl border border-border bg-background px-4 py-2.5 shadow-sm">
+    <a href="/" class="shrink-0" aria-label="MK SPORT, strona główna">
+      <Image src={logo} alt="MK SPORT" width={88} height={88} class="h-11 w-11" loading="eager" />
     </a>
-
-    <nav class="site-nav" aria-label={lang === "pl" ? "Główna nawigacja" : "Main navigation"}>
-      {navItems.map((item) => (
-        <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined} class={currentPath === item.href ? "active" : ""}>
-          {item.label}
-        </a>
-      ))}
+    <nav class="hidden flex-1 items-center gap-1 xl:flex" aria-label="Menu główne">
+      {nav.map((n) =>
+        n.children ? (
+          <div class="group relative">
+            <a href={n.href} class={`${item} inline-flex items-center gap-1 ${isActive(n.href) || n.children.some((c) => isActive(c.href.split("#")[0]!)) ? "text-primary" : "text-foreground"}`} aria-haspopup="true">
+              {n.label} <Icon name="chevron-down" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+            </a>
+            <div class="invisible absolute left-0 top-full pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <ul class="w-52 rounded-2xl border border-border bg-background p-2 shadow-lg">
+                {n.children.map((c) => (
+                  <li><a href={c.href} class="block rounded-xl px-3 py-2 font-semibold transition-colors hover:bg-accent hover:text-primary">{c.label}</a></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : (
+          <a href={n.href} class={`${item} ${isActive(n.href) ? "text-primary" : "text-foreground"}`} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a>
+        ),
+      )}
     </nav>
-
-    <div class="site-actions">
-      <LanguageSwitch lang={lang} currentPath={currentPath} />
-
-      <a class="btn btn-secondary header-phone" href={`tel:${siteConfig.phoneRaw}`}>
-        {siteConfig.phone}
+    <div class="ml-auto flex items-center gap-3">
+      <a href={phoneHref} class="hidden items-center gap-2 font-semibold text-primary md:flex">
+        <Icon name="phone" class="h-4 w-4" /> {phone}
       </a>
-
-      <a class="btn btn-primary header-cta" href={ctaHref}>
-        {ctaLabel}
-      </a>
-
-      <button
-        class="mobile-toggle"
-        id="mobileMenuToggle"
-        type="button"
-        aria-label={lang === "pl" ? "Otwórz menu" : "Open menu"}
-        aria-controls="mobileMenu"
-        aria-expanded="false"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
+      <span class="hidden lg:block"><CtaButton /></span>
+      <button type="button" class="btn btn-ghost rounded-full p-2 xl:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile" data-menu-toggle>
+        <span data-icon-open><Icon name="menu" /></span>
+        <span data-icon-close hidden><Icon name="x" /></span>
       </button>
     </div>
   </div>
-
-  <div class="site-mobile" id="mobileMenu" role="dialog" aria-modal="true" aria-label={lang === "pl" ? "Menu nawigacji" : "Navigation menu"} aria-hidden="true" inert>
-    <div class="container">
-      <div class="site-mobile__panel">
-        <div class="site-mobile__top">
-          <div class="site-mobile__brand">
-            <img src="/images/logo/logo.png" alt="MK SPORT" />
-            <strong>MK SPORT</strong>
-          </div>
-
-          <button
-            class="site-mobile__close"
-            id="mobileMenuClose"
-            type="button"
-            aria-label={lang === "pl" ? "Zamknij menu" : "Close menu"}
-          >
-            ✕
-          </button>
-        </div>
-
-        <nav class="site-mobile__nav">
-          {navItems.map((item) => (
-            <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</a>
-          ))}
-        </nav>
-
-        <div class="site-mobile__actions">
-          <a class="btn btn-secondary" href={`tel:${siteConfig.phoneRaw}`}>
-            {siteConfig.phone}
-          </a>
-          <a class="btn btn-primary" href={ctaHref}>
-            {ctaLabel}
-          </a>
-        </div>
+  <nav id="menu-mobile" hidden class="mx-auto mt-2 max-h-[75vh] max-w-[1240px] overflow-y-auto rounded-3xl border border-border bg-background p-3 shadow-sm xl:hidden" aria-label="Menu">
+    {nav.map((n) => (
+      <div>
+        {n.children ? (
+          <>
+            <p class="px-4 pb-1 pt-3 text-sm font-semibold text-muted-foreground">{n.label}</p>
+            {n.children.map((c) => <a href={c.href} class="block rounded-2xl px-4 py-2.5 pl-8 font-semibold hover:bg-muted">{c.label}</a>)}
+          </>
+        ) : (
+          <a href={n.href} class="block rounded-2xl px-4 py-3 font-semibold hover:bg-muted">{n.label}</a>
+        )}
       </div>
-    </div>
-  </div>
+    ))}
+  </nav>
 </header>
 
-<style>
-  /* Keep the header in one row despite the legacy global grid/padding rules. */
-  .site-header {
-    padding-bottom: 0 !important;
-  }
-
-  .site-header > .site-header__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    width: min(1440px, calc(100% - 40px)) !important;
-    max-width: 1440px !important;
-    min-height: 84px;
-    padding-block: 0 !important;
-  }
-
-  .site-brand {
-    flex: 0 0 180px;
-  }
-
-  .site-nav {
-    flex: 1;
-    flex-wrap: nowrap;
-    gap: 12px;
-    padding-bottom: 0;
-    font-size: 0.875rem;
-    white-space: nowrap;
-  }
-
-  .site-actions {
-    flex: 0 0 auto;
-    gap: 10px;
-  }
-
-  .header-phone,
-  .header-cta {
-    margin-left: 0;
-    padding-inline: 12px;
-    font-size: 0.875rem;
-  }
-
-  .site-mobile > .container {
-    width: min(1440px, calc(100% - 28px)) !important;
-    max-width: 1440px !important;
-  }
-
-  .site-mobile__panel {
-    max-height: calc(100dvh - 100px);
-    overflow-y: auto;
-  }
-
-  @media (max-width: 1279px) {
-    .site-header > .site-header__inner {
-      width: calc(100% - 28px) !important;
-      min-height: 74px;
-      gap: 12px;
-    }
-
-    .site-brand {
-      flex: 1 1 auto;
-    }
-
-    .site-nav,
-    .header-phone,
-    .header-cta {
-      display: none;
-    }
-
-    .mobile-toggle {
-      display: inline-grid;
-      place-items: center;
-    }
-  }
-</style>
-
-<script is:inline>
-  const header = document.getElementById("siteHeader");
-  const toggle = document.getElementById("mobileMenuToggle");
-  const closeBtn = document.getElementById("mobileMenuClose");
-  const menu = document.getElementById("mobileMenu");
-
-  function onScrollHeader() {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 18);
-  }
-
-  function openMenu() {
-    if (!menu || !toggle) return;
-    menu.classList.add("is-open");
-    menu.inert = false;
-    menu.setAttribute("aria-hidden", "false");
-    toggle.setAttribute("aria-expanded", "true");
-    document.body.classList.add("nav-open");
-    closeBtn?.focus();
-  }
-
-  function closeMenu(restoreFocus = true) {
-    if (!menu || !toggle) return;
-    const wasOpen = menu.classList.contains("is-open");
-    menu.classList.remove("is-open");
-    menu.inert = true;
-    menu.setAttribute("aria-hidden", "true");
-    toggle.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("nav-open");
-    if (wasOpen && restoreFocus) toggle.focus();
-  }
-
-  window.addEventListener("scroll", onScrollHeader, { passive: true });
-  onScrollHeader();
-
-  toggle?.addEventListener("click", () => {
-    if (menu?.classList.contains("is-open")) closeMenu();
-    else openMenu();
-  });
-
-  closeBtn?.addEventListener("click", () => closeMenu());
-
-  menu?.querySelectorAll("a[href]").forEach((link) => {
-    link.addEventListener("click", () => closeMenu(false));
-  });
-
-  window.addEventListener("keydown", (event) => {
-    if (!menu?.classList.contains("is-open")) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeMenu();
-    } else if (event.key === "Tab") {
-      const focusable = Array.from(menu.querySelectorAll("a[href], button:not([disabled])"))
-        .filter((element) => element.getClientRects().length > 0);
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menu = document.getElementById("menu-mobile");
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      menu.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.querySelector<HTMLElement>("[data-icon-open]")!.hidden = open;
+      btn.querySelector<HTMLElement>("[data-icon-close]")!.hidden = !open;
+    };
+    btn.addEventListener("click", () => set(menu.hidden));
+    menu.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) set(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) {
+        set(false);
+        btn.focus();
       }
-    }
-  });
-
-  menu?.addEventListener("click", (event) => {
-    if (event.target === menu) closeMenu();
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth >= 1280) closeMenu();
-  });
+    });
+  }
 </script>

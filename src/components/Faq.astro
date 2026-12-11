@@ -1,0 +1,18 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  items: { q: string; a: string }[];
+  size?: "lg" | "xl";
+}
+const { items, size = "xl" } = Astro.props;
+---
+<div class="divide-y divide-border border-y border-border">
+  {items.map((f) => (
+    <details class={`group ${size === "xl" ? "py-5" : "py-4"}`}>
+      <summary class={`flex cursor-pointer list-none items-center justify-between gap-4 font-display font-bold ${size === "xl" ? "text-xl" : "text-lg"}`}>
+        {f.q}<Icon name="chevron-down" class="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
+      </summary>
+      <p class={`${size === "xl" ? "mt-3" : "mt-2"} text-muted-foreground`}>{f.a}</p>
+    </details>
+  ))}
+</div>

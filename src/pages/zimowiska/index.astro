@@ -1,0 +1,13 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CategoryPage from "@/components/CategoryPage.astro";
+import { categories } from "@/data/site";
+---
+<BaseLayout
+  title="Zimowiska dla dzieci i młodzieży 8–17 lat – MK SPORT"
+  description="Tydzień w górach z nartami, instruktorem i opieką kadry. Wyjazd autokarem z Częstochowy."
+  ogTitle="Zimowiska dla dzieci i młodzieży – MK SPORT"
+  ogDescription="Tydzień w górach z nartami, instruktorem i opieką kadry. Wyjazd z Częstochowy."
+>
+  <CategoryPage data={categories.zimowiska} />
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+/** Kompaktowa karta aktualnego wyjazdu (O nas, profile, artykuły). */
+import { poronin } from "@/data/site";
+import Patch from "./Patch.astro";
+import Photo from "./Photo.astro";
+const p = poronin.hero[0];
+---
+<a href={poronin.href} class="card-hover group grid overflow-hidden rounded-photo border border-border hover:border-primary sm:grid-cols-[220px_1fr]">
+  {p ? <Photo src={p.src} alt={p.alt} sizes="(min-width: 640px) 220px, 100vw" class="h-48 w-full object-cover sm:h-full" /> : <div class="h-48 w-full bg-placeholder sm:h-full"></div>}
+  <div class="flex items-center gap-4 p-6">
+    <Patch kind="zima" size={64} />
+    <div>
+      <span class="inline-block rounded-full bg-jade px-3 py-0.5 text-sm font-semibold text-foreground">Zapisy trwają</span>
+      <p class="mt-1 font-display text-xl font-extrabold group-hover:text-primary">{poronin.title}</p>
+      <p class="text-muted-foreground">{poronin.dates} · {poronin.age} · od {poronin.priceFrom} zł</p>
+    </div>
+  </div>
+</a>

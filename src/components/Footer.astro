@@ -1,101 +1,121 @@
 ---
-import { siteConfig, navItemsPL, navItemsEN } from "../data/site";
+/**
+ * Stopka praktyczna: szybki kontakt (telefon, e-mail, social), najbliższe wyjazdy z terminami i wolnymi miejscami,
+ * dokumenty do pobrania, linki dla rodziców i dane firmy. Na telefonie dolny pasek ma zapas pod MobileBar.
+ */
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { email, footerCols, logo, phone, phoneHref, poronin, social } from "@/data/site";
+import { contact } from "@/data/parents";
+import { summerTrips } from "@/data/summer";
+import { TRACKING_ENABLED } from "@/data/forms";
 
-interface Props {
-  lang?: "pl" | "en";
-}
-
-const { lang = "pl" } = Astro.props;
-
-const nav = lang === "pl" ? navItemsPL : navItemsEN;
-const registerHref = lang === "pl" ? "/zapisy" : "/en/zapisy";
-
-const t =
-  lang === "pl"
-    ? {
-        aboutText:
-          "Obozy i kolonie dla dzieci i młodzieży. Aktywność, dobra organizacja, kontakt z rodzicami i wyjazdy, które zostają w pamięci na długo.",
-        navTitle: "Nawigacja",
-        contactTitle: "Kontakt",
-        socialTitle: "Social media",
-        rights: "Wszelkie prawa zastrzeżone.",
-      }
-    : {
-        aboutText:
-          "Camps and holiday trips for children and teenagers. Activity, good organization, parent communication and memorable trips.",
-        navTitle: "Navigation",
-        contactTitle: "Contact",
-        socialTitle: "Social media",
-        rights: "All rights reserved.",
-      };
+const plural = (n: number, one: string, few: string, many: string) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
+const upcoming = [
+  ...poronin.turnusy.map((t, i) => {
+    const seats = poronin.availability[i]?.seats ?? null;
+    return {
+      title: `Zimowisko ${poronin.place}, turnus ${i + 1}`,
+      date: t.replace(/^Turnus \d: /, ""),
+      href: poronin.href,
+      note: seats === null ? "zapisy trwają" : seats === 0 ? "brak miejsc" : `${plural(seats, "zostało", "zostały", "zostało")} ${seats} ${plural(seats, "miejsce", "miejsca", "miejsc")}`,
+      hot: seats !== null && seats > 0 && seats <= 10,
+      crit: seats !== null && seats > 0 && seats <= 3,
+    };
+  }),
+  ...summerTrips.map((t) => ({ title: t.title.replace(" 2027", ""), date: t.dates, href: `/kolonie-letnie/${t.slug}`, note: t.status.toLowerCase(), hot: false, crit: false })),
+].slice(0, 2); // Tylko dwa najbliższe terminy (lista jest w kolejności dat).
+const quick = "flex items-center gap-4 rounded-[24px] bg-background p-4 pr-6 transition-colors";
+const circle = "grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground";
+const head = "font-sans text-base font-bold tracking-normal";
 ---
+<footer class="print:hidden mt-24 border-t border-border bg-snow">
+  <!-- Szybki kontakt -->
+  <div class="container-site grid gap-3 pt-12 sm:grid-cols-2 lg:grid-cols-3">
+    <a href={phoneHref} class={`${quick} hover:bg-accent`}>
+      <span class={circle}><Icon name="phone" class="h-5 w-5" /></span>
+      <span><span class="block text-sm text-muted-foreground">Zadzwoń, tak najszybciej</span><span class="font-display text-xl font-extrabold">{phone}</span></span>
+    </a>
+    <a href={`mailto:${email}`} class={`${quick} hover:bg-accent`}>
+      <span class={circle}><Icon name="mail" class="h-5 w-5" /></span>
+      <span class="min-w-0"><span class="block text-sm text-muted-foreground">Napisz e-mail</span><span class="block font-display text-[15px] font-bold" set:html={email.replace("@", "<wbr>@")}></span></span>
+    </a>
+    <div class={`${quick} sm:col-span-2 lg:col-span-1`}>
+      <span class="flex gap-2">
+        <a href={social.facebook} rel="noopener" target="_blank" aria-label="MK SPORT na Facebooku" title="Facebook" class={`${circle} transition-transform hover:scale-110`}><Icon name="facebook" class="h-5 w-5" /></a>
+        <a href={social.instagram} rel="noopener" target="_blank" aria-label="MK SPORT na Instagramie" title="Instagram" class={`${circle} transition-transform hover:scale-110`}><Icon name="instagram" class="h-5 w-5" /></a>
+        <a href={social.tiktok} rel="noopener" target="_blank" aria-label="MK SPORT na TikToku" title="TikTok" class={`${circle} transition-transform hover:scale-110`}><Icon name="tiktok" class="h-5 w-5" /></a>
+      </span>
+      <span><span class="block text-sm text-muted-foreground">Zdjęcia i relacje</span><span class="font-display font-bold">Facebook, Instagram i TikTok</span></span>
+    </div>
+  </div>
 
-<footer class="footer footer-premium">
-  <div class="container">
-    <div class="footer-premium__top">
-      <div class="footer-premium__brand">
-        <div class="site-brand">
-          <div class="site-brand__logo site-brand__logo--image">
-            <img src="/images/logo/logo.png" alt="MK SPORT" width="42" height="42" />
-          </div>
-
-          <div class="site-brand__text">
-            <span class="site-brand__title">MK SPORT</span>
-            <span class="site-brand__subtitle">
-              {lang === "pl" ? "Obozy i kolonie dla dzieci" : "Camps for children"}
-            </span>
-          </div>
-        </div>
-
-        <p class="footer-premium__about">{t.aboutText}</p>
-      </div>
-
-      <div class="footer-premium__grid footer-premium__grid--clean">
-        <div>
-          <h3 class="footer__title">{t.navTitle}</h3>
-          <ul class="footer__list">
-            {nav.map((item) => (
-              <li><a href={item.href}>{item.label}</a></li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer__title">{t.contactTitle}</h3>
-          <ul class="footer__list">
-            <li><a href={`tel:${siteConfig.phoneRaw}`}>{siteConfig.phone}</a></li>
-            <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
-            <li><span class="footer__text">{siteConfig.owner}</span></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer__title">{t.socialTitle}</h3>
-          <ul class="footer__list">
-            <li><a href={siteConfig.facebook} target="_blank" rel="noreferrer">Facebook</a></li>
-            <li><a href={siteConfig.instagram} target="_blank" rel="noreferrer">Instagram</a></li>
-            <li><a href={registerHref}>{lang === "pl" ? "Formularz zapisów" : "Registration form"}</a></li>
-          </ul>
-        </div>
-      </div>
+  <div class="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.4fr_1fr_1fr]">
+    <!-- Marka i dane firmy -->
+    <div>
+      <Image src={logo} alt="MK SPORT" width={160} height={160} class="h-20 w-20" />
+      <p class="mt-4 max-w-xs text-[15px] text-muted-foreground">Zimowiska i kolonie dla dzieci i młodzieży 8–17 lat. Wyjazdy z Częstochowy.</p>
+      <address class="mt-5 space-y-0.5 text-sm not-italic text-muted-foreground">
+        <p class="font-semibold text-foreground">{contact.company}</p>
+        <p>{contact.address}</p>
+        <p>{contact.ids}</p>
+      </address>
     </div>
 
-    <div class="footer-premium__bottom">
-      <span>© 2026 MK SPORT. {t.rights}</span>
-      <div class="footer-privacy"><a href={lang === "pl" ? "/zapisy#dokumenty" : "/en/zapisy#dokumenty"}>{lang === "pl" ? "Dokumenty dla rodziców" : "Parent documents"}</a><a href={lang === "pl" ? "/polityka-prywatnosci" : "/en/polityka-prywatnosci"}>{lang === "pl" ? "Polityka prywatności" : "Privacy policy"}</a><button type="button" data-cookie-settings>{lang === "pl" ? "Ustawienia cookies" : "Cookie settings"}</button></div>
+    <!-- Najbliższe wyjazdy -->
+    <div>
+      <h2 class={head}>Najbliższe wyjazdy</h2>
+      <ul class="mt-4 space-y-2">
+        {upcoming.map((u) => (
+          <li>
+            <a href={u.href} class="group block rounded-2xl bg-background px-4 py-3 transition-colors hover:bg-accent">
+              <span class="block text-[15px] font-semibold group-hover:text-primary">{u.title}</span>
+              <span class="mt-1 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm text-muted-foreground">{u.date}</span>
+                <span class={`rounded-full px-2.5 py-0.5 text-xs font-bold ${u.crit ? "bg-urgent text-white" : u.hot ? "bg-foreground text-background" : "bg-jade/20 text-foreground"}`}>{u.note}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {footerCols.map((c, i) => (
+      <div>
+        <h2 class={head}>{c.title}</h2>
+        <ul class="mt-4 space-y-2 text-[15px]">
+          {c.links.map(([l, href]) => <li><a href={href} class="text-muted-foreground hover:text-primary">{l}</a></li>)}
+        </ul>
+        {i === 0 && (
+          <a href="/faq/dokumenty" class="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-primary bg-background px-4 py-2 text-sm font-bold text-primary hover:bg-accent">
+            <Icon name="download" class="h-4 w-4" /> Dokumenty do pobrania
+          </a>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <div class="border-t border-border">
+    <div class="container-site flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-24 pt-6 text-sm text-muted-foreground lg:pb-6">
+      <span class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <span>© {new Date().getFullYear()} MK SPORT Mateusz Kulig</span>
+        <span>Projekt i realizacja: <a href="https://sebastianbarys.pl/" target="_blank" rel="noopener" class="font-semibold hover:text-primary">Sebastian Baryś</a></span>
+      </span>
+      <span class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a href="/regulamin" class="hover:text-primary">Regulamin</a>
+        <a href="/polityka-prywatnosci" class="hover:text-primary">Polityka prywatności</a>
+        {TRACKING_ENABLED && <button type="button" data-cookie-settings class="hover:text-primary">Ustawienia cookies</button>}
+        <a href="#" class="inline-flex items-center gap-1 font-semibold text-primary" data-to-top><Icon name="arrow-up" class="h-4 w-4" /> Do góry</a>
+      </span>
     </div>
   </div>
 </footer>
 
-<style>
-  .footer-privacy{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.footer-privacy button{font:inherit;color:inherit;border:0;padding:8px 0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.footer-privacy button:focus-visible{outline:3px solid #147e9a;outline-offset:3px}
-  .footer-premium__grid--clean {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  @media (max-width: 900px) {
-    .footer-premium__grid--clean {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>("[data-to-top]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }),
+  );
+</script>

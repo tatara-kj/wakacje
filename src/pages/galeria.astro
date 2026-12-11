@@ -1,17 +1,131 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import PageHero from "../components/PageHero.astro";
-import PhotoGallery from "../components/PhotoGallery.astro";
-import GallerySelection from "../components/GallerySelection.astro";
-import { getGallerySections } from "../data/gallery";
-const sections = await getGallerySections("pl");
+import { getImage } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+import Patch from "@/components/Patch.astro";
+import Photo from "@/components/Photo.astro";
+import Videos from "@/components/Videos.astro";
+import { albums } from "@/data/gallery";
+
+const SHOW = 12; // tyle zdjęć widać od razu, resztę odsłania przycisk
+// Duże wersje do podglądu w lightboxie.
+const large = await Promise.all(
+  albums.map((a) => Promise.all(a.photos.map((p) => getImage({ src: p.src, width: Math.min(1800, p.src.width), format: "webp", quality: 82 })))),
+);
+const total = albums.reduce((n, a) => n + a.photos.length, 0);
+const btn = "flex h-12 w-12 items-center justify-center rounded-full bg-background text-foreground";
 ---
-<MainLayout title="Galeria" description="Zdjęcia z kolonii i zimowisk MK SPORT: Jarosławiec, Mazury i Poronin." lang="pl">
-  <Header lang="pl" currentPath="/galeria" />
-  <PageHero eyebrow="Galeria" title="Zobacz klimat naszych wyjazdów" lead="Miejsca, wspólne przygody i radość z wyjazdu. Kliknij zdjęcie, aby zobaczyć je w powiększeniu." />
-  <PhotoGallery sections={sections} lang="pl" />
-  <GallerySelection />
-  <Footer lang="pl" />
-</MainLayout>
+<BaseLayout
+  title="Zdjęcia i filmy z wyjazdów: zimowiska i kolonie – MK SPORT"
+  description="Zdjęcia z zimowiska w Poroninie i kolonii w Jarosławcu i na Mazurach. Zobacz, jak wyglądają wyjazdy MK SPORT."
+  ogTitle="Galeria – MK SPORT"
+  ogDescription="Poronin, Jarosławiec i Mazury na zdjęciach z naszych wyjazdów."
+>
+  <section class="container-site pt-10">
+    <Breadcrumbs items={[{ label: "Zdjęcia i filmy" }]} />
+    <h1 class="mt-6 text-[40px] font-extrabold md:text-6xl">Zdjęcia i filmy z naszych wyjazdów</h1>
+    <p class="mt-3 max-w-2xl text-[18px] text-muted-foreground">{total} zdjęć z naszych wyjazdów. Kliknij zdjęcie, żeby je powiększyć. Zdjęcia publikujemy za zgodą rodziców.</p>
+    <nav aria-label="Albumy" class="mt-8 flex flex-wrap gap-2">
+      {albums.map((a) => (
+        <a href={`#${a.id}`} class="chip inline-flex items-center gap-2 rounded-full border-2 border-border px-4 py-2 font-semibold hover:border-primary">{a.title} <span class="text-muted-foreground">{a.photos.length}</span></a>
+      ))}
+      <a href="#filmy" class="chip inline-flex items-center gap-2 rounded-full border-2 border-border px-4 py-2 font-semibold hover:border-primary">Filmy <span class="text-muted-foreground">2</span></a>
+    </nav>
+  </section>
+
+  {albums.map((a, ai) => (
+    <section id={a.id} class={`container-site mt-16 scroll-mt-28 ${a.kind === "lato" ? "accent-jade" : ""}`} data-album>
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <div class="flex items-center gap-5">
+          <Patch kind={a.kind} size={72} />
+          <div>
+            <p class="font-display text-sm font-bold uppercase tracking-wider text-primary">{a.kind === "zima" ? "Zimowisko" : "Kolonie letnie"}</p>
+            <h2 class="mt-1 text-[34px] font-extrabold md:text-5xl">{a.title}</h2>
+            <p class="mt-1 text-muted-foreground">{a.sub}</p>
+          </div>
+        </div>
+        <a href={a.href} class="btn btn-outline inline-flex items-center gap-2 rounded-full border-2 border-primary px-5 py-2.5 font-display text-[15px] font-bold text-primary">Zobacz wyjazd <Icon name="arrow-right" class="h-4 w-4" /></a>
+      </div>
+      <div class="columns-2 gap-3 sm:gap-4 lg:columns-3">
+        {a.photos.map((p, i) => (
+          <button type="button" class="mb-3 block w-full break-inside-avoid overflow-hidden rounded-photo sm:mb-4" data-full={large[ai]![i]!.src} data-alt={p.alt} aria-label={`Powiększ: ${p.alt}`} hidden={i >= SHOW ? true : undefined} data-more={i >= SHOW ? "" : undefined}>
+            <Photo src={p.src} alt={p.alt} sizes="(min-width: 1024px) 380px, 50vw" class="w-full transition-transform duration-500 hover:scale-[1.03]" />
+          </button>
+        ))}
+      </div>
+      {a.photos.length > SHOW && (
+        <button type="button" class="btn btn-outline mt-4 inline-flex items-center gap-2 rounded-full border-2 border-primary px-5 py-2.5 font-display text-[15px] font-bold text-primary" data-show-more>
+          Pokaż pozostałe zdjęcia ({a.photos.length - SHOW}) <Icon name="chevron-down" class="h-4 w-4" />
+        </button>
+      )}
+    </section>
+  ))}
+  <section id="filmy" class="container-site mt-16 scroll-mt-28">
+    <h2 class="mb-8 text-[34px] font-extrabold md:text-5xl">Filmy</h2>
+    <div class="max-w-2xl"><Videos /></div>
+  </section>
+  <div class="h-20 md:h-28" aria-hidden="true"></div>
+
+  <div role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia" hidden data-lightbox class="fixed inset-0 z-50 flex items-center justify-center bg-foreground/90 p-4">
+    <img src="" alt="" class="max-h-[85vh] max-w-full rounded-photo object-contain" data-lightbox-img />
+    <button type="button" class={`${btn} absolute right-4 top-4`} aria-label="Zamknij" data-lightbox-close><Icon name="x" /></button>
+    <button type="button" class={`${btn} absolute left-4`} aria-label="Poprzednie zdjęcie" data-lightbox-prev><Icon name="chevron-left" /></button>
+    <button type="button" class={`${btn} absolute right-4`} aria-label="Następne zdjęcie" data-lightbox-next><Icon name="chevron-right" /></button>
+  </div>
+</BaseLayout>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-lightbox]")!;
+  const img = box.querySelector<HTMLImageElement>("[data-lightbox-img]")!;
+  let list: HTMLButtonElement[] = [];
+  let index = 0;
+  let opener: HTMLElement | null = null;
+
+  const show = (i: number) => {
+    index = (i + list.length) % list.length;
+    const b = list[index]!;
+    img.src = b.dataset.full ?? "";
+    img.alt = b.dataset.alt ?? "";
+  };
+  const open = (btn: HTMLButtonElement) => {
+    list = [...btn.closest("[data-album]")!.querySelectorAll<HTMLButtonElement>("[data-full]")].filter((b) => !b.hidden);
+    opener = btn;
+    show(list.indexOf(btn));
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+    box.querySelector<HTMLElement>("[data-lightbox-close]")!.focus();
+  };
+  const close = () => {
+    box.hidden = true;
+    document.body.style.overflow = "";
+    opener?.focus();
+  };
+
+  document.querySelectorAll<HTMLButtonElement>("[data-full]").forEach((b) => b.addEventListener("click", () => open(b)));
+  // „Pokaż pozostałe”: odsłania resztę albumu.
+  document.querySelectorAll<HTMLButtonElement>("[data-show-more]").forEach((more) =>
+    more.addEventListener("click", () => {
+      const album = more.closest("[data-album]")!;
+      const hidden = [...album.querySelectorAll<HTMLElement>("[data-more]")];
+      hidden.forEach((el) => (el.hidden = false));
+      more.remove();
+      hidden[0]?.focus();
+    }),
+  );
+  // Adresy ze starej strony: /galeria?oboz=jaroslawiec, ?oboz=poronin-zimowy
+  const oboz = new URLSearchParams(location.search).get("oboz");
+  if (oboz) document.getElementById(oboz === "poronin-zimowy" ? "poronin" : oboz)?.scrollIntoView();
+  box.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest("[data-lightbox-prev]")) show(index - 1);
+    else if (t.closest("[data-lightbox-next]")) show(index + 1);
+    else if (t.closest("[data-lightbox-close]") || t === box) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowRight") show(index + 1);
+    if (e.key === "ArrowLeft") show(index - 1);
+  });
+</script>

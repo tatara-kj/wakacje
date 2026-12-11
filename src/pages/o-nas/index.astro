@@ -1,0 +1,109 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+import Photo from "@/components/Photo.astro";
+import SectionTitle from "@/components/SectionTitle.astro";
+import StaffGrid from "@/components/StaffGrid.astro";
+import TripCtaBand from "@/components/TripCtaBand.astro";
+import { about, photos } from "@/data/site";
+import { photoOf } from "@/data/gallery";
+const hero = photos[about.heroPhoto]!;
+const heroSmall = photoOf("jaroslawiec", "10")!;
+// Zdjęcia do bloków „Kim jesteśmy? / Co robimy? / Dlaczego to robimy?”.
+const blockPhotos = [photoOf("poronin", "21")!, photoOf("poronin", "25")!, photoOf("jaroslawiec", "31")!];
+---
+<BaseLayout
+  title="O nas – MK SPORT, wyjazdy dla dzieci z Częstochowy"
+  description="Poznaj ekipę MK SPORT: kto jedzie z dziećmi i jak dbamy o bezpieczeństwo na wyjazdach."
+  ogTitle="O nas – MK SPORT"
+  ogDescription="Mała ekipa z Częstochowy, którą znasz z imienia."
+>
+  <section class="container-site pt-10">
+    <Breadcrumbs items={[{ label: "O nas" }]} />
+    <div class="mt-6 grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+      <div class="min-w-0">
+        <p class="font-display text-sm font-bold uppercase tracking-wider text-primary">O nas</p>
+        <h1 class="mt-3 text-[38px] font-extrabold md:text-6xl">{about.title}</h1>
+        <p class="mt-5 text-[20px] text-muted-foreground">{about.lead}</p>
+        <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+          {about.highlights.map((h) => (
+            <li class="flex items-center gap-3 rounded-[20px] bg-accent px-4 py-3 font-semibold text-accent-foreground">
+              <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>{h}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="relative pb-10 sm:pb-16 sm:pr-10">
+        <Photo src={hero.src} alt={hero.alt} eager sizes="(min-width: 1024px) 600px, 100vw" class="aspect-[4/3] w-full rounded-photo object-cover" />
+        <Photo src={heroSmall.src} alt={heroSmall.alt} sizes="260px" class="absolute bottom-0 right-0 hidden aspect-square w-[42%] rounded-photo border-[6px] border-background object-cover shadow-xl sm:block" />
+      </div>
+    </div>
+  </section>
+
+  <div class="h-20 md:h-28" aria-hidden="true"></div>
+
+  <section class="container-site">
+    <SectionTitle kicker="Nasza historia" title="Kilka słów o MK SPORT" />
+    <ol class="grid gap-6 md:grid-cols-3">
+      {about.blocks.map((b, i) => (
+        <li class="group flex flex-col overflow-hidden rounded-photo border border-border">
+          <div class="relative h-56 overflow-hidden">
+            <Photo src={blockPhotos[i]!.src} alt={blockPhotos[i]!.alt} sizes="(min-width: 768px) 400px, 100vw" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <span class="absolute left-4 top-4 grid h-12 w-12 place-items-center rounded-full bg-background font-display text-lg font-extrabold text-primary" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          </div>
+          <div class="p-6 md:p-7">
+            <h3 class="text-2xl font-extrabold">{b.t}</h3>
+            <p class="mt-2 text-[17px] text-muted-foreground">{b.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="h-16 md:h-20" aria-hidden="true"></div>
+
+  <section class="px-3">
+    <figure class="mx-auto max-w-[1240px] rounded-photo bg-primary px-6 py-12 text-center text-primary-foreground md:px-16 md:py-16">
+      <blockquote class="mx-auto max-w-4xl font-display text-[28px] font-extrabold leading-tight md:text-5xl">„{about.quote}”</blockquote>
+      <figcaption class="mt-5 font-semibold text-primary-foreground/85">Ekipa MK SPORT</figcaption>
+    </figure>
+  </section>
+
+  <div class="h-20 md:h-28" aria-hidden="true"></div>
+
+  <section id="kadra" class="container-site scroll-mt-28">
+    <SectionTitle title="Kto jest z dziećmi?" />
+    <StaffGrid />
+  </section>
+
+  <div class="h-20 md:h-28" aria-hidden="true"></div>
+
+  <section class="container-site grid gap-12 md:grid-cols-2">
+    <div>
+      <SectionTitle title="Jak dbamy o bezpieczeństwo?" />
+      <ol class="space-y-4">
+        {about.safety.map((x, i) => (
+          <li class="flex gap-4 border-b border-border pb-4">
+            <span class="font-display text-xl font-extrabold text-primary">{String(i + 1).padStart(2, "0")}</span>
+            <p>{x}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="rounded-photo bg-snow p-8 md:mt-24">
+      <h2 class="text-3xl font-extrabold">Dokumenty i zgłoszenia</h2>
+      <dl class="mt-6 space-y-4">
+        {about.documents.filter((d) => !("validTo" in d) || Date.parse(`${d.validTo}T23:59:59+01:00`) >= Date.now()).map((d) => (
+          <div class="border-b border-border pb-4">
+            <dt class="font-semibold">{d.t}</dt>
+            <dd class="mt-1 text-muted-foreground">{d.v || d.fallback}</dd>
+            {"href" in d && d.href && <dd class="mt-2"><a href={d.href} target="_blank" class="inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4"><Icon name="download" class="h-4 w-4" />Certyfikat gwarancji (PDF)</a></dd>}
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <TripCtaBand />
+</BaseLayout>

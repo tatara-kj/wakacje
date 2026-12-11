@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+const site = Astro.site ?? new URL("https://www.mk-sport.pl");
+const all = [{ label: "Strona główna", href: "/" }, ...items];
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: all.map((it, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: it.label,
+    item: new URL(it.href ?? Astro.url.pathname, site).href,
+  })),
+};
+---
+<nav aria-label="Ścieżka" class="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+  <a href="/" class="hover:text-primary">Strona główna</a>
+  {items.map((it) => (
+    <span class="flex items-center gap-1">
+      <Icon name="chevron-right" class="h-4 w-4" />
+      {it.href ? <a href={it.href} class="hover:text-primary">{it.label}</a> : <span class="font-semibold text-foreground" aria-current="page">{it.label}</span>}
+    </span>
+  ))}
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />

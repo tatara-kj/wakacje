@@ -1,0 +1,26 @@
+---
+/** Karta opinii: gwiazdki, etykieta wyjazdu, treść i podpis z kółkiem z inicjałami (kolor wg wyjazdu). */
+import Icon from "./Icon.astro";
+import type { Review } from "@/data/site";
+interface Props {
+  r: Review;
+  class?: string;
+}
+const { r, class: cls = "" } = Astro.props;
+const tripLabel = r.trip === "zima" ? "Zimowisko" : r.trip === "lato" ? "Kolonie" : r.trip === "oba" ? "Zimowiska i kolonie" : null;
+const avatar = r.trip === "zima" ? "bg-primary text-primary-foreground" : r.trip === "lato" ? "bg-jade text-foreground" : "bg-foreground text-background";
+const initials = r.name.replace(/[^\p{L}\s-]/gu, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+---
+<figure class={`flex flex-col rounded-photo border border-border bg-background p-6 ${cls}`}>
+  <div class="flex items-center justify-between gap-3">
+    <div class="flex gap-0.5 text-primary" role="img" aria-label="5 na 5 gwiazdek">
+      {Array.from({ length: 5 }, () => <Icon name="star" class="h-4 w-4 fill-current" />)}
+    </div>
+    {tripLabel && <span class={`rounded-full px-2.5 py-0.5 text-xs font-bold ${r.trip === "lato" ? "bg-jade/20 text-foreground" : "bg-accent text-accent-foreground"}`}>{tripLabel}</span>}
+  </div>
+  <blockquote class="mt-4 flex-1 text-[17px]">„{r.text}”</blockquote>
+  <figcaption class="mt-5 flex items-center gap-3 border-t border-border pt-4">
+    <span class={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-display text-sm font-extrabold ${avatar}`} aria-hidden="true">{initials}</span>
+    <span><span class="block font-display font-bold">{r.name}</span><span class="text-sm text-muted-foreground">{r.ctx}</span></span>
+  </figcaption>
+</figure>

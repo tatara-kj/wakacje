@@ -1,0 +1,71 @@
+{
+  "nazwa": "Ostrów Pieckowskie",
+  "kolejnosc": 2,
+  "albumId": "ostrow-pieckowskie",
+  "title": "Kolonie Mazury 2027, Ostrów Pieckowskie",
+  "short": "Jezioro, las i zajęcia na wodzie",
+  "place": "Ostrów Pieckowskie, Mazury",
+  "region": "Mazury",
+  "dates": "05–14.08.2027",
+  "age": "8–17 lat",
+  "ages": [
+    "8–11",
+    "12–14",
+    "15–17"
+  ],
+  "price": "od marca",
+  "status": "Zapisy trwają",
+  "intro": [
+    "Kolonie na Mazurach są dla dzieci, które lubią naturę, wodę i aktywny wypoczynek. Każdy dzień zaczynamy wśród jezior i lasów, a program stawia na ruch, integrację i dobrą zabawę.",
+    "Mieszkamy w sprawdzonym ośrodku MazuryCamp, w zielonej okolicy tuż nad jeziorem. To bezpieczne miejsce z dużymi możliwościami zajęć na lądzie i na wodzie."
+  ],
+  "program": [
+    "Zajęcia i zabawy nad jeziorem",
+    "Kąpiele pod opieką ratownika",
+    "Rejsy i aktywności wodne",
+    "Gry terenowe i przygodowe w lesie",
+    "Zawody sportowe i turnieje drużynowe",
+    "Ogniska, dyskoteki i wieczorne animacje",
+    "Kreatywne warsztaty i zabawy integracyjne"
+  ],
+  "included": [
+    "Bilety wstępu na wszystkie zaplanowane atrakcje",
+    "Przejazd autokarem z Częstochowy",
+    "Nocleg w domkach w ośrodku nad jeziorem",
+    "Pełne wyżywienie: śniadanie, obiad i kolacja",
+    "Ubezpieczenie NNW na czas kolonii",
+    "Opieka wykwalifikowanej kadry pedagogów"
+  ],
+  "details": [
+    {
+      "t": "Termin",
+      "v": "05–14.08.2027"
+    },
+    {
+      "t": "Wiek uczestników",
+      "v": "8–17 lat"
+    },
+    {
+      "t": "Cena",
+      "v": "dostępna od marca"
+    },
+    {
+      "t": "Zakwaterowanie",
+      "v": "Ośrodek MazuryCamp nad jeziorem"
+    },
+    {
+      "t": "Wyżywienie",
+      "v": "Pełne wyżywienie"
+    },
+    {
+      "t": "Transport",
+      "v": "Autokar z Częstochowy"
+    }
+  ],
+  "closing": "Aktywny wypoczynek blisko natury, bez dodatkowych kosztów na miejscu.",
+  "cover": {
+    "okladka": "03",
+    "mozaika1": "24",
+    "mozaika2": "21"
+  }
+}

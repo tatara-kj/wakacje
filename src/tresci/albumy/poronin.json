@@ -1,0 +1,289 @@
+{
+  "nazwa": "Poronin",
+  "kolejnosc": 1,
+  "rodzaj": "zima",
+  "podpis": "Góry, narty i zimowe atrakcje",
+  "link": "/zimowiska/poronin-2027",
+  "zdjecia": [
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 1",
+        "slug": "01"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/01/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 2",
+        "slug": "02"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/02/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 3",
+        "slug": "03"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/03/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 4",
+        "slug": "04"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/04/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 5",
+        "slug": "05"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/05/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 6",
+        "slug": "06"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/06/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 7",
+        "slug": "07"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/07/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 8",
+        "slug": "08"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/08/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 9",
+        "slug": "09"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/09/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 10",
+        "slug": "10"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/10/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 11",
+        "slug": "12"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/12/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 12",
+        "slug": "13"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/13/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 13",
+        "slug": "14"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/14/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 14",
+        "slug": "16"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/16/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 15",
+        "slug": "17"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/17/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 16",
+        "slug": "18"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/18/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 17",
+        "slug": "19"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/19/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 18",
+        "slug": "20"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/20/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 19",
+        "slug": "21"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/21/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 20",
+        "slug": "22"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/22/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 21",
+        "slug": "23"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/23/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 22",
+        "slug": "24"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/24/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 23",
+        "slug": "25"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/25/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 24",
+        "slug": "26"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/26/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 25",
+        "slug": "27"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/27/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 26",
+        "slug": "28"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/28/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 27",
+        "slug": "29"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/29/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 28",
+        "slug": "30"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/30/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 29",
+        "slug": "31"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/31/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 30",
+        "slug": "32"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/32/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 31",
+        "slug": "33"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/33/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 32",
+        "slug": "34"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/34/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 33",
+        "slug": "35"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/35/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 34",
+        "slug": "36"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/36/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 35",
+        "slug": "37"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/37/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 36",
+        "slug": "38"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/38/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 37",
+        "slug": "39"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/39/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 38",
+        "slug": "40"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/40/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 39",
+        "slug": "41"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/41/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Zimowisko w Poroninie, zdjęcie 40",
+        "slug": "42"
+      },
+      "plik": "/src/assets/galeria/poronin/zdjecia/42/plik.jpg"
+    }
+  ]
+}

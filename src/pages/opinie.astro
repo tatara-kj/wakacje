@@ -1,0 +1,142 @@
+---
+/**
+ * Opinie rodziców: wyróżniona opinia, motywy powtarzające się w opiniach, filtr i mozaika kart ze zdjęciami.
+ * Liczby w „Co rodzice piszą najczęściej” policzone ręcznie z treści 17 opinii (indeksy w tablicy reviews),
+ * więc po dodaniu nowych opinii trzeba je uzupełnić.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+import Photo from "@/components/Photo.astro";
+import ReviewCard from "@/components/ReviewCard.astro";
+import TripCtaBand from "@/components/TripCtaBand.astro";
+import { photoOf } from "@/data/gallery";
+import { opinionsPage as o, reviews, type Review } from "@/data/site";
+
+const featured = reviews[0]!;
+const total = reviews.length;
+const themes = [
+  { n: [0, 1, 3, 4, 6, 8, 9, 10, 13, 15].length, label: "pisze o opiece nad dziećmi", bar: "bg-primary" },
+  { n: [0, 2, 3, 5, 6, 7, 9, 12, 14, 15].length, label: "chwali program i atrakcje", bar: "bg-jade" },
+  { n: [2, 3, 4, 5, 6, 8, 9, 10, 15].length, label: "wyróżnia kadrę i opiekunów", bar: "bg-primary" },
+  { n: [0, 2, 3, 5, 8, 12].length, label: "pisze, że dziecko chce jechać znowu", bar: "bg-jade" },
+];
+const initials = (name: string) => name.replace(/[^\p{L}\s-]/gu, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+
+// Mozaika: po co trzeciej opinii zdjęcie z wyjazdu (widoczne tylko przy „Wszystkie”).
+const inserts = [photoOf("jaroslawiec", "25")!, photoOf("poronin", "41")!, photoOf("jaroslawiec", "28")!, photoOf("poronin", "27")!];
+const rest = reviews.slice(1);
+type Item = { kind: "review"; r: Review } | { kind: "photo"; img: (typeof inserts)[number] };
+const items: Item[] = [];
+rest.forEach((r, i) => {
+  items.push({ kind: "review", r });
+  if (i % 4 === 2 && inserts.length) items.push({ kind: "photo", img: inserts.shift()! });
+});
+const count = (k: "zima" | "lato") => rest.filter((r) => r.trip === k || r.trip === "oba").length;
+---
+<BaseLayout
+  title="Opinie rodziców – MK SPORT"
+  description="Prawdziwe opinie rodziców o zimowiskach i koloniach MK SPORT: opieka, kadra, program i atrakcje."
+  ogDescription="Opinie rodziców o wyjazdach MK SPORT."
+>
+  <section class="container-site pt-10">
+    <Breadcrumbs items={[{ label: "O nas", href: "/o-nas" }, { label: "Opinie" }]} />
+    <div class="mt-6 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+      <div class="min-w-0">
+        <p class="font-display text-sm font-bold uppercase tracking-wider text-primary">Opinie</p>
+        <h1 class="mt-3 text-[40px] font-extrabold md:text-6xl">{o.title}</h1>
+        <p class="mt-4 text-[19px] text-muted-foreground">{o.intro}</p>
+        <div class="mt-7 flex items-center gap-5">
+          <p class="font-display text-7xl font-extrabold leading-none text-primary">{total}</p>
+          <p class="text-[17px] font-semibold leading-snug">prawdziwych opinii<br /><span class="font-normal text-muted-foreground">od rodziców uczestników</span></p>
+        </div>
+      </div>
+      <figure class="relative rounded-photo bg-primary p-8 text-primary-foreground md:p-12">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex gap-0.5" role="img" aria-label="5 na 5 gwiazdek">
+            {Array.from({ length: 5 }, () => <Icon name="star" class="h-6 w-6 fill-current" />)}
+          </div>
+          <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-jade text-foreground" aria-hidden="true"><Icon name="quote" class="h-6 w-6 fill-current" /></span>
+        </div>
+        <blockquote class="mt-5 font-display text-2xl font-bold leading-snug md:text-[32px]">{featured.text}</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <span class="grid h-12 w-12 place-items-center rounded-full bg-background font-display font-extrabold text-primary">{initials(featured.name)}</span>
+          <span><span class="block font-display font-bold">{featured.name}</span><span class="text-sm text-primary-foreground/80">{featured.ctx}</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="h-16 md:h-24" aria-hidden="true"></div>
+
+  <section class="container-site">
+    <h2 class="text-[30px] font-extrabold md:text-4xl">Co rodzice piszą najczęściej?</h2>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {themes.map((t) => (
+        <li class="rounded-photo bg-snow p-6">
+          <p class="font-display font-extrabold"><span class="text-5xl">{t.n}</span> <span class="text-xl text-muted-foreground">z {total}</span></p>
+          <div class="mt-3 h-2.5 overflow-hidden rounded-full bg-muted"><div class={`h-full rounded-full ${t.bar}`} style={`width:${Math.round((t.n / total) * 100)}%`}></div></div>
+          <p class="mt-3 font-semibold">rodziców {t.label}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="h-16 md:h-24" aria-hidden="true"></div>
+
+  <section class="container-site">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="text-[30px] font-extrabold md:text-4xl">Pozostałe opinie</h2>
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Pokaż opinie" data-review-filter>
+        {[["", "Wszystkie", rest.length], ["zima", "Zimowiska", count("zima")], ["lato", "Kolonie", count("lato")]].map(([k, l, n]) => (
+          <button type="button" data-trip={k} aria-pressed={k === "" ? "true" : "false"} class="chip rounded-full border-2 border-border px-4 py-1.5 font-semibold hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground">{l} <span class="opacity-70">{n}</span></button>
+        ))}
+      </div>
+    </div>
+    <div class="mt-8 columns-1 gap-5 md:columns-2 lg:columns-3" data-review-list>
+      {items.map((it) =>
+        it.kind === "photo" ? (
+          <div class="mb-5 break-inside-avoid" data-photo>
+            <Photo src={it.img.src} alt={it.img.alt} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class="w-full rounded-photo object-cover" />
+          </div>
+        ) : (
+          <div class="mb-5 break-inside-avoid" data-trip={it.r.trip ?? ""}><ReviewCard r={it.r} /></div>
+        ),
+      )}
+    </div>
+  </section>
+
+  <section class="container-site mt-16">
+    <div class="flex flex-col gap-6 rounded-photo bg-snow p-8 md:flex-row md:items-center md:justify-between md:p-10">
+      <div>
+        <h2 class="text-3xl font-extrabold">{o.more.some((m) => m.href && m.label.includes("Google")) ? "Więcej opinii na Facebooku i w Google" : "Więcej opinii na Facebooku"}</h2>
+        <p class="mt-1 text-muted-foreground">Twoje dziecko było z nami? Twoja opinia pomoże innym rodzicom w wyborze.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        {o.more.filter((m) => m.href).map((m) => (
+          <div>
+            <a href={m.href} rel="noopener" target="_blank" class="btn btn-outline inline-flex items-center gap-2 rounded-full border-2 border-primary bg-background px-5 py-2.5 font-display font-bold text-primary">{m.label.includes("Facebook") && <Icon name="facebook" class="h-4 w-4" />}{m.label} <Icon name="arrow-up-right" class="h-4 w-4" /></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <TripCtaBand />
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-review-filter]").forEach((group) => {
+    const list = document.querySelector<HTMLElement>("[data-review-list]");
+    if (!list) return;
+    const reviews = list.querySelectorAll<HTMLElement>("[data-trip]");
+    const photos = list.querySelectorAll<HTMLElement>("[data-photo]");
+    group.querySelectorAll<HTMLButtonElement>("button").forEach((b) =>
+      b.addEventListener("click", () => {
+        const k = b.dataset.trip ?? "";
+        group.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        reviews.forEach((it) => (it.hidden = !!k && it.dataset.trip !== k && it.dataset.trip !== "oba"));
+        photos.forEach((p) => (p.hidden = !!k));
+      }),
+    );
+  });
+</script>

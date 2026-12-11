@@ -1,0 +1,112 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+import Note from "@/components/Note.astro";
+import Photo from "@/components/Photo.astro";
+import RoleBadge from "@/components/RoleBadge.astro";
+import SectionTitle from "@/components/SectionTitle.astro";
+import TripCard from "@/components/TripCard.astro";
+import { photos, profileTemplate as t, staff } from "@/data/site";
+
+export function getStaticPaths() {
+  return staff.map((s, i) => ({ params: { slug: s.slug }, props: { i } }));
+}
+const { i } = Astro.props as { i: number };
+const p = staff[i]!;
+const prev = staff[(i - 1 + staff.length) % staff.length]!;
+const next = staff[(i + 1) % staff.length]!;
+const title = p.placeholder ? "Kadra – MK SPORT" : `${p.name} – ${p.role} – MK SPORT`;
+---
+<BaseLayout
+  title={title}
+  description={p.tagline ? `${p.name}, ${p.role.toLowerCase()} MK SPORT. ${p.tagline}` : `${p.role} na wyjazdach MK SPORT dla dzieci i młodzieży.`}
+  ogDescription="Poznaj osobę, która jedzie z Twoim dzieckiem."
+  noindex={p.placeholder}
+>
+  <section class="container-site pt-10">
+    <Breadcrumbs items={[{ label: "O nas", href: "/o-nas" }, { label: p.name }]} />
+    <div class="mt-8 grid gap-10 md:grid-cols-[minmax(0,420px)_1fr] md:items-center">
+      <div class="relative">
+        {p.photo ? (
+          <Photo src={p.photo} alt={`${p.name}, ${p.role.toLowerCase()} MK SPORT`} sizes="(min-width: 768px) 420px, 100vw" eager class="aspect-[4/5] w-full rounded-photo object-cover" />
+        ) : (
+          <div class="flex aspect-[4/5] items-center justify-center rounded-photo bg-snow"><RoleBadge label={p.badge} size={220} /></div>
+        )}
+        {p.photo && <div class="absolute -bottom-5 -right-3 rounded-full bg-background p-1.5"><RoleBadge label={p.badge} size={112} /></div>}
+      </div>
+      <div class="min-w-0">
+        {p.placeholder && <Note>Profil szablonowy: dane do uzupełnienia</Note>}
+        <h1 class="mt-4 text-[40px] font-extrabold md:text-6xl">{p.name}</h1>
+        <p class="mt-2 font-display text-xl font-bold text-primary">{p.role}</p>
+        {p.bio ? (
+          <>
+            <p class="mt-6 max-w-xl font-display text-2xl font-bold leading-snug">{p.tagline}</p>
+            <div class="mt-5 max-w-xl space-y-4 text-[18px] text-muted-foreground">{p.bio.map((b) => <p>{b}</p>)}</div>
+          </>
+        ) : (
+          <>
+            <p class="mt-4">Na wyjazdach z MK SPORT od: <span class="font-semibold">{t.since}</span></p>
+            <p class="mt-6 max-w-xl text-[18px] text-muted-foreground">{t.bio}</p>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {p.facts ? (
+    <section class="container-site mt-24 grid gap-12 md:grid-cols-2">
+      <div>
+        <SectionTitle title="W skrócie" />
+        <ul class="space-y-3">
+          {p.facts.map((f) => <li class="flex gap-2 border-b border-border pb-3"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-jade" />{f}</li>)}
+        </ul>
+      </div>
+      <div>
+        <SectionTitle title="Uprawnienia" />
+        {p.licenses ? (
+          <ul class="space-y-3">
+            {p.licenses.map((l) => <li class="flex gap-2 border-b border-border pb-3"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-jade" />{l}</li>)}
+          </ul>
+        ) : (
+          <p class="rounded-photo bg-snow p-6 text-[17px]">Wyjazdy MK SPORT prowadzi kadra z uprawnieniami wychowawcy i kierownika wypoczynku. Każdy wyjazd zgłaszamy do Kuratorium Oświaty. <a href="/faq/bezpieczenstwo" class="font-semibold text-primary underline underline-offset-4">Jak dbamy o bezpieczeństwo?</a></p>
+        )}
+      </div>
+    </section>
+  ) : (
+    <section class="container-site mt-24 grid gap-12 md:grid-cols-2">
+      <div>
+        <SectionTitle title="Uprawnienia" />
+        <ul class="space-y-3">
+          {t.licenses.map((l) => <li class="flex gap-2 border-b border-border pb-3"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-jade" />{l}</li>)}
+        </ul>
+      </div>
+      <div>
+        <SectionTitle title="Za co lubią mnie dzieci" />
+        <blockquote class="rounded-photo bg-snow p-8 font-display text-2xl font-bold leading-snug">„{t.quote}”</blockquote>
+      </div>
+    </section>
+  )}
+
+  <section class="container-site mt-24">
+    <SectionTitle title="Na jakich wyjazdach jestem" />
+    <TripCard />
+  </section>
+
+  <section class="container-site mt-24">
+    <SectionTitle title="Z wyjazdów" />
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
+      {t.gallery.map((g) => <Photo src={photos[g]!.src} alt={photos[g]!.alt} sizes="(min-width: 768px) 400px, 50vw" class="aspect-square w-full rounded-[24px] object-cover" />)}
+    </div>
+  </section>
+
+  <nav aria-label="Inne osoby z kadry" class="container-site mt-20 grid gap-3 border-t border-border pt-8 sm:grid-cols-3 sm:items-center">
+    <a href={`/o-nas/${prev.slug}`} class="flex items-center gap-2 font-semibold hover:text-primary">
+      <Icon name="arrow-left" class="h-4 w-4 shrink-0" /><span><span class="block text-sm text-muted-foreground">Poprzednia osoba</span>{prev.name} · {prev.role}</span>
+    </a>
+    <a href="/o-nas#kadra" class="text-center font-display font-bold text-primary underline underline-offset-4">Cała kadra</a>
+    <a href={`/o-nas/${next.slug}`} class="flex items-center justify-end gap-2 text-right font-semibold hover:text-primary">
+      <span><span class="block text-sm text-muted-foreground">Następna osoba</span>{next.name} · {next.role}</span><Icon name="arrow-right" class="h-4 w-4 shrink-0" />
+    </a>
+  </nav>
+</BaseLayout>

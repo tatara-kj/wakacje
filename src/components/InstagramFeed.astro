@@ -1,0 +1,48 @@
+---
+/**
+ * Podgląd profilu na Instagramie przez Elfsight (ten sam widżet co na obecnej stronie mk-sport.pl).
+ * Ładuje się dopiero po zgodzie na treści zewnętrzne (ConsentManager, kategoria „functional”).
+ */
+import { social } from "@/data/site";
+import Icon from "./Icon.astro";
+import { TRACKING_ENABLED } from "@/data/forms";
+const APP = "elfsight-app-76883f26-1d9d-4d0e-b17c-9b7c77603ca4";
+---
+<div data-instagram={TRACKING_ENABLED ? APP : undefined}>
+  <div class="flex flex-col items-start gap-4 rounded-photo bg-snow p-8 md:flex-row md:items-center md:justify-between" data-instagram-placeholder>
+    <div>
+      <p class="font-display text-xl font-extrabold">Zdjęcia i relacje z wyjazdów na Instagramie</p>
+      <p class="mt-1 max-w-xl text-[15px] text-muted-foreground">{TRACKING_ENABLED ? "Podgląd profilu ładuje się z zewnętrznego serwisu, dlatego pokażemy go po Twojej zgodzie." : "Zdjęcia, relacje i codzienny klimat naszych wyjazdów."}</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      {TRACKING_ENABLED && <button type="button" class="btn btn-primary rounded-full bg-primary px-5 py-2.5 font-display text-[15px] font-bold text-primary-foreground" data-instagram-allow>Pokaż Instagram</button>}
+      <a href={social.instagram} target="_blank" rel="noopener" class="btn btn-outline inline-flex items-center gap-2 rounded-full border-2 border-primary px-5 py-2 font-display text-[15px] font-bold text-primary">Otwórz profil <Icon name="arrow-up-right" class="h-4 w-4" /></a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const w = window as unknown as { mkConsent?: () => { functional: boolean }; mkGrant?: (c: { functional: boolean }) => void };
+  // Gdy pomiar jest wyłączony (TRACKING_ENABLED = false), element nie ma data-instagram i skrypt nic nie robi.
+  document.querySelectorAll<HTMLElement>("[data-instagram]").forEach((root) => {
+    const show = () => {
+      if (root.dataset.shown) return;
+      root.dataset.shown = "";
+      root.querySelector("[data-instagram-placeholder]")?.remove();
+      const app = document.createElement("div");
+      app.className = root.dataset.instagram!;
+      app.setAttribute("data-elfsight-app-lazy", "");
+      root.append(app);
+      if (!document.querySelector("script[data-mk-service=elfsight]")) {
+        const s = document.createElement("script");
+        s.src = "https://static.elfsight.com/platform/platform.js";
+        s.async = true;
+        s.dataset.mkService = "elfsight";
+        document.head.append(s);
+      }
+    };
+    if (w.mkConsent?.().functional) show();
+    document.addEventListener("mk-consent", (e) => (e as CustomEvent<{ functional: boolean }>).detail.functional && show());
+    root.querySelector("[data-instagram-allow]")?.addEventListener("click", () => w.mkGrant?.({ functional: true }));
+  });
+</script>

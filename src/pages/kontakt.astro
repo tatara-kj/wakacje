@@ -1,109 +1,59 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import PageHero from "../components/PageHero.astro";
-import { siteConfig } from "../data/site";
-import contactData from "../../content/contact/main.json";
-import privacy from "../../content/privacy/main.json";
-
-const contact = contactData.pl;
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+import ThankYou from "@/components/ThankYou.astro";
+import { phone, phoneHref } from "@/data/site";
+import { contact as c } from "@/data/parents";
+import { field, label } from "@/data/forms";
 ---
+<BaseLayout
+  title="Kontakt – MK SPORT, Częstochowa"
+  description={`Zadzwoń do MK SPORT: ${phone}. Wyjazdy dla dzieci i młodzieży z Częstochowy.`}
+  ogTitle="Kontakt – MK SPORT"
+  ogDescription={`Tel. ${phone}, Częstochowa.`}
+>
+  <section class="container-site pt-10">
+    <Breadcrumbs items={[{ label: "Kontakt" }]} />
+    <h1 class="mt-6 text-[40px] font-extrabold md:text-6xl">{c.title}</h1>
+    <p class="mt-3 text-[18px] text-muted-foreground">{c.intro}</p>
+    <a href={phoneHref} class="mt-8 inline-flex items-center gap-4 font-display text-[44px] font-extrabold tracking-tight text-primary md:text-7xl">
+      <Icon name="phone" class="h-10 w-10 shrink-0 md:h-14 md:w-14" /> {phone}
+    </a>
 
-<MainLayout title="Kontakt" description="Kontakt MK SPORT" lang="pl">
-  <Header lang="pl" currentPath="/kontakt" />
-
-  <PageHero
-    eyebrow={contact.pageEyebrow}
-    title={contact.pageTitle}
-    lead={contact.pageLead}
-  />
-
-  <section class="section">
-    <div class="container">
-      <div class="contact-premium">
-        <div class="contact-premium__main card">
-          <div class="contact-premium__top">
-            <div class="eyebrow">{contact.mainEyebrow}</div>
-            <h2 class="section-title">{contact.mainTitle}</h2>
-            <p class="section-lead">{contact.mainLead}</p>
-          </div>
-
-          <div class="contact-premium__cards">
-            <div class="contact-box card">
-              <strong>{contact.phoneLabel}</strong>
-              <a href={`tel:${siteConfig.phoneRaw}`}>{siteConfig.phone}</a>
-              <span>{contact.phoneText}</span>
-            </div>
-
-            <div class="contact-box card">
-              <strong>{contact.emailLabel}</strong>
-              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-              <span>{contact.emailText}</span>
-            </div>
-
-            <div class="contact-box card">
-              <strong>{contact.ownerLabel}</strong>
-              <span>{siteConfig.owner}</span>
-              <span>{contact.ownerText}</span>
-            </div>
-          </div>
-
-          <div class="contact-premium__actions">
-            <a href="/zapisy" class="btn btn-primary">{contact.registrationButton}</a>
-
-            {siteConfig.facebook && (
-              <a href={siteConfig.facebook} target="_blank" rel="noreferrer" class="btn btn-secondary">
-                Facebook
-              </a>
-            )}
-
-            {siteConfig.instagram && (
-              <a href={siteConfig.instagram} target="_blank" rel="noreferrer" class="btn btn-secondary">
-                Instagram
-              </a>
-            )}
-          </div>
-        </div>
-
-        <div class="contact-premium__side">
-          <div class="card card-padding-lg contact-note">
-            <div class="eyebrow">{contact.parentEyebrow}</div>
-            <h3>{contact.parentTitle}</h3>
-
-            <ul class="list-check">
-              {contact.parentItems.map((item) => (
-                <li>{item}</li>
+    <div class="mt-14 grid gap-10 lg:grid-cols-2">
+      <div class="space-y-6">
+        <dl class="divide-y divide-border rounded-photo border border-border">
+          <div class="px-6 py-5"><dt class="text-sm text-muted-foreground">Osoba kontaktowa</dt><dd class="mt-1 font-semibold">Mateusz Kulig</dd><dd class="text-[15px] text-muted-foreground">organizator wyjazdów MK SPORT</dd></div>
+          <div class="px-6 py-5"><dt class="text-sm text-muted-foreground">E-mail</dt><dd class="mt-1"><a href={`mailto:${c.email}`} class="font-semibold text-primary underline underline-offset-4">{c.email}</a></dd></div>
+          <div class="px-6 py-5"><dt class="text-sm text-muted-foreground">Adres</dt><dd class="mt-1 font-semibold">{c.company}</dd><dd>{c.address}</dd><dd class="mt-1 text-sm text-muted-foreground">{c.ids}</dd></div>
+          <div class="px-6 py-5"><dt class="text-sm text-muted-foreground">Godziny</dt><dd class="mt-1 font-semibold">{c.hours || c.hoursFallback}</dd></div>
+          <div class="px-6 py-5"><dt class="text-sm text-muted-foreground">Social media</dt>
+            <dd class="mt-3 flex flex-wrap gap-3">
+              {[{ icon: "facebook" as const, name: "Facebook", ...c.facebook }, { icon: "instagram" as const, name: "Instagram", ...c.instagram }, { icon: "tiktok" as const, name: "TikTok", ...c.tiktok }].map((s) => (
+                <a href={s.href} rel="noopener" target="_blank" aria-label={s.label} title={s.label} class="social-link group inline-flex items-center gap-3 rounded-full border-2 border-border py-1.5 pl-1.5 pr-5 font-display font-bold transition-colors hover:border-primary hover:text-primary">
+                  <span class="grid h-11 w-11 place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-110"><Icon name={s.icon} class="h-5 w-5" /></span>
+                  {s.name}
+                </a>
               ))}
-            </ul>
-          </div>
-
-          <div class="card card-padding-lg contact-note">
-            <div class="eyebrow">{contact.infoEyebrow}</div>
-            <h3>{contact.infoTitle}</h3>
-
-            <p class="muted">{contact.infoText}</p>
-
-            <p class="muted contact-formal-data">
-              {privacy.administrator}<br />
-              {privacy.address}<br />
-              NIP: {privacy.nip}<br />REGON: {privacy.regon}
-            </p>
-          </div>
-        </div>
+            </dd></div>
+        </dl>
+        <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}`} rel="noopener" target="_blank" class="group flex items-center gap-4 rounded-photo bg-snow p-6 transition-colors hover:bg-accent">
+          <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-110"><Icon name="map-pin" class="h-6 w-6" /></span>
+          <span class="min-w-0"><span class="block font-display text-xl font-extrabold">Pokaż na mapie</span><span class="block text-muted-foreground">{c.address}</span></span>
+          <Icon name="arrow-up-right" class="ml-auto h-5 w-5 shrink-0 text-primary" />
+        </a>
+      </div>
+      <div class="rounded-photo bg-accent p-3" data-send="wiadomość z formularza kontaktowego">
+        <form class="space-y-4 rounded-[24px] bg-background p-6">
+          <h2 class="text-2xl font-extrabold">Napisz do nas</h2>
+          <label class={label}>Imię<input required name="Imię" autocomplete="given-name" class={field} /></label>
+          <label class={label}>Telefon lub e-mail<input required name="Telefon lub e-mail" class={field} /></label>
+          <label class={label}>Wiadomość<textarea required name="Wiadomość" rows="5" class={field}></textarea></label>
+          <button class="btn btn-primary w-full rounded-full bg-primary py-3.5 font-display font-bold text-primary-foreground">Wyślij wiadomość</button>
+        </form>
+        <ThankYou text="Dziękujemy, odezwiemy się wkrótce." note="Odpowiemy mailem albo telefonicznie." />
       </div>
     </div>
   </section>
-
-  <Footer lang="pl" />
-
-  <style>
-    .contact-formal-data {
-      margin-top: 18px;
-      font-weight: 800;
-      color: #173252;
-      line-height: 1.75;
-      word-break: break-word;
-    }
-  </style>
-</MainLayout>
+</BaseLayout>

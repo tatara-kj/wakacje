@@ -1,0 +1,76 @@
+---
+/**
+ * Kadra: całe zdjęcie prowadzi do profilu. Imię, nazwisko i rola są na zdjęciu
+ * i pojawiają się po najechaniu (albo po wybraniu klawiaturą).
+ * Na ekranach dotykowych (bez najechania) etykieta jest widoczna od razu.
+ * „Poznaj mnie” ze strzałką mówi, że karta prowadzi do profilu.
+ */
+import { staff } from "@/data/site";
+import RoleBadge from "./RoleBadge.astro";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+interface Props {
+  cols?: 3 | 4 | 5;
+}
+const { cols = 4 } = Astro.props;
+const lg = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" }[cols];
+---
+<ul class={`grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 md:gap-6 ${lg}`}>
+  {staff.map((s) => (
+    <li>
+      <a href={`/o-nas/${s.slug}`} class="staff-card relative block aspect-[4/5] overflow-hidden rounded-photo bg-placeholder" aria-label={`${s.name}, ${s.role}${s.placeholder ? " (szablon)" : ""}`}>
+        {s.photo ? (
+          <Photo src={s.photo} alt={`${s.name}, ${s.role.toLowerCase()} MK SPORT`} sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw" class="staff-photo absolute inset-0 h-full w-full object-cover" />
+        ) : (
+          <span class="absolute inset-0 flex items-center justify-center bg-snow pb-16"><RoleBadge label={s.badge} size={120} /></span>
+        )}
+        <span class="staff-label absolute inset-x-1.5 bottom-1.5 rounded-xl bg-background px-2.5 py-2 sm:inset-x-2 sm:bottom-2 sm:rounded-2xl sm:px-3 sm:py-2.5" aria-hidden="true">
+          <span class="block font-display text-[15px] font-extrabold leading-tight sm:text-[17px]">{s.name}</span>
+          <span class="mt-0.5 block text-[12px] leading-snug text-muted-foreground sm:text-[13px]">{s.role}{s.placeholder && " (szablon)"}</span>
+          <span class="mt-1.5 inline-flex items-center gap-1 font-display text-[12px] font-bold text-primary sm:text-[13px]">Poznaj mnie<Icon name="arrow-right" class="staff-arrow h-3.5 w-3.5 shrink-0" /></span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .staff-card {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .staff-photo {
+    transition: transform 400ms ease;
+  }
+  @media (hover: hover) {
+    .staff-card:hover .staff-photo {
+      transform: scale(1.04);
+    }
+  }
+  .staff-arrow {
+    transition: transform 200ms ease;
+  }
+  @media (hover: hover) {
+    .staff-card:hover .staff-arrow {
+      transform: translateX(3px);
+    }
+  }
+  .staff-card:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  /* Tylko tam, gdzie da się najechać kursorem: etykieta schowana do najechania. */
+  @media (hover: hover) {
+    .staff-label {
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 200ms ease,
+        transform 200ms ease;
+    }
+    .staff-card:hover .staff-label,
+    .staff-card:focus-visible .staff-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

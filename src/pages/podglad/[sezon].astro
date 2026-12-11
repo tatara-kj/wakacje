@@ -1,0 +1,14 @@
+---
+/** Podgląd strony głównej w obu sezonach: /podglad/zima i /podglad/lato (noindex, poza mapą strony). */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import HomePage from "@/components/HomePage.astro";
+import type { Season } from "@/data/season";
+
+export function getStaticPaths() {
+  return [{ params: { sezon: "zima" } }, { params: { sezon: "lato" } }];
+}
+const season = Astro.params.sezon as Season;
+---
+<BaseLayout title={`Podgląd strony głównej: ${season === "zima" ? "Zima" : "Lato"} – MK SPORT`} description="Podgląd sezonowej wersji strony głównej." noindex>
+  <HomePage season={season} preview />
+</BaseLayout>

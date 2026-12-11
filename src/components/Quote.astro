@@ -1,0 +1,17 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  text: string;
+  name: string;
+  ctx: string;
+  big?: boolean;
+}
+const { text, name, ctx, big = false } = Astro.props;
+---
+<figure class={big ? "" : "flex flex-col rounded-photo bg-snow p-6"}>
+  <div class="flex gap-0.5 text-primary" role="img" aria-label="5 na 5 gwiazdek">
+    {Array.from({ length: 5 }, () => <Icon name="star" class={big ? "h-6 w-6 fill-current" : "h-5 w-5 fill-current"} />)}
+  </div>
+  <blockquote class={big ? "mt-5 font-display text-2xl font-bold leading-snug md:text-4xl" : "mt-4 flex-1"}>„{text}”</blockquote>
+  <figcaption class="mt-5"><p class="font-display font-bold">{name}</p><p class="text-sm text-muted-foreground">{ctx}</p></figcaption>
+</figure>

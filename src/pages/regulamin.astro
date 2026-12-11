@@ -1,0 +1,8 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LegalPage from "@/components/LegalPage.astro";
+import { legal } from "@/data/parents";
+---
+<BaseLayout title={`${legal.regulamin.title} – MK SPORT`} description="Regulamin wyjazdów MK SPORT.">
+  <LegalPage {...legal.regulamin} />
+</BaseLayout>

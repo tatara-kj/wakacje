@@ -1,0 +1,39 @@
+---
+/**
+ * Opinie na stronie wyjazdu: pierwsza jako duża niebieska karta, dwie kolejne obok siebie, link do wszystkich opinii.
+ * Kolejność ustala strona (najpierw opinie o tym konkretnym miejscu).
+ */
+import Icon from "./Icon.astro";
+import ReviewCard from "./ReviewCard.astro";
+import { reviews as all, type Review } from "@/data/site";
+interface Props {
+  items: Review[];
+}
+const { items } = Astro.props;
+const [first, ...more] = items;
+const initials = (n: string) => n.replace(/[^\p{L}\s-]/gu, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+const long = (first?.text.length ?? 0) > 260;
+---
+{first && (
+  <div>
+    <figure class="rounded-photo bg-primary p-7 text-primary-foreground md:p-10">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex gap-0.5" role="img" aria-label="5 na 5 gwiazdek">
+          {Array.from({ length: 5 }, () => <Icon name="star" class="h-5 w-5 fill-current" />)}
+        </div>
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-jade text-foreground" aria-hidden="true"><Icon name="quote" class="h-5 w-5 fill-current" /></span>
+      </div>
+      <blockquote class={`mt-4 font-display font-bold leading-snug ${long ? "text-xl md:text-2xl" : "text-2xl md:text-[30px]"}`}>{first.text}</blockquote>
+      <figcaption class="mt-6 flex items-center gap-3">
+        <span class="grid h-11 w-11 place-items-center rounded-full bg-background font-display text-sm font-extrabold text-primary" aria-hidden="true">{initials(first.name)}</span>
+        <span><span class="block font-display font-bold">{first.name}</span><span class="text-sm text-primary-foreground/80">{first.ctx}</span></span>
+      </figcaption>
+    </figure>
+    {more.length > 0 && (
+      <div class="mt-5 grid gap-5 md:grid-cols-2">
+        {more.map((r) => <ReviewCard r={r} />)}
+      </div>
+    )}
+    <a href="/opinie" class="btn btn-outline mt-6 inline-flex items-center gap-2 rounded-full border-2 border-primary px-5 py-2.5 font-display text-[15px] font-bold text-primary">Wszystkie opinie rodziców ({all.length}) <Icon name="arrow-right" class="h-4 w-4" /></a>
+  </div>
+)}

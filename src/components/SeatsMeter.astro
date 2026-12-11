@@ -1,0 +1,97 @@
+---
+/**
+ * Licznik pod sprzedaż: ile dni do wyjazdu i ile zostało wolnych miejsc na turnusie.
+ * Liczby miejsc pochodzą z poronin.availability (prawdziwe dane, nic nie zmyślamy).
+ * „single”: jeden turnus, przełączany selectem w boksie rezerwacji ([data-booking-turnus]).
+ * „all”: oba turnusy jeden pod drugim (przy formularzu).
+ */
+import { poronin } from "@/data/site";
+import type { WinterTrip } from "@/data/winter";
+import Pulse from "./Pulse.astro";
+interface Props {
+  mode?: "single" | "all";
+  class?: string;
+  trip?: WinterTrip;
+}
+const { mode = "single", class: cls = "", trip: d = poronin } = Astro.props;
+const DAY = 864e5;
+const daysTo = (iso: string) => Math.max(0, Math.ceil((Date.parse(`${iso}T00:00:00+01:00`) - Date.now()) / DAY));
+const plural = (n: number, one: string, few: string, many: string) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
+const left = (n: number) => `${plural(n, "zostało", "zostały", "zostało")} ${n} ${plural(n, "miejsce", "miejsca", "miejsc")}`;
+const cap = (t: string) => t[0]!.toUpperCase() + t.slice(1);
+const rows = d.availability.map((a, i) => {
+  const known = a.seats !== null;
+  const bar = known && a.total !== null && a.total > 0;
+  const taken = bar ? Math.round(((a.total! - a.seats!) / a.total!) * 100) : 0;
+  return { ...a, i, known, bar, taken, last: known && a.seats! > 0 && a.seats! <= 10, crit: known && a.seats! > 0 && a.seats! <= 3, label: d.turnusy[i]!, days: daysTo(a.start) };
+});
+---
+<style>
+  .seats-box { background: oklch(0.95 0.045 163); }
+  .seats-box .text-muted-foreground { color: oklch(0.42 0.1 163); }
+  .seats-box .border-border { border-color: oklch(0.85 0.08 163); }
+  /* Ostatnie miejsca (10 i mniej): ciemny boks w kolorze Obsidian, biały tekst, zielona kropka i znaczek. */
+  .seats-box.seats-last { background: var(--foreground); border-color: var(--foreground); color: #fff; }
+  .seats-box.seats-last .text-muted-foreground { color: oklch(0.86 0.02 250); }
+  .seats-box.seats-last .border-border { border-color: rgb(255 255 255 / 0.18); }
+  /* 3 i mniej: czerwona ramka z pulsującą poświatą. */
+  .seats-box.seats-crit { border-color: var(--urgent); animation: seats-crit 1.6s ease-in-out infinite; }
+  .seats-box.seats-crit .seats-count { color: var(--urgent); }
+  @keyframes seats-crit {
+    0%, 100% { box-shadow: 0 0 0 0 oklch(0.64 0.23 25 / 0.55); }
+    50% { box-shadow: 0 0 0 8px oklch(0.64 0.23 25 / 0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .seats-box.seats-crit { animation: none; } }
+</style>
+
+<div class={`seats ${cls}`} data-seats={mode}>
+  {rows.map((r) => (
+    <div class={`seats-box rounded-[20px] border-2 border-jade p-4 ${r.last ? "seats-last" : ""} ${r.crit ? "seats-crit" : ""} ${mode === "all" ? "mt-3 first:mt-0" : ""}`} data-seats-turnus={r.i + 1} hidden={mode === "single" && r.i > 0}>
+      {mode === "all" && <p class="mb-2 text-sm font-semibold text-muted-foreground">{r.label}</p>}
+      {r.known ? (
+        <>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="seats-count flex items-center gap-2.5 font-display text-xl font-extrabold">{r.seats! > 0 && <Pulse tone={r.crit ? "urgent" : "jade"} />}{r.seats === 0 ? "Brak wolnych miejsc" : cap(left(r.seats!))}</p>
+            {r.last && <span class={`rounded-full px-2.5 py-0.5 text-xs font-bold ${r.crit ? "bg-urgent text-white" : "bg-jade text-foreground"}`}>Ostatnie miejsca</span>}
+          </div>
+          {r.bar && (
+            <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-muted" role="img" aria-label={`Zajęte ${r.total! - r.seats!} z ${r.total} miejsc`}>
+              <div class="h-full rounded-full bg-primary" style={`width:${r.taken}%`}></div>
+            </div>
+          )}
+          {r.bar && <p class="mt-1.5 text-xs text-muted-foreground">Zajęte {r.total! - r.seats!} z {r.total}</p>}
+          {r.seats === 0 && <p class="mt-2 text-sm">Zapisz dziecko na listę rezerwową, damy znać, gdy zwolni się miejsce.</p>}
+        </>
+      ) : (
+        <>
+          <p class="flex items-center gap-2.5 font-display text-xl font-extrabold"><Pulse />Zapisy trwają</p>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2"><span class="text-sm font-semibold text-muted-foreground">Zapytaj o wolne miejsca przez telefon</span></div>
+        </>
+      )}
+      <p class="mt-3 flex items-baseline justify-between gap-3 border-t border-border pt-3">
+        <span class="text-sm font-semibold text-muted-foreground">Do wyjazdu</span>
+        <span class="font-display text-lg font-extrabold"><span data-days={r.start}>{r.days}</span> <span data-days-word={r.start}>{plural(r.days, "dzień", "dni", "dni")}</span></span>
+      </p>
+    </div>
+  ))}
+</div>
+
+<script>
+  // Dni do wyjazdu liczymy też w przeglądarce, żeby licznik nie „stał” od dnia budowania strony.
+  const plural = (n: number, one: string, few: string, many: string) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
+  document.querySelectorAll<HTMLElement>("[data-days]").forEach((el) => {
+    const n = Math.max(0, Math.ceil((Date.parse(`${el.dataset.days}T00:00:00+01:00`) - Date.now()) / 864e5));
+    el.textContent = String(n);
+    const word = document.querySelector<HTMLElement>(`[data-days-word="${el.dataset.days}"]`);
+    if (word) word.textContent = plural(n, "dzień", "dni", "dni");
+  });
+  // W boksie rezerwacji pokazujemy turnus wybrany w selekcie.
+  document.querySelectorAll<HTMLElement>("[data-booking]").forEach((box) => {
+    const select = box.querySelector<HTMLSelectElement>("[data-booking-turnus]");
+    const panels = box.querySelectorAll<HTMLElement>('[data-seats="single"] [data-seats-turnus]');
+    if (!select || !panels.length) return;
+    const show = () => panels.forEach((p) => (p.hidden = p.dataset.seatsTurnus !== select.value));
+    select.addEventListener("change", show);
+    show();
+  });
+</script>

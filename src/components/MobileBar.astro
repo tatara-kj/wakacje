@@ -1,0 +1,21 @@
+---
+import { phone, phoneHref } from "@/data/site";
+import { signupHref } from "@/data/links";
+import CtaButton from "./CtaButton.astro";
+import Icon from "./Icon.astro";
+const onPoronin = Astro.url.pathname.startsWith("/zimowiska/poronin-2027");
+---
+{onPoronin ? (
+  <div class="print:hidden fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-border bg-background p-3 lg:hidden">
+    <a href={phoneHref} aria-label={`Zadzwoń ${phone}`} class="btn btn-outline flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-primary text-primary"><Icon name="phone" class="h-5 w-5" /></a>
+    <div class="min-w-0 flex-1 leading-tight"><p class="text-xs text-muted-foreground">Poronin 2027</p><p class="font-display font-extrabold">od 2500 zł</p></div>
+    <a href={signupHref({ wyjazd: "poronin-2027" })} class="btn btn-cta rounded-full bg-cta px-5 py-3 font-display font-bold text-cta-foreground">Zapisz dziecko</a>
+  </div>
+) : (
+  <div class="print:hidden fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-background p-3 lg:hidden">
+    <a href={phoneHref} class="btn btn-outline flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-primary py-3 font-display font-bold text-primary">
+      <Icon name="phone" class="h-4 w-4" /> Zadzwoń
+    </a>
+    <CtaButton class="flex-1" />
+  </div>
+)}

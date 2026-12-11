@@ -1,7 +1,0 @@
----
-import privacy from "../../content/privacy/main.json";
-interface Props { lang?: "pl" | "en" }
-const { lang = "pl" } = Astro.props;
----
-<p class="privacy-notice">{lang === "pl" ? `Administratorem danych jest ${privacy.administrator}, ${privacy.address}. Dane służą obsłudze Twojego zgłoszenia i kontaktowi w sprawie wyjazdu.` : `The controller is ${privacy.administrator}, ${privacy.address}. Your information is used to handle this enquiry and contact you about the trip.`} <a href={lang === "pl" ? "/polityka-prywatnosci" : "/en/polityka-prywatnosci"}>{lang === "pl" ? "Polityka prywatności i Twoje prawa" : "Privacy policy and your rights"}</a>.</p>
-<style>.privacy-notice{font-size:.8rem;line-height:1.7;color:#526b80;margin:16px 0}.privacy-notice a{text-decoration:underline;text-underline-offset:3px}</style>

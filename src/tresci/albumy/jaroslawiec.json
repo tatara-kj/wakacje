@@ -1,0 +1,233 @@
+{
+  "nazwa": "Jarosławiec",
+  "kolejnosc": 2,
+  "rodzaj": "lato",
+  "podpis": "Kolonie nad morzem",
+  "link": "/kolonie-letnie/jaroslawiec",
+  "zdjecia": [
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 1",
+        "slug": "02"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/02/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 2",
+        "slug": "03"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/03/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 3",
+        "slug": "04"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/04/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 4",
+        "slug": "05"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/05/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 5",
+        "slug": "06"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/06/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 6",
+        "slug": "07"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/07/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 7",
+        "slug": "08"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/08/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 8",
+        "slug": "09"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/09/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 9",
+        "slug": "10"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/10/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 10",
+        "slug": "11"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/11/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 11",
+        "slug": "12"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/12/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 12",
+        "slug": "13"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/13/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 13",
+        "slug": "14"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/14/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 14",
+        "slug": "15"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/15/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 15",
+        "slug": "16"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/16/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 16",
+        "slug": "17"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/17/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 17",
+        "slug": "18"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/18/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 18",
+        "slug": "20"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/20/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 19",
+        "slug": "21"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/21/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 20",
+        "slug": "22"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/22/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 21",
+        "slug": "23"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/23/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 22",
+        "slug": "24"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/24/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 23",
+        "slug": "25"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/25/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 24",
+        "slug": "26"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/26/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 25",
+        "slug": "27"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/27/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 26",
+        "slug": "28"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/28/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 27",
+        "slug": "29"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/29/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 28",
+        "slug": "31"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/31/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 29",
+        "slug": "32"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/32/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 30",
+        "slug": "33"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/33/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 31",
+        "slug": "34"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/34/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie w Jarosławcu, zdjęcie 32",
+        "slug": "35"
+      },
+      "plik": "/src/assets/galeria/jaroslawiec/zdjecia/35/plik.jpg"
+    }
+  ]
+}

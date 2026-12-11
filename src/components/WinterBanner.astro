@@ -1,9 +1,0 @@
----
-import campaign from "../../content/campaigns/poronin.json";
-import { offers } from "../data/offers";
-interface Props { lang: "pl" | "en" }
-const { lang } = Astro.props;
-const available = offers.some((offer) => campaign.offerSlugs.includes(offer.slug));
----
-{available && <div class="winter-notice container"><a href={`${lang === "pl" ? "" : "/en"}/zimowisko-poronin-2027`}><span>❄ {campaign[lang].title}</span><strong>{lang === "pl" ? "Porównaj START i PRO, zobacz program i terminy" : "Compare START and PRO, see the programme and dates"} <span aria-hidden="true">→</span></strong></a></div>}
-<style>.winter-notice{padding-top:17px}.winter-notice>a{display:flex;justify-content:space-between;gap:12px 24px;align-items:center;flex-wrap:wrap;border:1px solid #e7c85e;border-radius:18px;padding:15px 22px;background:linear-gradient(110deg,#fff3c9,#f5fafb);color:#173252;box-shadow:0 8px 25px #17325207}.winter-notice>a>span{font-weight:900;font-size:16px}.winter-notice strong{font-size:13px;line-height:1.6}.winter-notice a:focus-visible{outline:3px solid #147e9a;outline-offset:3px}@media(max-width:600px){.winter-notice>a{padding:14px 17px;gap:5px}}</style>

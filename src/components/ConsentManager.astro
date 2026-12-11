@@ -1,25 +1,172 @@
 ---
-import config from "../../content/tracking/main.json";
-import { trackingIds } from "../data/tracking-utils";
-interface Props { lang?: "pl" | "en" }
-const { lang = "pl" } = Astro.props;
-const pl = lang === "pl";
+/**
+ * Zgody na cookies + Google Tag Manager (GTM-N32TLF59, jak na obecnej stronie mk-sport.pl).
+ * Zgodne ze starą stroną: ten sam klucz w localStorage („mk-consent-v1”), te same kategorie
+ * (analytics, marketing, functional) i ważność 180 dni, więc wcześniejszy wybór odwiedzającego zostaje.
+ * Google Consent Mode v2: domyślnie wszystko „denied”. GTM ładuje się dopiero po zgodzie na analitykę
+ * lub marketing i tylko na domenie mk-sport.pl (podgląd na localhost niczego nie mierzy).
+ * Zdarzenia dla GTM jak na starej stronie: window.mkTrack("form_start" | "lead_submit" | "click_phone" | "click_email" | "view_poronin").
+ * Otwarcie ustawień: dowolny element z [data-cookie-settings].
+ */
+const GTM_ID = "GTM-N32TLF59";
+const row = "flex items-start justify-between gap-4 border-b border-border py-4 last:border-0";
+const toggle = "mt-1 h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-full bg-muted transition-colors checked:bg-primary relative before:absolute before:left-0.5 before:top-0.5 before:h-4 before:w-4 before:rounded-full before:bg-background before:transition-transform checked:before:translate-x-4 disabled:opacity-60";
 ---
-<script type="application/json" id="mkTrackingConfig" set:html={JSON.stringify(trackingIds(config))} />
-<section id="cookieBanner" class="cookie-banner" aria-label={pl ? "Prywatność i cookies" : "Privacy and cookies"} hidden>
-  <div><strong>{pl ? "Twój wybór prywatności" : "Your privacy choices"}</strong><p>{pl ? "Możesz włączyć statystyki, pomiar reklam i treści z Instagrama. Formularze i podstawowe funkcje działają także bez tych zgód." : "You can enable analytics, advertising measurement and Instagram content. Forms and essential features work without these choices."} <a href={pl ? "/polityka-prywatnosci" : "/en/polityka-prywatnosci"}>{pl ? "Polityka prywatności" : "Privacy policy"}</a></p></div>
-  <div class="cookie-actions"><button type="button" data-consent-choice="none">{pl ? "Tylko niezbędne" : "Essential only"}</button><button type="button" data-cookie-settings>{pl ? "Dostosuj" : "Customize"}</button><button type="button" data-consent-choice="all">{pl ? "Zezwól na wszystkie" : "Allow all"}</button></div>
-</section>
-<dialog id="cookieSettings" class="cookie-dialog" aria-labelledby="cookieTitle">
-  <div class="cookie-heading"><h2 id="cookieTitle">{pl ? "Ustawienia prywatności" : "Privacy settings"}</h2><button type="button" data-consent-close aria-label={pl ? "Zamknij ustawienia" : "Close settings"}>✕</button></div>
-  <p>{pl ? "Zmień swój wybór w dowolnej chwili przez link w stopce. Preferencje zapisujemy na 180 dni." : "Change your choices at any time using the footer link. Preferences are saved for 180 days."}</p>
-  <label><input type="checkbox" checked disabled /> <span><strong>{pl ? "Niezbędne" : "Essential"}</strong><small>{pl ? "Zapamiętanie Twoich preferencji i obsługa podstawowych funkcji." : "Saving your preferences and providing essential features."}</small></span></label>
-  <label><input type="checkbox" name="functional" /> <span><strong>{pl ? "Treści zewnętrzne" : "External content"}</strong><small>{pl ? "Instagram przez Elfsight. Dostawca otrzymuje informacje o połączeniu." : "Instagram via Elfsight. The provider receives connection information."}</small></span></label>
-  <label><input type="checkbox" name="analytics" /> <span><strong>{pl ? "Analityczne" : "Analytics"}</strong><small>{pl ? "Statystyki i analiza korzystania ze strony, jeśli narzędzia są aktywne." : "Usage statistics and analysis, when the tools are enabled."}</small></span></label>
-  <label><input type="checkbox" name="marketing" /> <span><strong>{pl ? "Marketingowe" : "Marketing"}</strong><small>{pl ? "Pomiar reklam i remarketing, jeśli narzędzia są aktywne." : "Advertising measurement and remarketing, when the tools are enabled."}</small></span></label>
-  <div class="cookie-actions"><button type="button" data-consent-choice="none">{pl ? "Odrzuć opcjonalne" : "Reject optional"}</button><button type="button" data-consent-save>{pl ? "Zapisz wybór" : "Save choices"}</button></div>
+<script is:inline define:vars={{ GTM_ID }}>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", wait_for_update: 500 });
+  window.__mkGtm = GTM_ID;
+</script>
+
+<div id="cookie-banner" hidden class="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-2xl rounded-[24px] border border-border bg-background p-5 shadow-2xl print:hidden md:bottom-6 md:p-6" role="region" aria-label="Zgody na cookies">
+  <p class="font-display text-lg font-extrabold">Pliki cookies</p>
+  <p class="mt-1 text-[15px] text-muted-foreground">Za Twoją zgodą mierzymy ruch na stronie (Google, Microsoft Clarity), skuteczność reklam (Meta) i pokazujemy treści z Instagrama. Bez zgody strona działa normalnie. <a href="/polityka-prywatnosci#cookies" class="text-primary underline">Więcej</a></p>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button type="button" class="btn btn-primary rounded-full bg-primary px-5 py-2.5 font-display text-[15px] font-bold text-primary-foreground" data-consent-choice="all">Akceptuję wszystkie</button>
+    <button type="button" class="btn btn-outline rounded-full border-2 border-primary px-5 py-2 font-display text-[15px] font-bold text-primary" data-consent-choice="necessary">Tylko niezbędne</button>
+    <button type="button" class="rounded-full px-4 py-2 font-semibold text-primary underline-offset-4 hover:underline" data-cookie-settings>Ustawienia</button>
+  </div>
+</div>
+
+<dialog id="cookie-settings" class="m-auto w-[min(32rem,calc(100%-2rem))] rounded-[24px] bg-background p-0 text-foreground shadow-2xl backdrop:bg-foreground/60">
+  <form method="dialog" class="p-6">
+    <p class="font-display text-2xl font-extrabold">Ustawienia cookies</p>
+    <p class="mt-1 text-[15px] text-muted-foreground">Wybór zapamiętamy na 180 dni. Możesz go zmienić w stopce strony.</p>
+    <div class="mt-4">
+      <label class={row}><span><span class="block font-semibold">Niezbędne</span><span class="block text-sm text-muted-foreground">Zapamiętanie Twojego wyboru. Zawsze włączone.</span></span><input type="checkbox" checked disabled class={toggle} /></label>
+      <label class={row}><span><span class="block font-semibold">Analityczne</span><span class="block text-sm text-muted-foreground">Statystyki odwiedzin: Google Analytics, Microsoft Clarity.</span></span><input type="checkbox" name="analytics" class={toggle} /></label>
+      <label class={row}><span><span class="block font-semibold">Marketingowe</span><span class="block text-sm text-muted-foreground">Pomiar i dopasowanie reklam: Meta (Facebook, Instagram), Google.</span></span><input type="checkbox" name="marketing" class={toggle} /></label>
+      <label class={row}><span><span class="block font-semibold">Treści zewnętrzne</span><span class="block text-sm text-muted-foreground">Podgląd profilu na Instagramie (Elfsight).</span></span><input type="checkbox" name="functional" class={toggle} /></label>
+    </div>
+    <div class="mt-5 flex flex-wrap gap-2">
+      <button type="button" class="btn btn-primary rounded-full bg-primary px-5 py-2.5 font-display text-[15px] font-bold text-primary-foreground" data-consent-choice="custom">Zapisz wybór</button>
+      <button type="button" class="btn btn-outline rounded-full border-2 border-primary px-5 py-2 font-display text-[15px] font-bold text-primary" data-consent-choice="all">Akceptuję wszystkie</button>
+    </div>
+  </form>
 </dialog>
-<script>import { initializeConsent } from "../scripts/consent"; initializeConsent();</script>
-<style>
-  .cookie-banner[hidden]{display:none}.cookie-banner{position:fixed;z-index:10000;bottom:18px;left:18px;right:18px;max-width:1160px;margin:auto;padding:22px 26px;border:1px solid #d4e1e9;border-radius:22px;background:#fff;box-shadow:0 15px 70px #0b234044;color:#173252;display:flex;gap:24px;align-items:center;font-size:14px}.cookie-banner p{margin:6px 0 0;max-width:650px;line-height:1.6}.cookie-actions{display:flex;flex-wrap:wrap;gap:9px;flex-shrink:0}.cookie-actions button,.cookie-heading button{border:1px solid #a8bdc8;border-radius:12px;background:#fff;color:#173252;padding:11px 15px;min-height:44px;font-weight:700;cursor:pointer}.cookie-actions button:last-child{background:#fff0b8}.cookie-dialog{width:min(94vw,560px);max-height:88dvh;overflow:auto;border:1px solid #d4e1e9;border-radius:24px;padding:26px;color:#173252;background:#fff}.cookie-dialog::backdrop{background:#081c36aa}.cookie-heading{display:flex;gap:16px;justify-content:space-between;align-items:center}.cookie-heading h2{font-size:24px;margin:0}.cookie-dialog p{font-size:14px;line-height:1.7}.cookie-dialog label{display:flex;gap:14px;margin:18px 0;padding:14px 0;border-top:1px solid #e7edf2}.cookie-dialog input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:#173252}.cookie-dialog small{display:block;margin-top:5px;line-height:1.5;color:#526b80}button:focus-visible{outline:3px solid #147e9a;outline-offset:3px}@media(max-width:1000px){.cookie-banner{flex-direction:column;align-items:stretch;gap:14px}.cookie-actions{flex-shrink:1}}@media(max-width:520px){.cookie-banner{left:8px;right:8px;bottom:8px;padding:16px;max-height:75dvh;overflow:auto}.cookie-actions button{flex:1;font-size:12px;padding:10px}.cookie-dialog{padding:20px}}
-</style>
+
+<script>
+  type Consent = { analytics: boolean; marketing: boolean; functional: boolean };
+  const KEY = "mk-consent-v1";
+  const NONE: Consent = { analytics: false, marketing: false, functional: false };
+  const MAX_AGE = 180 * 864e5;
+  const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void; __mkGtm: string; mkTrack: (e: string, p?: Record<string, string>) => void; mkConsent: () => Consent; mkGrant: (c: Partial<Consent>) => void; fbq?: (...a: unknown[]) => void; clarity?: (...a: unknown[]) => void };
+  const production = /(^|\.)mk-sport\.pl$/.test(location.hostname);
+
+  const read = (): Consent | null => {
+    try {
+      const a = JSON.parse(localStorage.getItem(KEY) || "null");
+      const now = Date.now();
+      if (!a || a.version !== 1 || !Number.isFinite(a.at) || a.at > now || now - a.at > MAX_AGE) return null;
+      if (["analytics", "marketing", "functional"].some((k) => typeof a[k] !== "boolean")) return null;
+      return { analytics: a.analytics, marketing: a.marketing, functional: a.functional };
+    } catch {
+      return null;
+    }
+  };
+  const stored = read();
+  let current: Consent = stored ?? { ...NONE };
+  const loaded = new Set<string>();
+  const load = (id: string, src: string) => {
+    if (loaded.has(id)) return;
+    loaded.add(id);
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = src;
+    s.dataset.mkService = id;
+    document.head.appendChild(s);
+  };
+  const modes = (c: Consent) => ({
+    analytics_storage: c.analytics ? "granted" : "denied",
+    ad_storage: c.marketing ? "granted" : "denied",
+    ad_user_data: c.marketing ? "granted" : "denied",
+    ad_personalization: c.marketing ? "granted" : "denied",
+  });
+
+  const apply = (c: Consent) => {
+    current = c;
+    w.gtag("consent", "update", modes(c));
+    if (production && (c.analytics || c.marketing)) {
+      if (!loaded.has("gtm")) w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      load("gtm", `https://www.googletagmanager.com/gtm.js?id=${w.__mkGtm}`);
+      w.dataLayer.push({ event: "consent_update", analytics_consent: c.analytics, marketing_consent: c.marketing });
+    }
+    document.dispatchEvent(new CustomEvent("mk-consent", { detail: c }));
+  };
+
+  // Wycofanie zgody: usuwamy cookies pomiarowe i przeładowujemy stronę, żeby zatrzymać skrypty.
+  const clearCookies = () => {
+    document.cookie
+      .split(";")
+      .map((x) => x.split("=")[0]!.trim())
+      .filter((n) => /^(_ga|_gid|_gat|_fbp$|_fbc$|_clck$|_clsk$)/.test(n))
+      .forEach((n) => {
+        for (const d of ["", location.hostname, location.hostname.replace(/^www\./, "")]) document.cookie = `${n}=; Max-Age=0; path=/; SameSite=Lax${d ? `; domain=${d}` : ""}`;
+      });
+  };
+  const banner = document.getElementById("cookie-banner")!;
+  const dialog = document.getElementById("cookie-settings") as HTMLDialogElement;
+  const save = (c: Consent) => {
+    const revoked = (current.analytics && !c.analytics) || (current.marketing && !c.marketing) || (current.functional && !c.functional);
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...c, version: 1, at: Date.now() }));
+    } catch {}
+    banner.hidden = true;
+    if (dialog.open) dialog.close();
+    if (revoked) {
+      w.fbq?.("consent", "revoke");
+      clearCookies();
+      location.reload();
+      return;
+    }
+    const first = !stored && !current.analytics && !current.marketing;
+    apply(c);
+    if (first && location.pathname.startsWith("/zimowiska/poronin-2027")) w.mkTrack("view_poronin", { camp: "poronin-2027" });
+  };
+
+  document.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    const settings = t.closest("[data-cookie-settings]");
+    if (settings) {
+      for (const k of ["analytics", "marketing", "functional"] as const) {
+        const i = dialog.querySelector<HTMLInputElement>(`[name=${k}]`);
+        if (i) i.checked = current[k];
+      }
+      dialog.showModal();
+      return;
+    }
+    const choice = t.closest<HTMLElement>("[data-consent-choice]")?.dataset.consentChoice;
+    if (choice === "all") save({ analytics: true, marketing: true, functional: true });
+    else if (choice === "necessary") save({ ...NONE });
+    else if (choice === "custom") {
+      const v = (k: string) => !!dialog.querySelector<HTMLInputElement>(`[name=${k}]`)?.checked;
+      save({ analytics: v("analytics"), marketing: v("marketing"), functional: v("functional") });
+    }
+    // Zdarzenia kliknięć w telefon i e-mail.
+    const href = t.closest("a[href]")?.getAttribute("href") ?? "";
+    if (href.startsWith("tel:")) w.mkTrack("click_phone");
+    if (href.startsWith("mailto:")) w.mkTrack("click_email");
+  });
+  dialog.addEventListener("click", (e) => {
+    const r = dialog.getBoundingClientRect();
+    if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
+  });
+
+  // Zdarzenia dla GTM (te same nazwy i parametry co na starej stronie).
+  const EVENTS = ["form_start", "lead_submit", "click_phone", "click_email", "view_poronin"];
+  w.mkTrack = (event, p = {}) => {
+    if (!EVENTS.includes(event) || !(current.analytics || current.marketing)) return;
+    const data: Record<string, string> = { event };
+    if (p.camp && /^[a-z0-9-]{1,80}$/.test(p.camp)) data.camp = p.camp;
+    if (p.term && /^\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}$/.test(p.term)) data.term = p.term;
+    if (p.form_type === "callback" || p.form_type === "registration") data.form_type = p.form_type;
+    w.dataLayer.push(data);
+  };
+  w.mkConsent = () => current;
+  w.mkGrant = (c) => save({ ...current, ...c });
+
+  apply(current);
+  if (!stored) banner.hidden = false;
+  if (location.pathname.startsWith("/zimowiska/poronin-2027")) w.mkTrack("view_poronin", { camp: "poronin-2027" });
+</script>

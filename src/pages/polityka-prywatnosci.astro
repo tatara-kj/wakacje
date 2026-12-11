@@ -1,4 +1,8 @@
 ---
-import PrivacyPage from "../components/PrivacyPage.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LegalPage from "@/components/LegalPage.astro";
+import { legal } from "@/data/parents";
 ---
-<PrivacyPage lang="pl" />
+<BaseLayout title={`${legal.prywatnosc.title} – MK SPORT`} description="Polityka prywatności MK SPORT.">
+  <LegalPage {...legal.prywatnosc} />
+</BaseLayout>

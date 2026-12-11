@@ -1,0 +1,12 @@
+---
+/** Pulsująca kropka „na żywo”: zielona, a czerwona przy ostatnich miejscach. Bez animacji, gdy ktoś ma włączone ograniczenie ruchu. */
+interface Props {
+  tone?: "jade" | "urgent";
+}
+const { tone = "jade" } = Astro.props;
+const bg = tone === "urgent" ? "bg-urgent" : "bg-jade";
+---
+<span class="relative flex h-3 w-3 shrink-0" aria-hidden="true">
+  <span class={`absolute inline-flex h-full w-full animate-ping rounded-full ${bg} opacity-75 motion-reduce:animate-none`}></span>
+  <span class={`relative inline-flex h-3 w-3 rounded-full ${bg}`}></span>
+</span>

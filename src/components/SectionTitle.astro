@@ -1,0 +1,18 @@
+---
+/**
+ * Nagłówek sekcji. Opcjonalny dopisek (slot) stoi zawsze pod tytułem,
+ * więc przy każdej szerokości ekranu strzałka (arrow="up-left") wskazuje tytuł.
+ */
+interface Props {
+  kicker?: string;
+  title: string;
+  id?: string;
+}
+const { kicker, title, id } = Astro.props;
+const hasNote = Astro.slots.has("default");
+---
+<div class="mb-10" id={id}>
+  {kicker && <p class="font-display text-sm font-bold uppercase tracking-wider text-primary">{kicker}</p>}
+  <h2 class="mt-2 text-[34px] font-extrabold md:text-5xl">{title}</h2>
+  {hasNote && <div class="mt-3 pl-4"><slot /></div>}
+</div>

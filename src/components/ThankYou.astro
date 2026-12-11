@@ -1,0 +1,13 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  text: string;
+  note: string;
+}
+const { text, note } = Astro.props;
+---
+<div data-thanks role="status" class="rounded-[24px] bg-background p-8">
+  <span class="flex h-12 w-12 items-center justify-center rounded-full bg-jade text-foreground"><Icon name="check" /></span>
+  <p class="mt-4 font-display text-2xl font-extrabold">{text}</p>
+  <p class="mt-2 text-sm text-muted-foreground">{note}</p>
+</div>

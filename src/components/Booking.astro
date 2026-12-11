@@ -1,0 +1,61 @@
+---
+/** Boks rezerwacji: turnus + pakiet, cena i link do zapisu aktualizują się na żywo. */
+import { phone, phoneHref, poronin } from "@/data/site";
+import type { WinterTrip } from "@/data/winter";
+import { field } from "@/data/forms";
+import { signupHref } from "@/data/links";
+import Icon from "./Icon.astro";
+import Scribble from "./Scribble.astro";
+import SeatsMeter from "./SeatsMeter.astro";
+interface Props {
+  id: string;
+  /** Zimowisko; domyślnie główne. */
+  trip?: WinterTrip;
+}
+const { id, trip: d = poronin } = Astro.props;
+const first = d.packages[0]!;
+// „/ 7 dni” z panelu zamieniamy na „za 7 dni”.
+const per = (d.packageDetails[0]?.per ?? "").replace(/^\/\s*/, "za ");
+---
+<div class="rounded-photo border border-border bg-background p-6 shadow-lg" data-booking data-trip={d.slug}>
+  <p class="font-display text-sm font-bold text-primary">{d.title}</p>
+  <label class="mt-4 block text-sm font-semibold text-muted-foreground">Turnus
+    <select class={field} data-booking-turnus>
+      {d.turnusy.map((t, i) => <option value={i + 1}>{t}</option>)}
+    </select>
+  </label>
+  <SeatsMeter class="mt-3" trip={d} />
+  <fieldset class="mt-4">
+    <legend class="text-sm font-semibold text-muted-foreground">Pakiet</legend>
+    <div class="mt-1 grid grid-cols-2 gap-2">
+      {d.packages.map((p, i) => (
+        <label class="chip cursor-pointer rounded-2xl border-2 border-border px-4 py-3 text-center font-display font-bold has-[:checked]:border-primary has-[:checked]:bg-accent has-[:checked]:text-accent-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring">
+          <input type="radio" name={`pkg-${id}`} value={p.id} data-price={p.price} class="sr-only" checked={i === 0} />
+          {p.name}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <p class="mt-5"><span class="font-display text-4xl font-extrabold" data-booking-price>{first.price} zł</span> <span class="text-muted-foreground">{per}</span></p>
+  <Scribble text="3 krótkie kroki, potem oddzwonimy" arrow="curl-down" class="mt-2 w-full pl-[14%] [&_.scribble-text]:[text-wrap:balance]" />
+  <a href={signupHref({ wyjazd: d.slug, turnus: 1, pakiet: first.id })} data-booking-link class="btn btn-cta -mt-1 flex w-full justify-center rounded-full bg-cta py-3.5 font-display font-bold text-cta-foreground">Zapisz dziecko</a>
+  <a href={phoneHref} class="btn btn-outline mt-2 flex w-full items-center justify-center gap-2 rounded-full border-2 border-primary py-3 font-display font-bold text-primary">
+    <Icon name="phone" class="h-4 w-4" /> Zadzwoń {phone}
+  </a>
+  <p class="mt-4 text-[15px] text-muted-foreground">{d.bookingNote}</p>
+</div>
+
+<script>
+  import { signupHref } from "@/data/links";
+  document.querySelectorAll<HTMLElement>("[data-booking]").forEach((box) => {
+    const turnus = box.querySelector<HTMLSelectElement>("[data-booking-turnus]")!;
+    const price = box.querySelector<HTMLElement>("[data-booking-price]")!;
+    const link = box.querySelector<HTMLAnchorElement>("[data-booking-link]")!;
+    const update = () => {
+      const pkg = box.querySelector<HTMLInputElement>("input[type=radio]:checked");
+      if (pkg) price.textContent = `${pkg.dataset.price} zł`;
+      link.href = signupHref({ wyjazd: box.dataset.trip, turnus: Number(turnus.value), pakiet: pkg?.value });
+    };
+    box.addEventListener("change", update);
+  });
+</script>

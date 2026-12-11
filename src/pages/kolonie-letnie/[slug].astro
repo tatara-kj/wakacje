@@ -1,0 +1,149 @@
+---
+/** Strona kolonii letniej (Jarosławiec, Ostrów Pieckowskie). Dane: src/data/summer.ts, zdjęcia: album galerii. */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+import Patch from "@/components/Patch.astro";
+import Photo from "@/components/Photo.astro";
+import SectionTitle from "@/components/SectionTitle.astro";
+import Scribble from "@/components/Scribble.astro";
+import TripReviews from "@/components/TripReviews.astro";
+import { signupHref } from "@/data/links";
+import { photoOf } from "@/data/gallery";
+import { phone, phoneHref, reviews } from "@/data/site";
+import { summerAlbum, summerTrips, type SummerTrip } from "@/data/summer";
+
+export function getStaticPaths() {
+  return summerTrips.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: SummerTrip };
+const album = summerAlbum(t);
+const [big, a, b] = t.cover.map((f) => photoOf(t.albumId, f)!);
+// Małe pliki (np. Mazury, ok. 390 px wysokości) w dużej mozaice byłyby rozciągane: wtedy trzy równe zdjęcia.
+const lowRes = big.src.height < 600;
+const coverFiles = new Set(t.cover);
+const strip = album.photos.filter((p) => !coverFiles.has(p.file)).slice(0, 8);
+const facts = [t.dates, t.age, t.place, "wyjazd z Częstochowy"];
+const tabs = [
+  { id: "program", label: "Program" },
+  { id: "w-cenie", label: "W cenie" },
+  { id: "szczegoly", label: "Szczegóły" },
+  { id: "zdjecia", label: "Zdjęcia" },
+  { id: "opinie", label: "Opinie" },
+];
+// Opinie: najpierw o tym miejscu (np. „Jarosławiec”, „Mazur”), potem pozostałe letnie.
+const placeRe = new RegExp(t.slug === "jaroslawiec" ? "Jarosławc" : "Mazur", "i");
+const tripReviews = reviews.filter((r) => r.trip === "lato" || r.trip === "oba").sort((a, b) => Number(placeRe.test(b.ctx + b.text)) - Number(placeRe.test(a.ctx + a.text))).slice(0, 3);
+---
+<BaseLayout
+  title={`${t.title} dla dzieci ${t.age} – MK SPORT`}
+  description={`${t.short}. Termin ${t.dates}, wiek ${t.age}, wyjazd autokarem z Częstochowy. Cena od marca.`}
+  ogTitle={`${t.title} – MK SPORT`}
+>
+  <div class="accent-jade">
+    <section class="container-site pt-10">
+      <Breadcrumbs items={[{ label: "Kolonie letnie", href: "/kolonie-letnie" }, { label: t.title }]} />
+      {lowRes ? (
+        <div class="mt-6 grid gap-3 md:grid-cols-3">
+          <Photo src={big.src} alt={big.alt} eager sizes="(min-width: 768px) 420px, 100vw" class="h-64 w-full rounded-photo object-cover md:h-[320px]" />
+          <Photo src={a.src} alt={a.alt} sizes="420px" class="hidden h-[320px] w-full rounded-photo object-cover md:block" />
+          <Photo src={b.src} alt={b.alt} sizes="420px" class="hidden h-[320px] w-full rounded-photo object-cover md:block" />
+        </div>
+      ) : (
+        <div class="mt-6 grid gap-3 md:grid-cols-[2fr_1fr] md:grid-rows-2">
+          <Photo src={big.src} alt={big.alt} eager sizes="(min-width: 768px) 800px, 100vw" class="h-72 w-full rounded-photo object-cover md:row-span-2 md:h-[480px]" />
+          <Photo src={a.src} alt={a.alt} sizes="400px" class="hidden h-[234px] w-full rounded-photo object-cover md:block" />
+          <Photo src={b.src} alt={b.alt} sizes="400px" class="hidden h-[234px] w-full rounded-photo object-cover md:block" />
+        </div>
+      )}
+      <div class="mt-8 flex flex-col gap-5 md:flex-row md:items-center">
+        <Patch kind="lato" size={88} />
+        <div class="min-w-0">
+          <span class="inline-block rounded-full bg-muted px-3 py-0.5 text-sm font-semibold text-muted-foreground">{t.status}</span>
+          <h1 class="mt-2 text-[38px] font-extrabold md:text-6xl">{t.title}</h1>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {facts.map((f) => <li class="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground">{f}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <nav aria-label="Sekcje wyjazdu" class="sticky top-[88px] z-30 mt-8 border-y border-border bg-background">
+      <div class="container-site flex gap-1 overflow-x-auto py-2">
+        {tabs.map((x) => <a href={`#${x.id}`} class="shrink-0 rounded-full px-4 py-2 font-semibold transition-colors hover:bg-accent hover:text-primary active:scale-95">{x.label}</a>)}
+      </div>
+    </nav>
+
+    <div class="container-site mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div class="min-w-0 space-y-24 [&>section]:scroll-mt-40">
+        <section id="program">
+          <SectionTitle kicker="Program" title={t.short} />
+          <div class="max-w-[68ch] space-y-4 text-[18px]">{t.intro.map((p) => <p>{p}</p>)}</div>
+          <h3 class="mt-10 text-2xl font-extrabold">W programie kolonii między innymi</h3>
+          <ul class="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+            {t.program.map((x) => (
+              <li class="flex gap-3 border-b border-border pb-4"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-jade" /><span>{x}</span></li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="w-cenie">
+          <SectionTitle kicker="W cenie" title="Jedna cena, wszystko w środku" />
+          <ul class="grid gap-x-10 gap-y-4 sm:grid-cols-2">
+            {t.included.map((x) => (
+              <li class="flex gap-3 border-b border-border pb-4"><Icon name="check" class="mt-1 h-5 w-5 shrink-0 text-jade" /><span class="font-semibold">{x}</span></li>
+            ))}
+          </ul>
+          <p class="mt-6 rounded-[20px] bg-snow p-5 font-semibold">{t.closing}</p>
+        </section>
+
+        <section id="szczegoly">
+          <SectionTitle kicker="Szczegóły" title="Najważniejsze informacje" />
+          <dl class="divide-y divide-border rounded-[24px] border border-border">
+            {t.details.map((d) => (
+              <div class="grid gap-1 px-5 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
+                <dt class="text-muted-foreground">{d.t}</dt>
+                <dd class="font-semibold">{d.v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-6 text-muted-foreground">Pakowanie, dokumenty, płatności i kontakt z dzieckiem: <a href="/faq" class="font-semibold text-primary underline underline-offset-4">FAQ</a>.</p>
+        </section>
+
+        <section id="zdjecia">
+          <SectionTitle kicker="Zdjęcia" title={`Tak było w poprzednich latach`} />
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {strip.map((p) => <Photo src={p.src} alt={p.alt} sizes="(min-width: 640px) 200px, 50vw" class="aspect-square w-full rounded-[20px] object-cover" />)}
+          </div>
+          <a href={`/galeria#${album.id}`} class="btn btn-outline mt-6 inline-flex items-center gap-2 rounded-full border-2 border-primary px-5 py-2.5 font-display text-[15px] font-bold text-primary">Wszystkie zdjęcia ({album.photos.length}) <Icon name="arrow-right" class="h-4 w-4" /></a>
+        </section>
+
+        <section id="opinie">
+          <SectionTitle kicker="Opinie" title="Opinie rodziców">
+            <Scribble text="prawdziwe, od rodziców uczestników" arrow="up-left" />
+          </SectionTitle>
+          <TripReviews items={tripReviews} />
+        </section>
+      </div>
+
+      <aside class="lg:block">
+        <div class="space-y-4 lg:sticky lg:top-40">
+          <div class="rounded-photo border border-border bg-background p-6 shadow-lg">
+            <p class="font-display text-sm font-bold text-primary">{t.title}</p>
+            <dl class="mt-4 space-y-2">
+              <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Termin</dt><dd class="font-semibold">{t.dates}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Wiek</dt><dd class="font-semibold">{t.age}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Cena</dt><dd class="font-semibold">dostępna od marca</dd></div>
+            </dl>
+            <p class="mt-4 text-[15px] text-muted-foreground">Zapisy trwają. Cenę podamy w marcu, a przed wpłatą wszystko potwierdzimy.</p>
+            <a href={signupHref({ wyjazd: `${t.slug}-2027` })} class="btn btn-cta mt-5 flex w-full justify-center rounded-full bg-cta py-3.5 font-display font-bold text-cta-foreground">Zapisz dziecko</a>
+            <a href={phoneHref} class="btn btn-outline mt-3 flex w-full items-center justify-center gap-2 rounded-full border-2 border-primary py-3 font-display font-bold text-primary">
+              <Icon name="phone" class="h-4 w-4" /> Zadzwoń {phone}
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="h-20 md:h-28" aria-hidden="true"></div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+/**
+ * Cel (slot: przycisk, krótki nagłówek) z odręcznym dopiskiem.
+ * Liczy się miejsce w kontenerze, nie szerokość ekranu (container query):
+ * jest miejsce, to dopisek stoi obok ze strzałką w lewo; brak miejsca, to dopisek
+ * schodzi pod cel ze strzałką w górę. Dzięki temu strzałka zawsze wskazuje cel.
+ * at: od jakiej szerokości kontenera dopisek mieści się obok ("xs" 20rem, "md" 28rem).
+ */
+import Scribble from "./Scribble.astro";
+interface Props {
+  text: string;
+  at?: "xs" | "md";
+  class?: string;
+}
+const { text, at = "md", class: cls = "" } = Astro.props;
+const v = {
+  xs: { row: "@xs:flex-row @xs:items-center @xs:gap-3", side: "hidden @xs:block", below: "@xs:hidden" },
+  md: { row: "@md:flex-row @md:items-center @md:gap-3", side: "hidden @md:block", below: "@md:hidden" },
+}[at];
+---
+<div class={`@container w-full ${cls}`}>
+  <div class={`flex flex-col items-start gap-1 ${v.row}`}>
+    <div class="shrink-0"><slot /></div>
+    <div class={`min-w-0 ${v.side}`}><Scribble text={text} arrow="left" /></div>
+    <div class={`pl-5 ${v.below}`}><Scribble text={text} arrow="up-left" /></div>
+  </div>
+</div>

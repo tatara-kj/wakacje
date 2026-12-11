@@ -1,0 +1,233 @@
+{
+  "nazwa": "Ostrów Pieckowskie",
+  "kolejnosc": 3,
+  "rodzaj": "lato",
+  "podpis": "Mazury, jezioro i aktywny wypoczynek",
+  "link": "/kolonie-letnie/ostrow-pieckowskie",
+  "zdjecia": [
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 1",
+        "slug": "01"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/01/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 2",
+        "slug": "02"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/02/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 3",
+        "slug": "03"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/03/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 4",
+        "slug": "04"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/04/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 5",
+        "slug": "05"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/05/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 6",
+        "slug": "06"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/06/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 7",
+        "slug": "07"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/07/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 8",
+        "slug": "08"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/08/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 9",
+        "slug": "09"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/09/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 10",
+        "slug": "10"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/10/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 11",
+        "slug": "12"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/12/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 12",
+        "slug": "13"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/13/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 13",
+        "slug": "14"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/14/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 14",
+        "slug": "15"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/15/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 15",
+        "slug": "16"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/16/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 16",
+        "slug": "17"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/17/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 17",
+        "slug": "18"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/18/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 18",
+        "slug": "19"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/19/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 19",
+        "slug": "20"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/20/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 20",
+        "slug": "21"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/21/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 21",
+        "slug": "22"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/22/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 22",
+        "slug": "23"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/23/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 23",
+        "slug": "24"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/24/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 24",
+        "slug": "25"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/25/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 25",
+        "slug": "26"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/26/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 26",
+        "slug": "27"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/27/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 27",
+        "slug": "28"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/28/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 28",
+        "slug": "29"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/29/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 29",
+        "slug": "30"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/30/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 30",
+        "slug": "31"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/31/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 31",
+        "slug": "32"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/32/plik.jpg"
+    },
+    {
+      "opis": {
+        "name": "Kolonie na Mazurach, Ostrów Pieckowskie, zdjęcie 32",
+        "slug": "33"
+      },
+      "plik": "/src/assets/galeria/ostrow-pieckowskie/zdjecia/33/plik.jpg"
+    }
+  ]
+}
