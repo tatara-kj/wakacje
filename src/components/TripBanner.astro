@@ -21,7 +21,7 @@ const from = poronin.priceFrom;
     <p class="font-display text-sm font-bold text-primary">Teraz zapisujemy</p>
     <p class="mt-1 pr-16 font-display text-xl font-extrabold leading-tight">{poronin.title}</p>
     <ul class="mt-4 space-y-1.5 text-[15px] text-muted-foreground">
-      {poronin.turnusy.map((t) => <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-jade" />{t}</li>)}
+      {poronin.turnusy.map((t, i) => poronin.soldOut[i] ? <li class="flex gap-2 pl-6"><s>{t}</s><span class="font-semibold text-foreground">wyprzedany</span></li> : <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-jade" />{t}</li>)}
       <li class="flex gap-2"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-jade" />{poronin.age}, wyjazd {poronin.from}</li>
     </ul>
     <p class="mt-4"><span class="text-muted-foreground">od</span> <span class="font-display text-3xl font-extrabold">{from} zł</span></p>

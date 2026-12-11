@@ -12,7 +12,7 @@ import { TRACKING_ENABLED } from "@/data/forms";
 
 const plural = (n: number, one: string, few: string, many: string) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
 const upcoming = [
-  ...poronin.turnusy.map((t, i) => {
+  ...poronin.turnusy.flatMap((t, i) => poronin.soldOut[i] ? [] : [{ t, i }]).map(({ t, i }) => {
     const seats = poronin.availability[i]?.seats ?? null;
     return {
       title: `Zimowisko ${poronin.place}, turnus ${i + 1}`,

@@ -86,6 +86,12 @@ function build(slug: string, P: WinterJson, reviews: Review[]) {
     turnusy: P.turnusy.map((t) => `${t.nazwa}: ${t.termin}`),
     /** Wolne miejsca: tylko prawdziwe liczby od Mateusza. null = nie pokazujemy. 10 i mniej = boks „Ostatnie miejsca”. */
     availability: P.turnusy.map((t) => ({ start: t.start ?? "", seats: t.wolne ?? null, total: t.wszystkie ?? null })),
+    /** Turnus z 0 wolnych miejsc = wyprzedany: nie promujemy go, w formularzach zostaje jako lista rezerwowa. */
+    soldOut: P.turnusy.map((t) => t.wolne === 0),
+    /** Numer (od 1) pierwszego turnusu z wolnymi miejscami; domyślny wybór w boksie rezerwacji i formularzach. */
+    firstOpen: Math.max(0, P.turnusy.findIndex((t) => t.wolne !== 0)) + 1,
+    /** Terminy turnusów z wolnymi miejscami w skrócie (gdy wszystkie wyprzedane: wszystkie terminy). */
+    openDates: shortDates((P.turnusy.some((t) => t.wolne !== 0) ? P.turnusy.filter((t) => t.wolne !== 0) : P.turnusy).map((t) => t.termin)),
     /** Trasa autokaru na mapie w sekcji „Dojazd”. Bez godziny i miejsca strona pisze, że potwierdzimy je przed wyjazdem. */
     pickups: P.pickups
       .filter((p) => p.lat !== null && p.lon !== null)

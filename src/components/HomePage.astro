@@ -38,7 +38,16 @@ const summer = season === "lato";
 const seatsPlural = (n: number) => `${n === 1 ? "zostało" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "zostały" : "zostało"} ${n} ${n === 1 ? "miejsce" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "miejsca" : "miejsc"}`;
 const lastIdx = poronin.availability.findIndex((a) => a.seats !== null && a.seats > 0 && a.seats <= 10);
 const lastCrit = lastIdx >= 0 && poronin.availability[lastIdx]!.seats! <= 3;
-const lastSeats = !summer && lastIdx >= 0 ? `Turnus ${lastIdx + 1}: ${seatsPlural(poronin.availability[lastIdx]!.seats!)}` : null;
+// Gdy turnus jest wyprzedany, znaczek mówi o tym i od razu wskazuje turnus z wolnymi miejscami (to też dowód popularności).
+const soldIdx = poronin.soldOut.findIndex(Boolean);
+const openIdx = poronin.firstOpen - 1;
+const openSeats = poronin.soldOut[openIdx] ? null : poronin.availability[openIdx]?.seats ?? null;
+const soldSeats = !summer && soldIdx >= 0 && !poronin.soldOut[openIdx]
+  ? `Turnus ${soldIdx + 1} wyprzedany. Turnus ${openIdx + 1}: ${openSeats !== null && openSeats > 0 ? seatsPlural(openSeats) : "są wolne miejsca"}`
+  : null;
+const lastSeats = soldSeats ?? (!summer && lastIdx >= 0 ? `Turnus ${lastIdx + 1}: ${seatsPlural(poronin.availability[lastIdx]!.seats!)}` : null);
+// Chipy w nagłówku bez terminów wyprzedanych turnusów („Turnus 1: …”).
+const heroChips = summer ? hero.chips : hero.chips.filter((c) => !poronin.soldOut.some((s, i) => s && c.startsWith(`Turnus ${i + 1}:`)));
 const field = "mt-1 w-full rounded-2xl border border-input bg-snow px-4 py-3 text-[16px] font-semibold";
 ---
 {preview && (
@@ -69,7 +78,7 @@ const field = "mt-1 w-full rounded-2xl border border-input bg-snow px-4 py-3 tex
       <p class="mt-3 text-[18px] font-semibold text-muted-foreground">{hero.sub}</p>
       {lastSeats && <p class={`mt-3 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-3 pr-4 text-sm font-bold ${lastCrit ? "seats-hero-crit bg-urgent text-white" : "bg-foreground text-background"}`}>{lastCrit ? <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-white" aria-hidden="true"></span> : <Pulse />}{lastSeats}</p>}
       <ul class="mt-4 flex flex-wrap gap-2">
-        {hero.chips.map((c) => <li class="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground">{c}</li>)}
+        {heroChips.map((c) => <li class="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground">{c}</li>)}
       </ul>
       <div class="mt-5 flex flex-wrap gap-3">
         {summer ? (

@@ -46,12 +46,12 @@ const rows = d.availability.map((a, i) => {
 
 <div class={`seats ${cls}`} data-seats={mode}>
   {rows.map((r) => (
-    <div class={`seats-box rounded-[20px] border-2 border-jade p-4 ${r.last ? "seats-last" : ""} ${r.crit ? "seats-crit" : ""} ${mode === "all" ? "mt-3 first:mt-0" : ""}`} data-seats-turnus={r.i + 1} hidden={mode === "single" && r.i > 0}>
+    <div class={`seats-box rounded-[20px] border-2 border-jade p-4 ${r.last ? "seats-last" : ""} ${r.crit ? "seats-crit" : ""} ${mode === "all" ? "mt-3 first:mt-0" : ""}`} data-seats-turnus={r.i + 1} hidden={mode === "single" && r.i !== d.firstOpen - 1}>
       {mode === "all" && <p class="mb-2 text-sm font-semibold text-muted-foreground">{r.label}</p>}
       {r.known ? (
         <>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="seats-count flex items-center gap-2.5 font-display text-xl font-extrabold">{r.seats! > 0 && <Pulse tone={r.crit ? "urgent" : "jade"} />}{r.seats === 0 ? "Brak wolnych miejsc" : cap(left(r.seats!))}</p>
+            <p class="seats-count flex items-center gap-2.5 font-display text-xl font-extrabold">{r.seats! > 0 && <Pulse tone={r.crit ? "urgent" : "jade"} />}{r.seats === 0 ? "Turnus wyprzedany" : cap(left(r.seats!))}</p>
             {r.last && <span class={`rounded-full px-2.5 py-0.5 text-xs font-bold ${r.crit ? "bg-urgent text-white" : "bg-jade text-foreground"}`}>Ostatnie miejsca</span>}
           </div>
           {r.bar && (

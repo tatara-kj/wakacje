@@ -3,7 +3,7 @@
   "kolejnosc": 1,
   "seo": {
     "title": "Zimowisko Poronin 2027 dla dzieci 8–17 lat – MK SPORT",
-    "description": "Ferie w Poroninie: narty z instruktorem, Zakopane, Gubałówka, Termy Chochołowskie i kulig. Turnusy 16–22.01 i 23–29.01.2027, od 2500 zł.",
+    "description": "Ferie w Poroninie: narty z instruktorem, Zakopane, Gubałówka, Termy Chochołowskie i kulig. Wolne miejsca na turnus 23–29.01.2027, od 2500 zł.",
     "ogTitle": "Zimowisko Poronin 2027 – MK SPORT",
     "ogDescription": "Tydzień w Poroninie, wszystko w cenie. Wyjazd z Częstochowy, od 2500 zł."
   },
@@ -25,7 +25,7 @@
     }
   },
   "facts": [
-    "Turnus 1: 16–22.01.2027",
+    "Turnus 1: wyprzedany",
     "Turnus 2: 23–29.01.2027",
     "8–17 lat",
     "wyjazd z Częstochowy, Katowic i Krakowa",
@@ -36,7 +36,7 @@
       "nazwa": "Turnus 1",
       "termin": "16–22.01.2027",
       "start": "2027-01-16",
-      "wolne": 3,
+      "wolne": 0,
       "wszystkie": null
     },
     {

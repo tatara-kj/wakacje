@@ -99,7 +99,7 @@ export const trips: TripTile[] = [
     text: "Tydzień w górach: narty z instruktorem, a po południu Zakopane, termy i kulig.",
     img: { src: p11, alt: "Zimowisko MK SPORT w Poroninie" },
     facts: ["8–17 lat", "od 2500 zł"],
-    links: [{ label: "Poronin 2027", sub: "16–22.01 i 23–29.01", href: "/zimowiska/poronin-2027" }],
+    links: [{ label: "Poronin 2027", sub: "wolne miejsca: 23–29.01", href: "/zimowiska/poronin-2027" }],
   },
   {
     kind: "lato", title: "Kolonie letnie", to: "/kolonie-letnie", status: "Zapisy trwają", open: true,
@@ -116,7 +116,7 @@ export const trips: TripTile[] = [
  */
 type AgeTrip = { label: string; sub: string; href: string };
 const ageTrips = (from: number, to: number): AgeTrip[] => [
-  ...(from <= 17 ? [{ label: "Zimowisko Poronin", sub: "16–22.01 i 23–29.01", href: "/zimowiska/poronin-2027" }] : []),
+  ...(from <= 17 ? [{ label: "Zimowisko Poronin", sub: "wolne miejsca: 23–29.01", href: "/zimowiska/poronin-2027" }] : []),
   ...summerTrips
     .filter(() => from <= 16)
     .map((t) => ({ label: t.slug === "jaroslawiec" ? "Kolonie Jarosławiec" : "Kolonie Mazury", sub: `${t.dates.replace(".2027", "")}${to > 16 ? ", do 16 lat" : ""}`, href: `/kolonie-letnie/${t.slug}` })),
@@ -368,11 +368,11 @@ export const categories: Record<"zimowiska" | "kolonie", CategoryData> = {
         slug: "poronin-2027",
         title: "Zimowisko Poronin 2027",
         place: "Poronin, Tatry",
-        dates: ["16–22.01.2027", "23–29.01.2027"],
+        dates: ["23–29.01.2027"],
         age: "8–17 lat",
         ages: ["8–11", "12–14", "15–17"],
         price: "od 2500 zł",
-        status: "Zapisy trwają",
+        status: "Turnus 1 wyprzedany, wolne miejsca na turnus 2",
         photo: 2,
         priceNote: "autokar, sprzęt, karnety i atrakcje w cenie",
       },
