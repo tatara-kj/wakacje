@@ -13,8 +13,8 @@ const owner = process.env.VERCEL_GIT_REPO_OWNER ?? "";
 const preview = import.meta.env.DEV || owner === "sebastianbarys" || process.env.MK_DRAFTS === "1";
 
 export const drafts = {
-  /** Kolonie we Włoszech (Lido di Spina): czekamy na cenę, wiek, miasto wyjazdu i zdjęcia campingu od Mateusza. */
-  italy: preview,
+  /** Kolonie we Włoszech (Lido di Spina): na live od 14.12.2026 (cena „od marca”; wiek, miasto wyjazdu i zdjęcia campingu nadal do potwierdzenia u Mateusza). */
+  italy: true,
   /** Kinga Owczarek w kadrze: na live od 14.12.2026 (zdjęcie jest). */
   kinga: true,
 };

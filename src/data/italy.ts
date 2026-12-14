@@ -43,7 +43,7 @@ export const italyImg = { src: italyPhotos.aerial.src, alt: italyPhotos.aerial.a
 
 export const italy = {
   slug: "wlochy-2027",
-  href: "/kolonie-letnie/wlochy",
+  href: "/kolonie-letnie/wlochy-lido-di-spina",
   title: "Kolonie we Włoszech",
   /** Krótki opis na kartach (lista kolonii, strona główna). */
   short: "Adriatyk, plaża, aquapark i wycieczki po Włoszech",
@@ -103,5 +103,4 @@ export const italy = {
     "Obowiązkowe składki na Turystyczny Fundusz Gwarancyjny (TFG) i Turystyczny Fundusz Pomocowy (TFP)",
   ],
   cleaning: "Przed wyjazdem uczestnicy sprzątają domki we własnym zakresie.",
-  contact: "Mateusz Kulig, MK SPORT",
 } as const;

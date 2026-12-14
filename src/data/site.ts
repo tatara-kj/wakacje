@@ -439,7 +439,7 @@ export const categories: Record<"zimowiska" | "kolonie", CategoryData> = {
       dates: [italy.dates],
       age: "dzieci i młodzież",
       ages: ["8–11", "12–14", "15–17"] as AgeKey[],
-      price: "do potwierdzenia",
+      price: "od marca",
       status: italy.status,
       img: italyImg,
       short: italy.short,
