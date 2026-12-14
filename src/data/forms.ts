@@ -11,11 +11,13 @@ export const label = "block text-sm font-semibold text-muted-foreground";
 export const TRACKING_ENABLED = true;
 
 /**
- * Wysyłka formularzy: Web3Forms (ten sam klucz co na obecnej stronie mk-sport.pl).
- * Zgłoszenia przychodzą mailem do MK SPORT. Klucz Web3Forms jest z założenia publiczny (działa w przeglądarce).
+ * Wysyłka formularzy: Web3Forms, WŁASNE konto MK SPORT (mksport.zgrupowania@gmail.com, formularz „MK SPORT strona”,
+ * klucz od 14.12.2026). Zgłoszenia przychodzą mailem na mksport.zgrupowania@gmail.com, panel: app.web3forms.com.
+ * Stary klucz z konta poprzedniego opiekuna (f1891bc0-…) przyjmował zgłoszenia, ale od 8.12 maile nie dochodziły.
+ * Klucz Web3Forms jest z założenia publiczny (działa w przeglądarce).
  */
 export const WEB3FORMS = {
   endpoint: "https://api.web3forms.com/submit",
-  key: "f1891bc0-d2c8-494a-93b8-09c276e509c6",
+  key: "1eda27e8-9de7-4a5c-8f94-e310c4f322f0",
   fromName: "MK SPORT - strona",
 };
