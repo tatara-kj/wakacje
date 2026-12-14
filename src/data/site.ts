@@ -11,6 +11,7 @@ import kSylwia from "@/assets/kadra/sylwia.jpg";
 import kTomasz from "@/assets/kadra/tomasz-pokorski.jpg";
 import kMarta from "@/assets/kadra/marta.jpg";
 import kBarti from "@/assets/kadra/barti.jpg";
+import kKinga from "@/assets/kadra/kinga-owczarek.jpg"; // zdjęcie od Sebastiana (14.12.2026, WhatsApp, małe 384 px), kadr 4:5
 /** Mateusz: kadr z albumu Poronin (17), wskazany przez Sebastiana 02.12.2026; tło z dziećmi wycięte. */
 import kMateusz from "@/assets/kadra/mateusz-kulig.jpg"; // zdjęcie od Mateusza (02.12.2026), kadr 4:5
 import type { ImageMetadata } from "astro";
@@ -148,8 +149,8 @@ export type Person = {
 };
 const kinga: Person[] = [
   {
-    // Opis od Kingi (14.12.2026), w pierwszej osobie jak w oryginale, bez emoji. Zdjęcia jeszcze nie ma: karta i profil pokazują naszywkę.
-    slug: "kinga-owczarek", name: "Kinga Owczarek", role: "Wychowawczyni, nauczycielka WF-u", badge: "WYCHOWAWCZYNI · MK SPORT ·", placeholder: false,
+    // Opis od Kingi (14.12.2026), w pierwszej osobie jak w oryginale, bez emoji. Zdjęcie od 14.12.2026.
+    slug: "kinga-owczarek", name: "Kinga Owczarek", role: "Wychowawczyni, nauczycielka WF-u", badge: "WYCHOWAWCZYNI · MK SPORT ·", placeholder: false, photo: kKinga,
     tagline: "Sport to moja pasja, a szczególne miejsce w moim sercu zajmują bieganie i piłka nożna.",
     bio: [
       "Jestem absolwentką Akademii Wychowania Fizycznego w Katowicach. Na co dzień pracuję w szkole podstawowej jako nauczycielka wychowania fizycznego oraz trenerka. Sport to moja pasja, a szczególne miejsce w moim sercu zajmują bieganie i piłka nożna. Uwielbiam aktywnie spędzać czas, poznawać nowe miejsca i podróżować.",

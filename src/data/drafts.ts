@@ -15,6 +15,6 @@ const preview = import.meta.env.DEV || owner === "sebastianbarys" || process.env
 export const drafts = {
   /** Kolonie we Włoszech (Lido di Spina): czekamy na cenę, wiek, miasto wyjazdu i zdjęcia campingu od Mateusza. */
   italy: preview,
-  /** Kinga Owczarek w kadrze: czekamy na zdjęcie. */
-  kinga: preview,
+  /** Kinga Owczarek w kadrze: na live od 14.12.2026 (zdjęcie jest). */
+  kinga: true,
 };
