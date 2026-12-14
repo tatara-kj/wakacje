@@ -18,8 +18,12 @@ const H = 480;
 const px = (lon: number) => 30 + ((lon - 18.7) / 1.7) * 240;
 const py = (lat: number) => 30 + ((50.95 - lat) / 1.8) * 420;
 const pts = poronin.pickups.map((p) => ({ ...p, x: px(p.lon), y: py(p.lat) }));
+// Przystanki (kropka, numer, pozycja na liście). Miasta „tylko przejazd” wyginają trasę i mają cichy podpis, bez punktu.
+const stops = pts.filter((p) => !p.via);
+const vias = pts.filter((p) => p.via);
+const routeLabel = pts.map((p) => (p.via ? `${p.city} (przejazd)` : p.city));
 // Czy któraś zbiórka nie ma jeszcze godziny albo miejsca (wtedy pod listą pokazujemy zdanie o potwierdzeniu).
-const pending = pts.slice(0, -1).some((p) => !p.time || !p.place);
+const pending = stops.slice(0, -1).some((p) => !p.time || !p.place);
 
 // Gładka linia przez punkty (Catmull-Rom zamieniony na krzywe Béziera).
 const smooth = (ps: { x: number; y: number }[]) => {
@@ -36,13 +40,13 @@ const route = smooth(pts);
 const river = `M${px(18.86)},${py(49.65)} C${px(18.95)},${py(49.85)} ${px(19.05)},${py(50.0)} ${px(19.2)},${py(50.04)} C${px(19.5)},${py(50.08)} ${px(19.75)},${py(50.03)} ${px(19.94)},${py(50.05)} C${px(20.1)},${py(50.08)} ${px(20.25)},${py(50.15)} ${px(20.4)},${py(50.2)}`;
 // Tatry: zygzak szczytów tuż na południe od Poronina.
 const tatry = "M120,480 L138,452 L150,462 L166,438 L180,456 L196,432 L212,450 L226,428 L242,448 L258,436 L272,456 L290,446 L300,456 L300,480 Z";
-const last = pts.length - 1;
+const last = stops.length - 1;
 const labelSide = (i: number) => (i === 1 ? "start" : "start");
 ---
 <div class="grid gap-8 md:grid-cols-[minmax(0,300px)_1fr] md:items-center">
-  <figure class="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-photo bg-accent" aria-label="Mapa trasy autokaru: Częstochowa, Katowice, Kraków, Poronin">
+  <figure class="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-photo bg-accent" aria-label={`Mapa trasy autokaru: ${routeLabel.join(", ")}`}>
     <svg viewBox={`0 0 ${W} ${H}`} class="block h-auto w-full" role="img" aria-labelledby="pickup-map-title" data-pickup-map>
-      <title id="pickup-map-title">Trasa autokaru z Częstochowy przez Katowice i Kraków do Poronina</title>
+      <title id="pickup-map-title">Trasa autokaru: {routeLabel.join(" → ")}</title>
       <!-- Delikatna siatka jak na mapie -->
       {Array.from({ length: 6 }, (_, i) => <line x1="0" x2={W} y1={40 + i * 80} y2={40 + i * 80} stroke="currentColor" class="text-primary/10" stroke-width="1" />)}
       {Array.from({ length: 4 }, (_, i) => <line y1="0" y2={H} x1={30 + i * 80} x2={30 + i * 80} stroke="currentColor" class="text-primary/10" stroke-width="1" />)}
@@ -55,8 +59,12 @@ const labelSide = (i: number) => (i === 1 ? "start" : "start");
       <!-- Trasa: tło i rysowana przerywana linia -->
       <path d={route} fill="none" stroke="var(--background)" stroke-width="9" stroke-linecap="round" />
       <path id="pickup-route" d={route} fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" />
+      <!-- Miasta tylko na przejeździe: sam podpis, bez punktu -->
+      {vias.map((p) => (
+        <text x={p.x + 10} y={p.y + 4} class="fill-muted-foreground text-[12px] font-semibold italic" paint-order="stroke" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round">{p.city}</text>
+      ))}
       <!-- Punkty i nazwy -->
-      {pts.map((p, i) => (
+      {stops.map((p, i) => (
         <g>
           {i === last ? (
             <>
@@ -84,7 +92,7 @@ const labelSide = (i: number) => (i === 1 ? "start" : "start");
   </figure>
 
   <ol class="relative space-y-3">
-    {pts.map((p, i) => (
+    {stops.map((p, i) => (
       <li class="flex items-start gap-4 rounded-[20px] border border-border bg-background p-4">
         <span class={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-display font-extrabold ${i === 0 ? "bg-primary text-primary-foreground" : i === last ? "bg-foreground text-background" : "bg-jade text-foreground"}`}>{i === last ? <Icon name="map-pin" class="h-5 w-5" /> : i + 1}</span>
         <div class="min-w-0">

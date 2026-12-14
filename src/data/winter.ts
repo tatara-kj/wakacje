@@ -31,7 +31,7 @@ type WinterJson = {
   attractions: { t: string; d: string; zdjecie?: string | null }[];
   venue: { title: string; text: string; facts: string[]; zdjecie: string | null };
   dojazdNotka: string;
-  pickups: { city: string; role: string; note: string; time: string; place: string; lat: number | null; lon: number | null }[];
+  pickups: { city: string; role: string; note: string; time: string; place: string; lat: number | null; lon: number | null; przejazd?: boolean }[];
   faq: { q: string; a: string }[];
   form: { title: string; sub: string; skill: string[]; ages: string[]; consent: string; marketing: string; notBooking: string; done: string };
 };
@@ -95,7 +95,7 @@ function build(slug: string, P: WinterJson, reviews: Review[]) {
     /** Trasa autokaru na mapie w sekcji „Dojazd”. Bez godziny i miejsca strona pisze, że potwierdzimy je przed wyjazdem. */
     pickups: P.pickups
       .filter((p) => p.lat !== null && p.lon !== null)
-      .map((p) => ({ city: p.city, role: p.role, note: p.note, lat: p.lat!, lon: p.lon!, time: p.time || undefined, place: p.place || undefined })),
+      .map((p) => ({ city: p.city, role: p.role, note: p.note, lat: p.lat!, lon: p.lon!, time: p.time || undefined, place: p.place || undefined, via: !!p.przejazd })),
     pickupsNote: P.dojazdNotka,
     packages: P.pakiety.map((p) => ({ id: p.id, name: p.nazwa, price: p.cena ?? 0 })),
     bookingNote: P.bookingNote,

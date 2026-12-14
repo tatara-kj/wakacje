@@ -18,6 +18,8 @@ import SectionTitle from "./SectionTitle.astro";
 import StaffGrid from "./StaffGrid.astro";
 import { photoOf } from "@/data/gallery";
 import { summerTrips } from "@/data/summer";
+import { italy, italyImg } from "@/data/italy";
+import { drafts } from "@/data/drafts";
 // Pasek zdjęć: kolejność pod mozaikę (poziome duże, pionowe, dwa poziome jedno nad drugim).
 const mosaic = [photos[1]!, photos[3]!, photos[4]!, photos[5]!];
 const mosaicCell = ["md:col-span-2 md:row-span-2", "md:row-span-2", "", ""];
@@ -127,6 +129,16 @@ const field = "mt-1 w-full rounded-2xl border border-input bg-snow px-4 py-3 tex
           </a>
         );
       })}
+      {drafts.italy && <a href={italy.href} class="card-hover group flex flex-col overflow-hidden rounded-photo border border-border hover:border-primary md:col-span-2 md:flex-row">
+        <Photo src={italyImg.src} alt={italyImg.alt} sizes="(min-width: 768px) 600px, 100vw" class="h-64 w-full object-cover md:h-auto md:w-1/2 md:shrink-0" />
+        <div class="p-6 md:self-center md:p-10">
+          <span class="inline-block rounded-full bg-muted px-3 py-0.5 text-sm font-semibold text-muted-foreground">{italy.status}</span>
+          <h3 class="mt-3 text-2xl font-extrabold group-hover:text-primary">{italy.title} 2027, {italy.place}</h3>
+          <p class="mt-1 text-muted-foreground">{italy.short}</p>
+          <p class="mt-4 font-semibold">{italy.dates} · {italy.nights}</p>
+          <span class="mt-5 inline-flex items-center gap-2 font-display font-bold text-primary">Zobacz wyjazd <Icon name="arrow-right" class="h-4 w-4" /></span>
+        </div>
+      </a>}
     </div>
   </section>
 ) : (

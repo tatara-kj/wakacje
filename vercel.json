@@ -6,19 +6,92 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/dla-firm", "destination": "/kolonie-dla-dzieci-pracownikow", "permanent": true },
-    { "source": "/imprezy-tematyczne", "destination": "/kolonie-dla-dzieci-pracownikow", "permanent": true },
-    { "source": "/zimowisko-poronin-2027", "destination": "/zimowiska/poronin-2027", "permanent": true },
-    { "source": "/oferta", "destination": "/", "permanent": true },
-    { "source": "/en/dla-firm", "destination": "/kolonie-dla-dzieci-pracownikow", "permanent": true },
-    { "source": "/en/zimowisko-poronin-2027", "destination": "/zimowiska/poronin-2027", "permanent": true },
-    { "source": "/en/galeria", "destination": "/galeria", "permanent": true },
-    { "source": "/en/kontakt", "destination": "/kontakt", "permanent": true },
-    { "source": "/en/o-nas", "destination": "/o-nas", "permanent": true },
-    { "source": "/en/zapisy", "destination": "/zapisy", "permanent": true },
-    { "source": "/en/polityka-prywatnosci", "destination": "/polityka-prywatnosci", "permanent": true },
-    { "source": "/en/:path*", "destination": "/", "permanent": true },
-    { "source": "/en", "destination": "/", "permanent": true },
-    { "source": "/images/dokumenty/:file", "destination": "/dokumenty/:file", "permanent": true }
+    {
+      "source": "/dla-firm",
+      "destination": "/kolonie-dla-dzieci-pracownikow",
+      "permanent": true
+    },
+    {
+      "source": "/imprezy-tematyczne",
+      "destination": "/kolonie-dla-dzieci-pracownikow",
+      "permanent": true
+    },
+    {
+      "source": "/zimowisko-poronin-2027",
+      "destination": "/zimowiska/poronin-2027",
+      "permanent": true
+    },
+    {
+      "source": "/oferta",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/dla-firm",
+      "destination": "/kolonie-dla-dzieci-pracownikow",
+      "permanent": true
+    },
+    {
+      "source": "/en/zimowisko-poronin-2027",
+      "destination": "/zimowiska/poronin-2027",
+      "permanent": true
+    },
+    {
+      "source": "/en/galeria",
+      "destination": "/galeria",
+      "permanent": true
+    },
+    {
+      "source": "/en/kontakt",
+      "destination": "/kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/en/o-nas",
+      "destination": "/o-nas",
+      "permanent": true
+    },
+    {
+      "source": "/en/zapisy",
+      "destination": "/zapisy",
+      "permanent": true
+    },
+    {
+      "source": "/en/polityka-prywatnosci",
+      "destination": "/polityka-prywatnosci",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/images/dokumenty/:file",
+      "destination": "/dokumenty/:file",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "mk-sport-staging.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }

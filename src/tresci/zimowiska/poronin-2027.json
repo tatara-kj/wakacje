@@ -3,7 +3,7 @@
   "kolejnosc": 1,
   "seo": {
     "title": "Zimowisko Poronin 2027 dla dzieci 8–17 lat – MK SPORT",
-    "description": "Ferie w Poroninie: narty z instruktorem, Zakopane, Gubałówka, Termy Chochołowskie i kulig. Wolne miejsca na turnus 23–29.01.2027, od 2500 zł.",
+    "description": "Ferie w Poroninie: narty z instruktorem, Zakopane, Gubałówka, Termy Chochołowskie i kulig. Turnusy 16–22.01 i 23–29.01.2027, od 2500 zł.",
     "ogTitle": "Zimowisko Poronin 2027 – MK SPORT",
     "ogDescription": "Tydzień w Poroninie, wszystko w cenie. Wyjazd z Częstochowy, od 2500 zł."
   },
@@ -25,10 +25,10 @@
     }
   },
   "facts": [
-    "Turnus 1: wyprzedany",
+    "Turnus 1: 16–22.01.2027",
     "Turnus 2: 23–29.01.2027",
     "8–17 lat",
-    "wyjazd z Częstochowy, Katowic i Krakowa",
+    "wyjazd z Częstochowy i Katowic",
     "od 2500 zł"
   ],
   "turnusy": [
@@ -36,7 +36,7 @@
       "nazwa": "Turnus 1",
       "termin": "16–22.01.2027",
       "start": "2027-01-16",
-      "wolne": 0,
+      "wolne": 3,
       "wszystkie": null
     },
     {
@@ -77,7 +77,7 @@
   "includedTitle": "Jedna cena, żadnych dopłat na miejscu",
   "included": [
     {
-      "t": "Autokar z Częstochowy, Katowic i Krakowa",
+      "t": "Autokar z Częstochowy i Katowic",
       "d": "Zbiórki na trasie do Poronina, przejazd pod opieką wychowawców w obie strony."
     },
     {
@@ -138,7 +138,7 @@
       "time": "Noc",
       "text": "Cisza nocna, wychowawcy czuwają całą dobę",
       "zdjecie": "/src/assets/zimowiska/poronin-2027/day/4/zdjecie.jpg",
-      "alt": "Zimowe zajęcia w Poroninie"
+      "alt": "Wieczorny spacer na zimowisku w Poroninie"
     }
   ],
   "dayNote": "Chcesz znać program dzień po dniu? Zadzwoń:",
@@ -175,7 +175,8 @@
     },
     {
       "t": "Zawody na koniec",
-      "d": "Medale i podium dla każdej grupy"
+      "d": "Medale i podium dla każdej grupy",
+      "zdjecie": "/src/assets/zimowiska/poronin-2027/attractions/6/zdjecie.jpg"
     }
   ],
   "venue": {
@@ -185,11 +186,11 @@
       "Pokoje 3–5-osobowe",
       "Śniadanie, obiad i kolacja",
       "Adres: Suche 7A, 34-520 Poronin",
-      "Autokar z Częstochowy, Katowic i Krakowa"
+      "Autokar z Częstochowy i Katowic"
     ],
     "zdjecie": "/src/assets/zimowiska/poronin-2027/venue/zdjecie.jpg"
   },
-  "dojazdNotka": "z Częstochowy, Katowic albo Krakowa",
+  "dojazdNotka": "z Częstochowy albo Katowic",
   "pickups": [
     {
       "city": "Częstochowa",
@@ -211,12 +212,13 @@
     },
     {
       "city": "Kraków",
-      "role": "Zbiórka po drodze",
-      "note": "Dziecko wsiada w Krakowie.",
+      "role": "Przejazd",
+      "note": "",
       "time": "",
       "place": "",
       "lat": 50.06,
-      "lon": 19.94
+      "lon": 19.94,
+      "przejazd": true
     },
     {
       "city": "Poronin",
@@ -243,7 +245,7 @@
     },
     {
       "q": "Skąd jest wyjazd?",
-      "a": "Autokar rusza z Częstochowy, a po drodze zabiera dzieci z Katowic i Krakowa. Dokładne miejsca i godziny zbiórek podamy przed wyjazdem."
+      "a": "Autokar rusza z Częstochowy, a po drodze zabiera dzieci z Katowic. Dokładne miejsca i godziny zbiórek podamy przed wyjazdem."
     },
     {
       "q": "Jak wyglądają płatności i rezerwacja?",

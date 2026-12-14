@@ -3,7 +3,7 @@ export const field = "mt-1 w-full rounded-2xl border border-input bg-snow px-4 p
 export const label = "block text-sm font-semibold text-muted-foreground";
 
 /**
- * Pomiar i zgody na cookies (Google Tag Manager, baner cookies, podgląd Instagrama przez Elfsight).
+ * Pomiar i zgody na cookies (Google Tag Manager, baner cookies).
  * WŁĄCZONE od 10.12.2026. GTM ładuje się tylko na domenie mk-sport.pl (warunek w ConsentManager),
  * więc podgląd na Vercelu i wersja testowa niczego nie zliczają, choć baner cookies jest widoczny.
  * Gdy false: nie ma banera ani GTM w kodzie strony, a window.mkTrack nic nie robi.

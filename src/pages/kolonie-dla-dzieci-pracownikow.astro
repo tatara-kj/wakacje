@@ -19,6 +19,8 @@ import { field, label } from "@/data/forms";
 import { photoOf } from "@/data/gallery";
 import { email, phone, phoneHref, poronin } from "@/data/site";
 import { summerTrips } from "@/data/summer";
+import { italy, italyImg } from "@/data/italy";
+import { drafts } from "@/data/drafts";
 
 const hero = photoOf("jaroslawiec", "12")!;
 // Korzyści jako mozaika: każda ze zdjęciem z naszych wyjazdów i własnym kolorem (Ocean, Jade, jasny, Obsidian).
@@ -62,7 +64,8 @@ const faqLd = {
 };
 const trips = [
   ...summerTrips.map((t) => ({ title: t.title, sub: `${t.dates} · ${t.age}`, href: `/kolonie-letnie/${t.slug}`, img: photoOf(t.albumId, t.cover[0])! })),
-  { title: "Zimowisko Poronin 2027", sub: "wolne miejsca: 23–29.01.2027 · 8–17 lat", href: "/zimowiska/poronin-2027", img: photoOf("poronin", "16")! },
+  ...(drafts.italy ? [{ title: `${italy.title} 2027, ${italy.place}`, sub: italy.dates, href: italy.href, img: italyImg }] : []),
+  { title: "Zimowisko Poronin 2027", sub: "16–22.01 i 23–29.01.2027 · 8–17 lat", href: "/zimowiska/poronin-2027", img: photoOf("poronin", "16")! },
 ];
 ---
 <BaseLayout

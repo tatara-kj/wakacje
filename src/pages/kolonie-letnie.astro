@@ -2,10 +2,11 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CategoryPage from "@/components/CategoryPage.astro";
 import { categories } from "@/data/site";
+import { drafts } from "@/data/drafts";
 ---
 <BaseLayout
   title="Kolonie letnie dla dzieci i młodzieży – MK SPORT"
-  description="Kolonie letnie 2027 z Częstochowy: Jarosławiec nad morzem (05–14.07) i Mazury, Ostrów Pieckowskie (05–14.08). Dzieci 8–17 lat, wszystko w cenie."
+  description={drafts.italy ? "Kolonie letnie 2027: Jarosławiec nad morzem (05–14.07), Mazury, Ostrów Pieckowskie (05–14.08) i Włochy, Lido di Spina (24.07–04.08). Opieka kadry MK SPORT." : "Kolonie letnie 2027 z Częstochowy: Jarosławiec nad morzem (05–14.07) i Mazury, Ostrów Pieckowskie (05–14.08). Dzieci 8–17 lat, wszystko w cenie."}
 >
   <CategoryPage data={categories.kolonie} />
 </BaseLayout>

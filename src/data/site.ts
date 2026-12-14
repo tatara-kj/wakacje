@@ -2,7 +2,6 @@ import type { IconName } from "@/components/Icon.astro";
 import p05 from "@/assets/photos/poronin_05.jpg";
 import p11 from "@/assets/photos/poronin_11.jpg";
 import p16 from "@/assets/photos/poronin_16.jpg";
-import p20 from "@/assets/photos/poronin_20.jpg";
 import p27 from "@/assets/photos/poronin_27.jpg";
 import p39 from "@/assets/photos/poronin_39.jpg";
 import logo from "@/assets/logo-mk-sport.png";
@@ -17,6 +16,8 @@ import kMateusz from "@/assets/kadra/mateusz-kulig.jpg"; // zdjęcie od Mateusza
 import type { ImageMetadata } from "astro";
 import { photoOf } from "./gallery";
 import { summerTrips } from "./summer";
+import { italy, italyImg } from "./italy";
+import { drafts } from "./drafts";
 /** Treści edytowane w panelu Keystatic (/keystatic): pliki w src/tresci/. */
 import kontakt from "@/tresci/kontakt.json";
 import opinieJson from "@/tresci/opinie.json";
@@ -37,7 +38,8 @@ export const photos = [
   { src: p05, alt: "Stok narciarski w Zakopanem z lotu ptaka" },
   { src: p11, alt: "Zimowisko MK SPORT w Poroninie" },
   { src: p16, alt: "Uczestnicy zimowiska w Poroninie" },
-  { src: p20, alt: "Zimowe zajęcia w Poroninie" },
+  // 11.12.2026: zamiast poronin_20 (brak zgody rodzica na wizerunek dziecka) kulig z albumu Poronin.
+  { src: photoOf("poronin", "13")!.src, alt: "Kulig z końmi w zimowym lesie" },
   { src: p27, alt: "Grupa na zimowisku w Poroninie" },
   { src: p39, alt: "Wspólny czas na zimowisku" },
 ];
@@ -99,14 +101,14 @@ export const trips: TripTile[] = [
     text: "Tydzień w górach: narty z instruktorem, a po południu Zakopane, termy i kulig.",
     img: { src: p11, alt: "Zimowisko MK SPORT w Poroninie" },
     facts: ["8–17 lat", "od 2500 zł"],
-    links: [{ label: "Poronin 2027", sub: "wolne miejsca: 23–29.01", href: "/zimowiska/poronin-2027" }],
+    links: [{ label: "Poronin 2027", sub: "16–22.01 i 23–29.01", href: "/zimowiska/poronin-2027" }],
   },
   {
     kind: "lato", title: "Kolonie letnie", to: "/kolonie-letnie", status: "Zapisy trwają", open: true,
     text: "Dziesięć dni nad morzem albo nad jeziorem, wszystko w cenie.",
     img: photoOf("jaroslawiec", "09")!,
     facts: ["8–17 lat", "cena od marca"],
-    links: summerTrips.map((t) => ({ label: t.slug === "jaroslawiec" ? "Jarosławiec" : "Mazury, Ostrów Pieckowskie", sub: t.dates.replace(".2027", ""), href: `/kolonie-letnie/${t.slug}` })),
+    links: summerTrips.map((t) => ({ label: t.slug === "jaroslawiec" ? "Jarosławiec" : "Mazury, Ostrów Pieckowskie", sub: t.dates.replace(".2027", ""), href: `/kolonie-letnie/${t.slug}` })).concat(drafts.italy ? [{ label: "Włochy, Lido di Spina", sub: italy.datesShort, href: italy.href }] : []),
   },
 ];
 
@@ -116,7 +118,7 @@ export const trips: TripTile[] = [
  */
 type AgeTrip = { label: string; sub: string; href: string };
 const ageTrips = (from: number, to: number): AgeTrip[] => [
-  ...(from <= 17 ? [{ label: "Zimowisko Poronin", sub: "wolne miejsca: 23–29.01", href: "/zimowiska/poronin-2027" }] : []),
+  ...(from <= 17 ? [{ label: "Zimowisko Poronin", sub: "16–22.01 i 23–29.01", href: "/zimowiska/poronin-2027" }] : []),
   ...summerTrips
     .filter(() => from <= 16)
     .map((t) => ({ label: t.slug === "jaroslawiec" ? "Kolonie Jarosławiec" : "Kolonie Mazury", sub: `${t.dates.replace(".2027", "")}${to > 16 ? ", do 16 lat" : ""}`, href: `/kolonie-letnie/${t.slug}` })),
@@ -144,6 +146,19 @@ export type Person = {
   /** Uprawnienia tej osoby. Puste: profil pokazuje ogólne zdanie o uprawnieniach kadry (jak na stronie O nas). */
   licenses?: string[];
 };
+const kinga: Person[] = [
+  {
+    // Opis od Kingi (14.12.2026), w pierwszej osobie jak w oryginale, bez emoji. Zdjęcia jeszcze nie ma: karta i profil pokazują naszywkę.
+    slug: "kinga-owczarek", name: "Kinga Owczarek", role: "Wychowawczyni, nauczycielka WF-u", badge: "WYCHOWAWCZYNI · MK SPORT ·", placeholder: false,
+    tagline: "Sport to moja pasja, a szczególne miejsce w moim sercu zajmują bieganie i piłka nożna.",
+    bio: [
+      "Jestem absolwentką Akademii Wychowania Fizycznego w Katowicach. Na co dzień pracuję w szkole podstawowej jako nauczycielka wychowania fizycznego oraz trenerka. Sport to moja pasja, a szczególne miejsce w moim sercu zajmują bieganie i piłka nożna. Uwielbiam aktywnie spędzać czas, poznawać nowe miejsca i podróżować.",
+      "Podczas kolonii i obozów stawiam na dobrą atmosferę, uśmiech, wspólną zabawę i aktywność. Jestem osobą pełną energii, otwartą i zaangażowaną. Zależy mi, aby każdy uczestnik czuł się bezpiecznie, swobodnie i wrócił z wyjazdu z głową pełną pięknych wspomnień oraz nowymi przyjaźniami.",
+      "Nie mogę się doczekać wspólnych przygód, sportowych wyzwań i mnóstwa pozytywnej energii! Do zobaczenia na wyjeździe!",
+    ],
+    facts: ["Absolwentka AWF w Katowicach", "Nauczycielka WF-u i trenerka w szkole podstawowej", "Bieganie i piłka nożna"],
+  },
+];
 export const staff: Person[] = [
   {
     // Opis tylko z faktów ze strony (O nas, Kontakt). Bez zdjęcia karta i profil pokazałyby naszywkę MK SPORT.
@@ -218,6 +233,7 @@ export const staff: Person[] = [
     ],
     facts: ["Pedagog z wykształcenia", "Teatr, śpiew i występy", "Radiowy głos"],
   },
+  ...(drafts.kinga ? kinga : []),
 ];
 
 /** Profile template content. Every field is a placeholder until the person sends their details. */
@@ -368,11 +384,11 @@ export const categories: Record<"zimowiska" | "kolonie", CategoryData> = {
         slug: "poronin-2027",
         title: "Zimowisko Poronin 2027",
         place: "Poronin, Tatry",
-        dates: ["23–29.01.2027"],
+        dates: ["16–22.01.2027", "23–29.01.2027"],
         age: "8–17 lat",
         ages: ["8–11", "12–14", "15–17"],
         price: "od 2500 zł",
-        status: "Turnus 1 wyprzedany, wolne miejsca na turnus 2",
+        status: "Turnus 1: ostatnie miejsca, turnus 2: wolne miejsca",
         photo: 2,
         priceNote: "autokar, sprzęt, karnety i atrakcje w cenie",
       },
@@ -394,7 +410,7 @@ export const categories: Record<"zimowiska" | "kolonie", CategoryData> = {
     whyTitle: "Dlaczego kolonie z MK SPORT?",
     crumb: "Kolonie letnie",
     title: "Kolonie letnie dla dzieci i młodzieży",
-    intro: "Dziesięć dni nad morzem w Jarosławcu albo nad jeziorem na Mazurach. Wyjazd autokarem z Częstochowy, opieka kadry pedagogów, wszystko w cenie.",
+    intro: "Dziesięć dni nad morzem w Jarosławcu, nad jeziorem na Mazurach albo nad Adriatykiem we Włoszech. Wyjazd autokarem, opieka kadry MK SPORT.",
     trips: summerTrips.map((t) => ({
       slug: t.slug,
       title: t.title,
@@ -415,7 +431,27 @@ export const categories: Record<"zimowiska" | "kolonie", CategoryData> = {
       href: `/kolonie-letnie/${t.slug}`,
       priceNote: "bilety, autokar, nocleg i posiłki w cenie",
       ctaNote: "program, co jest w cenie i zdjęcia",
-    })),
+    })).concat(drafts.italy ? [{
+      slug: italy.slug,
+      title: `${italy.title} 2027, ${italy.place}`,
+      place: `${italy.place}, Włochy`,
+      dates: [italy.dates],
+      age: "dzieci i młodzież",
+      ages: ["8–11", "12–14", "15–17"] as AgeKey[],
+      price: "do potwierdzenia",
+      status: italy.status,
+      img: italyImg,
+      short: italy.short,
+      included: [
+        { icon: "bus", t: "Autokar" },
+        { icon: "bed", t: "Domki" },
+        { icon: "utensils", t: "Posiłki" },
+        { icon: "shield", t: "NNW" },
+      ],
+      href: italy.href,
+      priceNote: "autokar, domki, posiłki i ubezpieczenie w cenie",
+      ctaNote: "program, wycieczki i co jest w cenie",
+    }] : []),
     why: [
       "Jedna cena obejmuje wszystko: bilety na atrakcje, autokar, nocleg, trzy posiłki dziennie i ubezpieczenie NNW.",
       "Kadra to pedagodzy z doświadczeniem w pracy z dziećmi.",

@@ -21,7 +21,7 @@ const toggle = "mt-1 h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-ful
 
 <div id="cookie-banner" hidden class="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-2xl rounded-[24px] border border-border bg-background p-5 shadow-2xl print:hidden md:bottom-6 md:p-6" role="region" aria-label="Zgody na cookies">
   <p class="font-display text-lg font-extrabold">Pliki cookies</p>
-  <p class="mt-1 text-[15px] text-muted-foreground">Za Twoją zgodą mierzymy ruch na stronie (Google, Microsoft Clarity), skuteczność reklam (Meta) i pokazujemy treści z Instagrama. Bez zgody strona działa normalnie. <a href="/polityka-prywatnosci#cookies" class="text-primary underline">Więcej</a></p>
+  <p class="mt-1 text-[15px] text-muted-foreground">Za Twoją zgodą mierzymy ruch na stronie (Google, Microsoft Clarity), i skuteczność reklam (Meta). Bez zgody strona działa normalnie. <a href="/polityka-prywatnosci#cookies" class="text-primary underline">Więcej</a></p>
   <div class="mt-4 flex flex-wrap gap-2">
     <button type="button" class="btn btn-primary rounded-full bg-primary px-5 py-2.5 font-display text-[15px] font-bold text-primary-foreground" data-consent-choice="all">Akceptuję wszystkie</button>
     <button type="button" class="btn btn-outline rounded-full border-2 border-primary px-5 py-2 font-display text-[15px] font-bold text-primary" data-consent-choice="necessary">Tylko niezbędne</button>
@@ -37,7 +37,6 @@ const toggle = "mt-1 h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-ful
       <label class={row}><span><span class="block font-semibold">Niezbędne</span><span class="block text-sm text-muted-foreground">Zapamiętanie Twojego wyboru. Zawsze włączone.</span></span><input type="checkbox" checked disabled class={toggle} /></label>
       <label class={row}><span><span class="block font-semibold">Analityczne</span><span class="block text-sm text-muted-foreground">Statystyki odwiedzin: Google Analytics, Microsoft Clarity.</span></span><input type="checkbox" name="analytics" class={toggle} /></label>
       <label class={row}><span><span class="block font-semibold">Marketingowe</span><span class="block text-sm text-muted-foreground">Pomiar i dopasowanie reklam: Meta (Facebook, Instagram), Google.</span></span><input type="checkbox" name="marketing" class={toggle} /></label>
-      <label class={row}><span><span class="block font-semibold">Treści zewnętrzne</span><span class="block text-sm text-muted-foreground">Podgląd profilu na Instagramie (Elfsight).</span></span><input type="checkbox" name="functional" class={toggle} /></label>
     </div>
     <div class="mt-5 flex flex-wrap gap-2">
       <button type="button" class="btn btn-primary rounded-full bg-primary px-5 py-2.5 font-display text-[15px] font-bold text-primary-foreground" data-consent-choice="custom">Zapisz wybór</button>

@@ -1,48 +1,59 @@
 ---
 /**
- * Podgląd profilu na Instagramie przez Elfsight (ten sam widżet co na obecnej stronie mk-sport.pl).
- * Ładuje się dopiero po zgodzie na treści zewnętrzne (ConsentManager, kategoria „functional”).
+ * Moduł „Zobacz nas na Instagramie”: własny, bez widżetu Elfsight (11.12.2026).
+ * Widżet pokazywał stare plakaty (półkolonie, imprezy), zbliżenia twarzy dzieci, czarne kafelki filmów i dopisek dostawcy.
+ * Tu: nagłówek profilu + siatka sprawdzonych zdjęć z naszej galerii (bez rozpoznawalnych twarzy dzieci z bliska),
+ * każde zdjęcie prowadzi na profil. Nic nie ładuje się z zewnątrz, więc nie potrzeba zgody na cookies.
  */
-import { social } from "@/data/site";
+import { Image } from "astro:assets";
+import { logo, social } from "@/data/site";
+import { photoOf } from "@/data/gallery";
 import Icon from "./Icon.astro";
-import { TRACKING_ENABLED } from "@/data/forms";
-const APP = "elfsight-app-76883f26-1d9d-4d0e-b17c-9b7c77603ca4";
+import Photo from "./Photo.astro";
+import Scribble from "./Scribble.astro";
+
+const handle = `@${social.instagram.replace(/\/+$/, "").split("/").pop()}`;
+// Zdjęcia do siatki: album i nazwa pliku z galerii. Zmieniać tylko na zdjęcia bez twarzy dzieci z bliska.
+const tiles = [
+  ["jaroslawiec", "32"],
+  ["poronin", "05"],
+  ["ostrow-pieckowskie", "32"],
+  ["poronin", "25"],
+  ["jaroslawiec", "09"],
+  ["poronin", "16"],
+]
+  .map(([a, f]) => photoOf(a!, f!))
+  .filter((p) => !!p);
 ---
-<div data-instagram={TRACKING_ENABLED ? APP : undefined}>
-  <div class="flex flex-col items-start gap-4 rounded-photo bg-snow p-8 md:flex-row md:items-center md:justify-between" data-instagram-placeholder>
-    <div>
-      <p class="font-display text-xl font-extrabold">Zdjęcia i relacje z wyjazdów na Instagramie</p>
-      <p class="mt-1 max-w-xl text-[15px] text-muted-foreground">{TRACKING_ENABLED ? "Podgląd profilu ładuje się z zewnętrznego serwisu, dlatego pokażemy go po Twojej zgodzie." : "Zdjęcia, relacje i codzienny klimat naszych wyjazdów."}</p>
-    </div>
-    <div class="flex flex-wrap gap-2">
-      {TRACKING_ENABLED && <button type="button" class="btn btn-primary rounded-full bg-primary px-5 py-2.5 font-display text-[15px] font-bold text-primary-foreground" data-instagram-allow>Pokaż Instagram</button>}
-      <a href={social.instagram} target="_blank" rel="noopener" class="btn btn-outline inline-flex items-center gap-2 rounded-full border-2 border-primary px-5 py-2 font-display text-[15px] font-bold text-primary">Otwórz profil <Icon name="arrow-up-right" class="h-4 w-4" /></a>
+<div class="rounded-photo bg-snow p-5 md:p-8">
+  <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+    <a href={social.instagram} target="_blank" rel="noopener" class="group flex items-center gap-4">
+      <span class="grid h-16 w-16 shrink-0 place-items-center rounded-full border-[3px] border-primary bg-background p-1.5">
+        <Image src={logo} alt="" width={96} class="h-auto w-full" />
+      </span>
+      <span>
+        <span class="block font-display text-xl font-extrabold group-hover:text-primary">{handle}</span>
+        <span class="block text-[15px] text-muted-foreground">Zdjęcia i relacje z naszych zimowisk i kolonii</span>
+      </span>
+    </a>
+    <div class="flex items-center gap-3">
+      <a href={social.instagram} target="_blank" rel="noopener" class="btn btn-primary inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 font-display text-[15px] font-bold text-primary-foreground">
+        <Icon name="instagram" class="h-5 w-5" /> Obserwuj na Instagramie
+      </a>
+      <Scribble text="zajrzyj, co u nas słychać" arrow="left" class="hidden lg:block" />
     </div>
   </div>
-</div>
 
-<script>
-  const w = window as unknown as { mkConsent?: () => { functional: boolean }; mkGrant?: (c: { functional: boolean }) => void };
-  // Gdy pomiar jest wyłączony (TRACKING_ENABLED = false), element nie ma data-instagram i skrypt nic nie robi.
-  document.querySelectorAll<HTMLElement>("[data-instagram]").forEach((root) => {
-    const show = () => {
-      if (root.dataset.shown) return;
-      root.dataset.shown = "";
-      root.querySelector("[data-instagram-placeholder]")?.remove();
-      const app = document.createElement("div");
-      app.className = root.dataset.instagram!;
-      app.setAttribute("data-elfsight-app-lazy", "");
-      root.append(app);
-      if (!document.querySelector("script[data-mk-service=elfsight]")) {
-        const s = document.createElement("script");
-        s.src = "https://static.elfsight.com/platform/platform.js";
-        s.async = true;
-        s.dataset.mkService = "elfsight";
-        document.head.append(s);
-      }
-    };
-    if (w.mkConsent?.().functional) show();
-    document.addEventListener("mk-consent", (e) => (e as CustomEvent<{ functional: boolean }>).detail.functional && show());
-    root.querySelector("[data-instagram-allow]")?.addEventListener("click", () => w.mkGrant?.({ functional: true }));
-  });
-</script>
+  <ul class="mt-6 grid grid-cols-3 gap-2 md:gap-3 lg:grid-cols-6">
+    {tiles.map((p) => (
+      <li>
+        <a href={social.instagram} target="_blank" rel="noopener" class="ig-tile group relative block aspect-square overflow-hidden rounded-2xl" aria-label={`${p.alt}: zobacz więcej na Instagramie`}>
+          <Photo src={p.src} alt={p.alt} sizes="(min-width: 1024px) 200px, 33vw" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <span class="absolute inset-0 grid place-items-center bg-primary/0 text-white opacity-0 transition group-hover:bg-primary/55 group-hover:opacity-100 group-focus-visible:bg-primary/55 group-focus-visible:opacity-100" aria-hidden="true">
+            <Icon name="instagram" class="h-8 w-8" />
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

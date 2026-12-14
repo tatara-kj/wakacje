@@ -44,14 +44,16 @@ const chip = "chip rounded-full border-2 border-border px-4 py-1.5 font-semibold
 
   {data.mode === "trips" && data.layout === "columns" && (
     <section class="container-site mt-12 grid gap-6 md:grid-cols-2">
-      {data.trips.map((t) => {
+      {data.trips.map((t, i) => {
         const img = t.img ?? photos[t.photo ?? 0]!;
         const href = t.href ?? `/zimowiska/${t.slug}`;
+        // Nieparzysta liczba wyjazdów: ostatnia karta na całą szerokość, obrazek z lewej (zamiast trzech wąskich kart w rzędzie).
+        const wide = data.trips.length % 2 === 1 && i === data.trips.length - 1 && data.trips.length > 1;
         return (
-        <article class="card-hover group relative flex flex-col overflow-hidden rounded-photo border border-border hover:border-primary">
-          <div class="relative">
-            <Photo src={img.src} alt={img.alt} sizes="(min-width: 768px) 620px, 100vw" class="h-60 w-full object-cover md:h-72" eager />
-            <div class="absolute -bottom-10 right-6 rounded-full bg-background p-1.5"><Patch kind={data.kind} size={80} /></div>
+        <article class={`card-hover group relative flex flex-col overflow-hidden rounded-photo border border-border hover:border-primary ${wide ? "md:col-span-2 md:flex-row" : ""}`}>
+          <div class={`relative ${wide ? "md:w-1/2 md:shrink-0" : ""}`}>
+            <Photo src={img.src} alt={img.alt} sizes="(min-width: 768px) 620px, 100vw" class={`h-60 w-full object-cover md:h-72 ${wide ? "md:h-full" : ""}`} eager />
+            <div class={`absolute -bottom-10 right-6 rounded-full bg-background p-1.5 ${wide ? "md:bottom-auto md:right-auto md:left-6 md:top-6" : ""}`}><Patch kind={data.kind} size={80} /></div>
           </div>
           <div class="flex flex-1 flex-col p-6 md:p-8">
             <span class={`self-start rounded-full px-3 py-0.5 text-sm font-semibold ${t.open === false ? "bg-muted text-muted-foreground" : "bg-jade text-foreground"}`}>{t.status}</span>

@@ -14,12 +14,15 @@ import ThankYou from "@/components/ThankYou.astro";
 import { email, phone, phoneHref, winterTrips } from "@/data/site";
 import { signup as s } from "@/data/parents";
 import { summerTrips } from "@/data/summer";
+import { italy } from "@/data/italy";
+import { drafts } from "@/data/drafts";
 import { field, label } from "@/data/forms";
 
 type Trip = { id: string; label: string; kind: "zima" | "lato"; terms: string[]; firstOpen: number; packages: { id: string; name: string; price: number }[]; price: string };
 const trips: Trip[] = [
   ...winterTrips.map((w) => ({ id: w.slug, label: w.title, kind: "zima" as const, terms: w.turnusy.map((t, i) => (w.soldOut[i] ? `${t} (lista rezerwowa)` : t)), firstOpen: w.firstOpen, packages: w.packages, price: `od ${w.priceFrom} zł` })),
   ...summerTrips.map((t) => ({ id: `${t.slug}-2027`, label: t.title, kind: "lato" as const, terms: [`Termin: ${t.dates}`], firstOpen: 1, packages: [], price: "dostępna od marca" })),
+  ...(drafts.italy ? [{ id: italy.slug, label: `${italy.title} 2027, ${italy.place}`, kind: "lato" as const, terms: [`Termin: ${italy.dates}`], firstOpen: 1, packages: [], price: "podamy przy kontakcie" }] : []),
 ];
 const first = trips[0]!;
 const radio = "chip flex cursor-pointer items-center justify-center rounded-2xl border-2 border-border px-4 py-3 text-center font-display font-bold has-[:checked]:border-primary has-[:checked]:bg-accent has-[:checked]:text-accent-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring";

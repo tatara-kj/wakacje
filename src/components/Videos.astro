@@ -7,7 +7,7 @@ import { getImage } from "astro:assets";
 import { photoOf } from "@/data/gallery";
 
 const list = [
-  { src: "/filmy/zimowisko-poronin.mp4", title: "Zimowisko w Poroninie", sub: "23 sekundy z ferii", poster: photoOf("poronin", "20")!, href: "/zimowiska/poronin-2027" },
+  { src: "/filmy/zimowisko-poronin.mp4", title: "Zimowisko w Poroninie", sub: "23 sekundy z ferii", poster: photoOf("poronin", "03")!, href: "/zimowiska/poronin-2027" },
   { src: "/filmy/kolonie-jaroslawiec.mp4", title: "Kolonie w Jarosławcu", sub: "Minuta z wakacji nad morzem", poster: photoOf("jaroslawiec", "28")!, href: "/kolonie-letnie/jaroslawiec" },
 ];
 const posters = await Promise.all(list.map((v) => getImage({ src: v.poster.src, width: 720, format: "webp", quality: 78 })));

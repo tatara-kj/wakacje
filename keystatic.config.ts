@@ -120,7 +120,7 @@ export default config({
           },
           { label: "Ośrodek" },
         ),
-        dojazdNotka: fields.text({ label: "Odręczny dopisek przy „Dojazd”", description: "Np. z Częstochowy, Katowic albo Krakowa. Puste = bez dopisku." }),
+        dojazdNotka: fields.text({ label: "Odręczny dopisek przy „Dojazd”", description: "Np. z Częstochowy albo Katowic. Puste = bez dopisku." }),
         pickups: fields.array(
           fields.object({
             city: fields.text({ label: "Miasto" }),
@@ -130,8 +130,9 @@ export default config({
             place: fields.text({ label: "Miejsce zbiórki", description: "Np. parking przy …" }),
             lat: fields.number({ label: "Szerokość geograficzna (mapa)", step: 0.01, description: "Z Google Maps: pierwsza liczba, np. 50.81" }),
             lon: fields.number({ label: "Długość geograficzna (mapa)", step: 0.01, description: "Druga liczba, np. 19.12" }),
+            przejazd: fields.checkbox({ label: "Tylko przejazd (bez zbiórki)", description: "Trasa na mapie idzie przez to miasto, ale bez punktu, numeru i pozycji na liście. Np. Kraków." }),
           }),
-          { label: "Dojazd i zbiórki (mapa)", itemLabel: (p) => `${p.fields.city.value}${p.fields.time.value ? `, godz. ${p.fields.time.value}` : ""}` },
+          { label: "Dojazd i zbiórki (mapa)", itemLabel: (p) => `${p.fields.city.value}${p.fields.przejazd.value ? " (tylko przejazd)" : ""}${p.fields.time.value ? `, godz. ${p.fields.time.value}` : ""}` },
         ),
         faq: fields.array(
           fields.object({ q: fields.text({ label: "Pytanie", description: "Zawsze ze znakiem zapytania." }), a: fields.text({ label: "Odpowiedź", multiline: true }) }),
