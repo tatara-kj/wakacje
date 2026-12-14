@@ -1,7 +1,7 @@
 /**
  * Wakacje we Włoszech 2027 (Lido di Spina). Źródło: tekst od Mateusza przekazany 11.12.2026.
- * Fakty bez zmian i bez dopisków. Kolonia dla dzieci z kadrą MK SPORT (potwierdził Sebastian 11.12.2026). Brak w źródle (do potwierdzenia u Mateusza): cena, wiek uczestników,
- * miejsce wyjazdu z Polski, zdjęcia. Dopóki ich nie ma, strona ich nie pokazuje.
+ * Fakty bez zmian i bez dopisków. Kolonia dla dzieci z kadrą MK SPORT (potwierdził Sebastian 11.12.2026). Wyjazd z Częstochowy (Sebastian, 14.12.2026), cena od marca. Brak w źródle (do potwierdzenia u Mateusza): wiek uczestników,
+ * zdjęcia ośrodka. Dopóki ich nie ma, strona ich nie pokazuje.
  */
 import type { ImageMetadata } from "astro";
 import aerial from "@/assets/kolonie-wlochy/okolica-lotnicze.jpg";
@@ -54,6 +54,7 @@ export const italy = {
   dates: "24.07–04.08.2027",
   datesShort: "24.07–04.08",
   nights: "9 noclegów we Włoszech",
+  departure: "Częstochowa",
   status: "Zapisy trwają",
   lead: "Spędź wakacje nad Adriatykiem na campingu z bezpośrednim dostępem do plaży.",
   intro:
@@ -68,7 +69,7 @@ export const italy = {
     { t: "Promenada", d: "Lido degli Estensi: kawiarnie, lodziarnie i restauracje" },
   ],
   included: [
-    { icon: "bus", t: "Przejazd autokarem w obie strony" },
+    { icon: "bus", t: "Przejazd autokarem z Częstochowy i z powrotem" },
     { icon: "bed", t: "9 noclegów w domkach typu mobile home" },
     { icon: "utensils", t: "Trzy posiłki dziennie: śniadanie, zupa i obiadokolacja" },
     { icon: "shield", t: "Opieka polskiego rezydenta, punkt medyczny i ubezpieczenie KL, NNW i BP" },
@@ -81,10 +82,10 @@ export const italy = {
     hours: "Domki są dostępne od godz. 13.00 w dniu przyjazdu do godz. 9.00 w dniu wyjazdu.",
   },
   route: [
-    { day: "24 lipca", time: "ok. godz. 18.00", t: "Wyjazd z Polski" },
+    { day: "24 lipca", time: "ok. godz. 18.00", t: "Wyjazd z Częstochowy" },
     { day: "25 lipca", time: "godz. 8.00–12.00", t: "Przyjazd do Włoch" },
     { day: "3 sierpnia", time: "godz. 18.00–20.00", t: "Wyjazd w drogę powrotną" },
-    { day: "4 sierpnia", time: "godz. 8.00–12.00", t: "Powrót do Polski" },
+    { day: "4 sierpnia", time: "godz. 8.00–12.00", t: "Powrót do Częstochowy" },
   ],
   meals: "Pierwszym i ostatnim posiłkiem jest ciepła zupa podawana około godz. 13.00.",
   trips: [

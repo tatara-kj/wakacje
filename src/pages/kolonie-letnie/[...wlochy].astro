@@ -16,7 +16,7 @@ export function getStaticPaths() {
   return drafts.italy ? [{ params: { wlochy: "wlochy-lido-di-spina" } }] : [];
 }
 
-const facts = [t.dates, t.nights, "opieka kadry MK SPORT", "plaża przy campingu"];
+const facts = [t.dates, t.nights, "wyjazd z Częstochowy", "opieka kadry MK SPORT", "plaża przy campingu"];
 const tabs = [
   { id: "osrodek", label: "Ośrodek" },
   { id: "w-cenie", label: "W cenie" },
@@ -39,7 +39,7 @@ const ld = {
 ---
 <BaseLayout
   title={`${t.title} 2027, ${t.place} – kolonie nad Adriatykiem – MK SPORT`}
-  description={`Kolonie dla dzieci we Włoszech: ${t.camp} ★★★★ w ${t.place} nad Adriatykiem, opieka kadry MK SPORT. Termin ${t.dates}, ${t.nights}, autokar, domki mobile home i trzy posiłki dziennie.`}
+  description={`Kolonie dla dzieci we Włoszech: ${t.camp} ★★★★ w ${t.place} nad Adriatykiem, opieka kadry MK SPORT. Termin ${t.dates}, ${t.nights}, autokar z Częstochowy, domki mobile home i trzy posiłki dziennie.`}
   ogTitle={`${t.title} 2027 – MK SPORT`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
@@ -201,6 +201,7 @@ const ld = {
           <dl class="mt-4 space-y-2">
             <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Termin</dt><dd class="text-right font-semibold">{t.dates}</dd></div>
             <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Na miejscu</dt><dd class="text-right font-semibold">{t.nights}</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Wyjazd</dt><dd class="text-right font-semibold">z Częstochowy</dd></div>
             <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Ośrodek</dt><dd class="text-right font-semibold">{t.camp} ★★★★</dd></div>
             <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Cena</dt><dd class="text-right font-semibold">dostępna od marca</dd></div>
           </dl>
