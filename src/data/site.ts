@@ -11,9 +11,9 @@ import kSylwia from "@/assets/kadra/sylwia.jpg";
 import kTomasz from "@/assets/kadra/tomasz-pokorski.jpg";
 import kMarta from "@/assets/kadra/marta.jpg";
 import kBarti from "@/assets/kadra/barti.jpg";
-import kKinga from "@/assets/kadra/kinga-owczarek.jpg"; // zdjęcie od Sebastiana (14.12.2026, WhatsApp, małe 384 px), kadr 4:5
+import kKinga from "@/assets/kadra/kinga-owczarek.jpg"; // zdjęcie od Sebastiana (14.12.2026, WhatsApp, małe 384 px), kadr 4:5 z twarzą na środku, wyostrzony
 /** Mateusz: kadr z albumu Poronin (17), wskazany przez Sebastiana 02.12.2026; tło z dziećmi wycięte. */
-import kMateusz from "@/assets/kadra/mateusz-kulig.jpg"; // zdjęcie od Mateusza (02.12.2026), kadr 4:5
+import kMateusz from "@/assets/kadra/mateusz-kulig.jpg"; // zdjęcie od Mateusza (02.12.2026), kadr 4:5 z twarzą na środku, wyostrzony
 import type { ImageMetadata } from "astro";
 import { photoOf } from "./gallery";
 import { summerTrips } from "./summer";
