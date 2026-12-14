@@ -11,13 +11,14 @@ export const label = "block text-sm font-semibold text-muted-foreground";
 export const TRACKING_ENABLED = true;
 
 /**
- * Wysyłka formularzy: Web3Forms, WŁASNE konto MK SPORT (mksport.zgrupowania@gmail.com, formularz „MK SPORT strona”,
- * klucz od 14.12.2026). Zgłoszenia przychodzą mailem na mksport.zgrupowania@gmail.com, panel: app.web3forms.com.
- * Stary klucz z konta poprzedniego opiekuna (f1891bc0-…) przyjmował zgłoszenia, ale od 8.12 maile nie dochodziły.
- * Klucz Web3Forms jest z założenia publiczny (działa w przeglądarce).
+ * Wysyłka formularzy: WŁASNY odbiornik MK SPORT na Google Apps Script (od 14.12.2026).
+ * Konto mksport.zgrupowania@gmail.com, projekt „MK SPORT – odbiornik formularzy” (script.google.com),
+ * kod: apps-script/odbiornik-formularzy.gs. Każde zgłoszenie: mail na mksport.zgrupowania@gmail.com
+ * + wiersz w arkuszu „MK SPORT – zgłoszenia ze strony” (Dysk Google konta MK).
+ * Dlaczego nie Web3Forms: darmowy plan ma filtr spamu nie do wyłączenia, który odrzucał
+ * WSZYSTKIE zgłoszenia z www.mk-sport.pl i ze stagingu (przechodził tylko localhost), także stary klucz opiekuna.
+ * Adres odbiornika jest z założenia publiczny (działa w przeglądarce). Zmiana kodu skryptu = „Zarządzaj wdrożeniami”
+ * → edytuj → Nowa wersja (adres zostaje ten sam).
  */
-export const WEB3FORMS = {
-  endpoint: "https://api.web3forms.com/submit",
-  key: "1eda27e8-9de7-4a5c-8f94-e310c4f322f0",
-  fromName: "MK SPORT - strona",
-};
+export const FORM_ENDPOINT =
+  "https://script.google.com/macros/s/AKfycby6L3bI_rXGq3y2vSP-1dL6BGbWxW39KP25sRpE73-M7ZTN16X7xQjq03Il1SHNVfk/exec";

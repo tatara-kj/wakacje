@@ -29,7 +29,7 @@ Podgląd obu wersji: `/podglad/zima` i `/podglad/lato` (nie są indeksowane i ni
 
 ## Do zrobienia przed publikacją
 
-- Formularze wysyłają zgłoszenia mailem do MK SPORT przez Web3Forms, tym samym kluczem co obecna strona (`src/data/forms.ts`, `src/scripts/send-form.ts`, `src/scripts/forms.ts`, zapisy: `src/pages/zapisy.astro`). Kontener formularza ma atrybut `data-send="temat maila"`, a nazwa pola (`name`) jest etykietą w mailu. Testując, nie wysyłaj prawdziwych zgłoszeń: przyjdą do Mateusza.
+- Formularze wysyłają zgłoszenia do własnego odbiornika MK SPORT na Google Apps Script (mail + arkusz; kod `apps-script/odbiornik-formularzy.gs`, adres w `src/data/forms.ts`, `src/scripts/send-form.ts`, `src/scripts/forms.ts`, zapisy: `src/pages/zapisy.astro`). Kontener formularza ma atrybut `data-send="temat maila"`, a nazwa pola (`name`) jest etykietą w mailu. Testując, nie wysyłaj prawdziwych zgłoszeń: przyjdą do Mateusza.
 - Dokumenty PDF dla rodziców leżą w `public/dokumenty/` (lista i opisy: artykuł „Dokumenty” w `src/data/parents.ts`).
 - Galeria: zdjęcia w `src/assets/galeria/<album>/`, kolonie letnie w `src/data/summer.ts`, filmy w `public/filmy/`.
 - Cookies i pomiar: `src/components/ConsentManager.astro`. **Teraz wyłączone** przełącznikiem `TRACKING_ENABLED = false` w `src/data/forms.ts` (wersja testowa, nic się nie zlicza); przed publikacją ustawić `true`. GTM-N32TLF59 ładuje się tylko na domenie mk-sport.pl i dopiero po zgodzie (Consent Mode v2). Zdarzenia dla GTM jak na starej stronie: `window.mkTrack(...)`. Zgody zapisywane pod tym samym kluczem co na starej stronie (`mk-consent-v1`).

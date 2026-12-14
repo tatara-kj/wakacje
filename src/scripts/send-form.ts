@@ -1,9 +1,10 @@
 /**
- * Wysyłka formularzy przez Web3Forms. Zgłoszenie przychodzi mailem do MK SPORT.
+ * Wysyłka formularzy do własnego odbiornika MK SPORT (Google Apps Script, opis w data/forms.ts).
+ * Zgłoszenie przychodzi mailem do MK SPORT i trafia do arkusza Google.
  * Każde pole formularza z atrybutem name trafia do maila (nazwa pola = etykieta w mailu).
  * subject: temat maila, np. „Nowe zgłoszenie MK SPORT: Zimowisko Poronin 2027”.
  */
-import { WEB3FORMS } from "@/data/forms";
+import { FORM_ENDPOINT } from "@/data/forms";
 
 export type SendResult = { ok: true } | { ok: false; message: string };
 
@@ -14,29 +15,32 @@ export async function sendForm(form: HTMLFormElement, subject: string, extra: Re
     const value = v === "on" ? "tak" : v.trim();
     data[k] = data[k] ? `${data[k]}, ${value}` : value;
   });
-  // Pułapka na boty (puste, ukryte pole). Wypełnione = spam, Web3Forms je odrzuci.
+  // Pułapka na boty (puste, ukryte pole). Zaznaczone = bot, odbiornik nic nie wyśle.
   const bot = form.querySelector<HTMLInputElement>("[name=botcheck]");
   const payload = {
-    access_key: WEB3FORMS.key,
     subject,
-    from_name: WEB3FORMS.fromName,
     botcheck: bot?.checked ?? false,
     ...data,
     ...extra,
     "Wysłano ze strony": location.origin + location.pathname,
   };
   try {
-    const res = await fetch(WEB3FORMS.endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
-    });
+    // Bez własnych nagłówków (Content-Type text/plain): Apps Script nie obsługuje zapytań CORS preflight.
+    const res = await fetch(FORM_ENDPOINT, { method: "POST", body: JSON.stringify(payload) });
     const json = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
     if (res.ok && json.success) return { ok: true };
     return { ok: false, message: json.message ?? `Błąd ${res.status}` };
   } catch {
     return { ok: false, message: "Brak połączenia z internetem" };
   }
+}
+
+/**
+ * Po udanej wysyłce: strona podziękowania (/dziekujemy, /dziekujemy/zapis itd.).
+ * Krótka pauza, żeby GTM zdążył wysłać zdarzenie lead_submit przed zmianą strony.
+ */
+export function goToThanks(path = "/dziekujemy") {
+  setTimeout(() => location.assign(path), 400);
 }
 
 /** Zdarzenie dla GTM (ConsentManager.astro); bez zgody nic nie wysyła. */
