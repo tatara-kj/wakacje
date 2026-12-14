@@ -1,16 +1,20 @@
 /**
  * MK SPORT: odbiornik formularzy ze strony www.mk-sport.pl (Google Apps Script).
  * Konto: mksport.zgrupowania@gmail.com, projekt „MK SPORT – odbiornik formularzy”.
- * Wdrożenie: aplikacja internetowa, wykonuj jako „Ja”, dostęp „Każdy”.
+ * Wdrożenie: aplikacja internetowa, wykonuj jako „Ja”, dostęp „Każdy”. Usługi: Gmail API (zaawansowana usługa „Gmail”).
  *
  * Każde zgłoszenie:
- *   1) idzie mailem na ODBIORCA (temat taki jak w formularzu),
+ *   1) trafia do Odebranych skrzynki MK jako mail od „MK SPORT - strona” (temat taki jak w formularzu),
  *   2) trafia jako wiersz do arkusza „MK SPORT – zgłoszenia ze strony” (kopia, nic nie ginie).
  * Strona wysyła JSON (fetch POST, bez nagłówków, żeby nie było zapytania CORS preflight).
  * Kopia źródła: serwis/apps-script/odbiornik-formularzy.gs (po zmianie wkleić w edytor i wdrożyć NOWĄ WERSJĘ).
  */
 const ODBIORCA = "mksport.zgrupowania@gmail.com";
 const NADAWCA = "MK SPORT - strona";
+// Adres widoczny przy nadawcy. Odpowiedź idzie na Reply-To (e-mail klienta albo skrzynka MK), nie tutaj.
+const ADRES_NADAWCY = "formularz@mk-sport.pl";
+// Etykieta Gmaila, którą dostaje każde zgłoszenie (oprócz Odebranych). Pusta = bez etykiety.
+const ETYKIETA = "mk-sport";
 const POMIJANE = ["subject", "botcheck", "access_key", "from_name"];
 const LIMIT_NA_MINUTE = 20;
 
@@ -72,10 +76,83 @@ function wyslijMail(temat, pola) {
     '</b></p><table style="border-collapse:collapse">' +
     wiersze +
     "</table></div>";
-  const opcje = { to: ODBIORCA, subject: temat, body: tekst, htmlBody: html, name: NADAWCA };
   const email = pola.map((p) => p[1]).join(" ").match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
-  if (email) opcje.replyTo = email[0];
-  MailApp.sendEmail(opcje);
+  const odpowiedzDo = email ? email[0] : ODBIORCA;
+  // Wkładamy wiadomość prosto do Odebranych (Gmail API, usługa zaawansowana „Gmail”), z nadawcą
+  // „MK SPORT - strona”. Zwykła wysyłka (MailApp) pokazywała w skrzynce nadawcę „ja”.
+  try {
+    wlozDoSkrzynki(temat, tekst, html, odpowiedzDo);
+  } catch (err) {
+    console.error("Gmail import: " + err + " (wysyłam zwykłym mailem)");
+    const opcje = { to: ODBIORCA, subject: temat, body: tekst, htmlBody: html, name: NADAWCA };
+    if (email) opcje.replyTo = email[0];
+    MailApp.sendEmail(opcje);
+  }
+}
+
+/** Wiadomość MIME od „MK SPORT - strona” zaimportowana do Odebranych (nieprzeczytana, karta Główne). */
+function wlozDoSkrzynki(temat, tekst, html, odpowiedzDo) {
+  const b64 = (s) => Utilities.base64Encode(s, Utilities.Charset.UTF_8);
+  const naglowek = (s) => "=?UTF-8?B?" + b64(s) + "?=";
+  const granica = "mk" + Utilities.getUuid().replace(/-/g, "");
+  const mime = [
+    "From: " + naglowek(NADAWCA) + " <" + ADRES_NADAWCY + ">",
+    "To: " + ODBIORCA,
+    "Reply-To: " + odpowiedzDo,
+    "Subject: " + naglowek(temat),
+    "Date: " + new Date().toUTCString().replace("GMT", "+0000"),
+    "MIME-Version: 1.0",
+    'Content-Type: multipart/alternative; boundary="' + granica + '"',
+    "",
+    "--" + granica,
+    "Content-Type: text/plain; charset=UTF-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    b64(tekst).replace(/.{76}/g, "$&\r\n"),
+    "--" + granica,
+    "Content-Type: text/html; charset=UTF-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    b64(html).replace(/.{76}/g, "$&\r\n"),
+    "--" + granica + "--",
+    "",
+  ].join("\r\n");
+  const raw = Utilities.base64EncodeWebSafe(mime, Utilities.Charset.UTF_8);
+  const importuj = (etykiety) =>
+    Gmail.Users.Messages.import(
+      { raw: raw, labelIds: ["INBOX", "UNREAD", "CATEGORY_PERSONAL"].concat(etykiety) },
+      "me",
+      null,
+      { neverMarkSpam: true, internalDateSource: "receivedTime" }
+    );
+  const etykiety = idEtykiety();
+  try {
+    importuj(etykiety);
+  } catch (err) {
+    if (!etykiety.length) throw err;
+    // Np. etykietę usunięto albo zmieniono jej nazwę: zapominamy id i wkładamy bez etykiety.
+    console.error("Import z etykietą: " + err);
+    PropertiesService.getScriptProperties().deleteProperty("ETYKIETA_ID");
+    importuj([]);
+  }
+}
+
+/** Id etykiety ETYKIETA (zapamiętane we właściwościach skryptu); [] gdy jej nie ma. */
+function idEtykiety() {
+  if (!ETYKIETA) return [];
+  const props = PropertiesService.getScriptProperties();
+  const zapisane = props.getProperty("ETYKIETA_ID");
+  if (zapisane) return [zapisane];
+  try {
+    const lista = Gmail.Users.Labels.list("me").labels || [];
+    const e = lista.find((l) => l.name === ETYKIETA);
+    if (!e) return [];
+    props.setProperty("ETYKIETA_ID", e.id);
+    return [e.id];
+  } catch (err) {
+    console.error("Etykieta: " + err);
+    return [];
+  }
 }
 
 function zapiszWArkuszu(temat, pola) {
@@ -141,4 +218,9 @@ function konfiguracja() {
     ["Arkusz", arkusz.getParent().getUrl()],
   ]);
   console.log("Arkusz: " + arkusz.getParent().getUrl());
+}
+
+/** Uruchom ręcznie: wkłada do Odebranych wiadomość próbną od „MK SPORT - strona”. */
+function testNadawcy() {
+  wyslijMail("MK SPORT: test nadawcy odbiornika", [["Informacja", "Ta wiadomość powinna mieć nadawcę MK SPORT - strona, a nie ja."]]);
 }

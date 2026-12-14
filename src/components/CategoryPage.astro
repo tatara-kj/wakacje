@@ -134,7 +134,7 @@ const chip = "chip rounded-full border-2 border-border px-4 py-1.5 font-semibold
         </div>
       )}
       {data.notify && (
-        <div class="rounded-photo bg-accent p-3" data-send={`powiadomienie o zapisach (${data.crumb})`}>
+        <div class="rounded-photo bg-accent p-3" data-thanks-page="powiadomienie" data-send={`powiadomienie o zapisach (${data.crumb})`}>
           <form class="grid gap-4 rounded-[24px] bg-background p-6 md:grid-cols-[1fr_1fr_160px_auto] md:items-end md:p-8">
             <div class="md:col-span-4"><h2 class="text-3xl font-extrabold">{data.notify.title}</h2><p class="mt-1 text-muted-foreground">{data.notify.sub}</p></div>
             <label class={label}>Imię<input required name="Imię" autocomplete="given-name" class={field} /></label>
@@ -176,7 +176,7 @@ const chip = "chip rounded-full border-2 border-border px-4 py-1.5 font-semibold
       </section>
       <div class="h-20 md:h-28" aria-hidden="true"></div>
       <section class="px-3">
-        <div class="mx-auto max-w-[1240px] rounded-photo bg-accent p-3 md:p-6" data-send={`zapytanie (${data.crumb})`}>
+        <div class="mx-auto max-w-[1240px] rounded-photo bg-accent p-3 md:p-6" data-thanks-page="firma" data-send={`zapytanie (${data.crumb})`}>
           <form class="grid gap-4 rounded-[24px] bg-background p-6 sm:grid-cols-2 md:p-8">
             <h2 class="text-3xl font-extrabold sm:col-span-2">{data.b2b.form.title}</h2>
             <label class={label}>Instytucja (szkoła lub firma)<input required name="Instytucja" autocomplete="organization" class={field} /></label>

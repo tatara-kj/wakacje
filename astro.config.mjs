@@ -26,6 +26,6 @@ export default defineConfig({
     "/imprezy-tematyczne": "/kolonie-dla-dzieci-pracownikow",
   },
   // Poza mapą: podgląd sezonów i szablonowe profile kadry (mają noindex).
-  integrations: [...cms, sitemap({ filter: (page) => !page.includes("/podglad/") && !/\/(dla-firm|oferta|zimowisko-poronin-2027|imprezy-tematyczne)$/.test(page) && !/\/o-nas\/osoba-\d/.test(page) })],
+  integrations: [...cms, sitemap({ filter: (page) => !page.includes("/podglad/") && !page.includes("/dziekujemy") && !/\/(dla-firm|oferta|zimowisko-poronin-2027|imprezy-tematyczne)$/.test(page) && !/\/o-nas\/osoba-\d/.test(page) })],
   vite: { plugins: [tailwindcss()], define: { __TEST_BUILD__: JSON.stringify(TEST) } },
 });

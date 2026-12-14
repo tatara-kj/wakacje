@@ -1,6 +1,6 @@
 ---
 /**
- * Zapisy: formularz w trzech krokach, wysyłany przez Web3Forms (mail do MK SPORT, jak na obecnej stronie).
+ * Zapisy: formularz w trzech krokach, wysyłany do odbiornika MK SPORT (Apps Script: mail + arkusz).
  * Wyjazdy: zimowisko Poronin (turnus + pakiet) i kolonie letnie (jeden termin).
  * Adres z wyborem: /zapisy?wyjazd=poronin-2027&turnus=2&pakiet=pro, /zapisy?wyjazd=jaroslawiec-2027
  */
@@ -151,7 +151,7 @@ const radio = "chip flex cursor-pointer items-center justify-center rounded-2xl 
 </BaseLayout>
 
 <script>
-  import { addHoneypot, sendForm, showError, termId, track } from "@/scripts/send-form";
+  import { addHoneypot, goToThanks, sendForm, showError, termId, track } from "@/scripts/send-form";
 
   type Trip = { id: string; label: string; kind: "zima" | "lato"; terms: string[]; packages: { id: string; name: string; price: number }[]; price: string };
   const { trips } = JSON.parse(document.getElementById("signup-data")!.textContent!) as { trips: Trip[] };
@@ -273,6 +273,7 @@ const radio = "chip flex cursor-pointer items-center justify-center rounded-2xl 
     const thanks = root.querySelector<HTMLElement>("[data-signup-thanks]")!;
     thanks.hidden = false;
     thanks.scrollIntoView({ block: "center" });
+    goToThanks("/dziekujemy/zapis");
   });
   render();
 </script>

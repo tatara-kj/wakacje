@@ -4,7 +4,7 @@
  * Po wysłaniu chowamy formularz i pokazujemy podziękowanie (CSS: [data-sent]).
  * Formularz zapisów (/zapisy) ma własny skrypt, ale korzysta z tej samej wysyłki.
  */
-import { addHoneypot, sendForm, showError, termId, track } from "./send-form";
+import { addHoneypot, goToThanks, sendForm, showError, termId, track } from "./send-form";
 
 document.querySelectorAll<HTMLElement>("[data-send]").forEach((box) => {
   const form = box.querySelector("form");
@@ -34,5 +34,8 @@ document.querySelectorAll<HTMLElement>("[data-send]").forEach((box) => {
     track("lead_submit", { ...formType, ...(box.dataset.camp ? { camp: box.dataset.camp } : {}), ...(termId(turnus) ? { term: termId(turnus) } : {}) });
     box.setAttribute("data-sent", "");
     box.querySelector<HTMLElement>("[data-thanks]")?.focus?.();
+    // Rodzaj strony podziękowania: data-thanks-page (np. "firma"), prośba o telefon sama z siebie = "telefon".
+    const kind = box.dataset.thanksPage ?? (box.dataset.formType === "callback" ? "telefon" : "");
+    goToThanks(kind ? `/dziekujemy/${kind}` : "/dziekujemy");
   });
 });
