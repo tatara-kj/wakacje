@@ -97,8 +97,8 @@ export const articles: Article[] = [
   {
     slug: "dokumenty",
     title: "Dokumenty",
-    tile: "Karty kwalifikacyjne, informator, wzór umowy, upoważnienie i zasady w PDF.",
-    lead: "Karty kwalifikacyjne, informator przed wyjazdem, wzór umowy i zasady. Pliki PDF do pobrania i wydruku.",
+    tile: "Karty kwalifikacyjne, informator, upoważnienie i zasady w PDF.",
+    lead: "Karty kwalifikacyjne, informator przed wyjazdem i zasady. Pliki PDF do pobrania i wydruku.",
     sections: [
       // Pliki i opisy z zakładki Zapisy na obecnej stronie mk-sport.pl (informator z 03.11.2026).
       { id: "karty", title: "Karta kwalifikacyjna", blocks: [
@@ -117,7 +117,6 @@ export const articles: Article[] = [
       ] },
       { id: "zasady", title: "Zasady i zmiany", blocks: [
         { type: "files", items: [
-          { t: "Umowa o udział w imprezie turystycznej (wzór)", href: "/dokumenty/umowa-wzor.pdf", d: "Zimowisko, kolonie i obóz. Przeczytaj przed zapisem: cena i płatności, rezygnacja, opieka, ubezpieczenie. Umowę z danymi wyjazdu przygotuje organizator.", sign: "Do przeczytania" },
           { t: "Gwarancja ubezpieczeniowa organizatora turystyki", href: "/dokumenty/gwarancja-ubezpieczeniowa-2026.pdf", d: "Certyfikat Compensa TU S.A. Vienna Insurance Group, nr COR756097, ważny od 02.02.2026 do 01.02.2027. Chroni wpłaty rodziców.", sign: "Do wglądu" },
           { t: "Zasady zgłoszeń i udziału", href: "/dokumenty/zasady-zgloszen.pdf", d: "Przeczytaj przed zgłoszeniem i wpłatą. Indywidualne warunki umowy dostaniesz od organizatora.", sign: "Do przeczytania" },
           { t: "Zmiana lub rezygnacja z wyjazdu", href: "/dokumenty/zmiana-rezygnacja.pdf", d: "Wzory wiadomości o zmianie albo rezygnacji. Wybierz jeden i wyślij do MK SPORT. Samo pobranie niczego nie zmienia.", sign: "Wzór wiadomości" },
