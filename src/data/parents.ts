@@ -80,7 +80,7 @@ export const articles: Article[] = [
     tile: "Kto opiekuje się dziećmi na stoku, w ośrodku i w nocy?",
     lead: "Jak dbamy o dzieci w czasie wyjazdu?",
     sections: [
-      { id: "zasady", title: "Zasady", blocks: [{ type: "list", items: ["Wyjazdy zgłaszane do Kuratorium Oświaty. Zimowisko Poronin 2027: turnus 1 nr 159/SLA/2027-Z, turnus 2 nr 123/SLA/2027-Z.", "Ubezpieczenie NNW.", "Gwarancja ubezpieczeniowa organizatora turystyki (Compensa TU S.A., nr COR756097): zwrot wpłat i koszty powrotu, gdyby organizator nie zrealizował wyjazdu.", "Kadra z uprawnieniami wychowawcy i kierownika wypoczynku.", "Na stoku małe grupy według umiejętności, z instruktorem i wychowawcą.", "Wychowawcy w ośrodku przez całą dobę."] }, { type: "p", text: `Masz pytanie o opiekę nad dzieckiem? Zadzwoń: ${phone}.` }] },
+      { id: "zasady", title: "Zasady", blocks: [{ type: "list", items: ["Wyjazdy zgłaszane do Kuratorium Oświaty. Zimowisko Poronin 2027 (16–22.01.2027) nr 159/SLA/2027-Z.", "Ubezpieczenie NNW.", "Gwarancja ubezpieczeniowa organizatora turystyki (Compensa TU S.A., nr COR756097): zwrot wpłat i koszty powrotu, gdyby organizator nie zrealizował wyjazdu.", "Kadra z uprawnieniami wychowawcy i kierownika wypoczynku.", "Na stoku małe grupy według umiejętności, z instruktorem i wychowawcą.", "Wychowawcy w ośrodku przez całą dobę."] }, { type: "p", text: `Masz pytanie o opiekę nad dzieckiem? Zadzwoń: ${phone}.` }] },
     ],
     related: ["kontakt-z-dzieckiem", "pytania", "dokumenty"],
   },
@@ -105,13 +105,12 @@ export const articles: Article[] = [
         { type: "p", text: "Wybierz kartę dla swojego turnusu. Część I wypełnia i podpisuje organizator, rodzic wypełnia i podpisuje część II. Sposób i termin zwrotu karty ustal z MK SPORT. Dane o zdrowiu dziecka podajesz tylko w karcie, nigdy w formularzu na stronie." },
         { type: "files", items: [
           { t: "Karta kwalifikacyjna: Poronin 16–22.01.2027", href: "/dokumenty/poronin-2027-karta-1.pdf", d: "Pakiet START i PRO. Część I ma już termin i adres, organizator datuje ją i podpisuje przed przekazaniem.", sign: "Do podpisu" },
-          { t: "Karta kwalifikacyjna: Poronin 23–29.01.2027", href: "/dokumenty/poronin-2027-karta-2.pdf", d: "Pakiet START i PRO. Część I ma już termin i adres, organizator datuje ją i podpisuje przed przekazaniem.", sign: "Do podpisu" },
           { t: "Karta kwalifikacyjna: pozostałe wyjazdy", href: "/dokumenty/karta-kwalifikacyjna.pdf", d: "Urzędowy wzór. Poproś organizatora o egzemplarz z wypełnioną i podpisaną częścią I dla Twojego turnusu.", sign: "Do podpisu" },
         ] },
       ] },
       { id: "przed-wyjazdem", title: "Przed wyjazdem", blocks: [
         { type: "files", items: [
-          { t: "Poronin 2027: przed wyjazdem", href: "/dokumenty/poronin-informator.pdf", d: "Informator dla rodzin z obu turnusów: pakiety, nocleg, dojazd, sprzęt i co spakować.", sign: "Do przeczytania" },
+          { t: "Poronin 2027: przed wyjazdem", href: "/dokumenty/poronin-informator.pdf", d: "Informator dla rodzin: pakiety, nocleg, dojazd, sprzęt i co spakować.", sign: "Do przeczytania" },
           { t: "Zasady na obozie", href: "/dokumenty/bezpieczenstwo-uczestnika.pdf", d: "Do przeczytania razem z dzieckiem: w grupie, na stoku i w wodzie, gdy coś się dzieje.", sign: "Do przeczytania" },
           { t: "Upoważnienie do odbioru dziecka", href: "/dokumenty/odbior-dziecka.pdf", d: "Gdy dziecko odbiera inna osoba. Uzgodnij odbiór z MK SPORT, wypełnij i podpisz formularz.", sign: "Do podpisu" },
         ] },

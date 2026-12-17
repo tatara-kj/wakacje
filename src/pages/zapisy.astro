@@ -64,8 +64,10 @@ const radio = "chip flex cursor-pointer items-center justify-center rounded-2xl 
               </label>
               <fieldset>
                 <legend class={label}>Termin</legend>
-                <div class="mt-1 grid gap-2 sm:grid-cols-2" data-terms>
-                  {first.terms.map((t, i) => <label class={radio}><input type="radio" name="Termin" value={t} class="sr-only" checked={i === 0} />{t}</label>)}
+                <div class="mt-1 grid gap-2 sm:grid-cols-2" data-terms data-radio-class={radio}>
+                  {first.terms.length === 1
+                    ? <p class="font-display text-lg font-bold" data-term-single><input type="radio" name="Termin" value={first.terms[0]} class="sr-only" checked tabindex="-1" aria-hidden="true" />{first.terms[0]!.replace(/^(Turnus( \d+)?|Termin): /, "")}</p>
+                    : first.terms.map((t, i) => <label class={radio}><input type="radio" name="Termin" value={t} class="sr-only" checked={i === 0} />{t}</label>)}
                 </div>
               </fieldset>
               <fieldset data-packages>
@@ -165,7 +167,7 @@ const radio = "chip flex cursor-pointer items-center justify-center rounded-2xl 
   const back = form.querySelector<HTMLButtonElement>("[data-back]")!;
   const next = form.querySelector<HTMLButtonElement>("[data-next]")!;
   const send = form.querySelector<HTMLButtonElement>("[data-send-btn]")!;
-  const radioClass = terms.querySelector("label")!.className;
+  const radioClass = terms.dataset.radioClass ?? "";
   const $ = (sel: string) => document.querySelector<HTMLElement>(sel)!;
   addHoneypot(form);
   form.addEventListener("focusin", () => track("form_start", { form_type: "registration" }), { once: true });
@@ -174,9 +176,19 @@ const radio = "chip flex cursor-pointer items-center justify-center rounded-2xl 
   const trip = () => trips.find((t) => t.id === tripSelect.value) ?? trips[0]!;
   const checked = (name: string) => form.querySelector<HTMLInputElement>(`[name="${name}"]:checked`)?.value ?? "";
 
-  // Terminy zależą od wyjazdu: zimowisko ma dwa turnusy, kolonia jeden termin.
+  // Terminy zależą od wyjazdu. Jeden termin pokazujemy bez wyboru (zaznaczone, ukryte pole + sam tekst terminu).
   const renderTerms = (wanted?: number) => {
     const t = trip();
+    if (t.terms.length === 1) {
+      const p = document.createElement("p");
+      p.className = "font-display text-lg font-bold";
+      const input = document.createElement("input");
+      Object.assign(input, { type: "radio", name: "Termin", value: t.terms[0], className: "sr-only", checked: true, tabIndex: -1 });
+      input.setAttribute("aria-hidden", "true");
+      p.append(input, t.terms[0]!.replace(/^(Turnus( \d+)?|Termin): /, ""));
+      terms.replaceChildren(p);
+      return;
+    }
     terms.replaceChildren(
       ...t.terms.map((term, i) => {
         const l = document.createElement("label");
@@ -227,7 +239,7 @@ const radio = "chip flex cursor-pointer items-center justify-center rounded-2xl 
     });
     const pkg = t.packages.find((p) => p.id === checked("Pakiet"));
     $("[data-sum-wyjazd]").textContent = t.label;
-    $("[data-sum-termin]").textContent = checked("Termin").replace(/^(Turnus \d+|Termin): /, "");
+    $("[data-sum-termin]").textContent = checked("Termin").replace(/^(Turnus( \d+)?|Termin): /, "");
     $("[data-sum-pakiet-row]").hidden = !hasPackages;
     $("[data-sum-pakiet]").textContent = pkg ? pkg.name : unsure ? "dobierzemy razem" : "nie wybrano";
     $("[data-sum-cena]").textContent = pkg ? `${pkg.price} zł` : t.price;

@@ -15,8 +15,8 @@ const upcoming = [
   ...poronin.turnusy.flatMap((t, i) => poronin.soldOut[i] ? [] : [{ t, i }]).map(({ t, i }) => {
     const seats = poronin.availability[i]?.seats ?? null;
     return {
-      title: `Zimowisko ${poronin.place}, turnus ${i + 1}`,
-      date: t.replace(/^Turnus \d: /, ""),
+      title: `Zimowisko ${poronin.place}${poronin.turnusy.length > 1 ? `, turnus ${i + 1}` : ""}`,
+      date: poronin.terminy[i]!,
       href: poronin.href,
       note: seats === null ? "zapisy trwają" : seats === 0 ? "brak miejsc" : `${plural(seats, "zostało", "zostały", "zostało")} ${seats} ${plural(seats, "miejsce", "miejsca", "miejsc")}`,
       hot: seats !== null && seats > 0 && seats <= 10,

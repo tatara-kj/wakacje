@@ -69,7 +69,7 @@ export const hero = {
   label: "Zima 2027 · Poronin",
   title: "Ferie w Poroninie",
   sub: "Tydzień w górach dla dzieci 8–17 lat. Wszystko w jednej cenie.",
-  chips: ["Turnus 1: 16–22.01.2027", "Turnus 2: 23–29.01.2027", "8–17 lat", "od 2500 zł"],
+  chips: ["Turnus: 16–22.01.2027", "8–17 lat", "od 2500 zł"],
 };
 
 export const packages = [
@@ -102,7 +102,7 @@ export const trips: TripTile[] = [
     text: "Tydzień w górach: narty z instruktorem, a po południu Zakopane, termy i kulig.",
     img: { src: p11, alt: "Zimowisko MK SPORT w Poroninie" },
     facts: ["8–17 lat", "od 2500 zł"],
-    links: [{ label: "Poronin 2027", sub: "16–22.01 i 23–29.01", href: "/zimowiska/poronin-2027" }],
+    links: [{ label: "Poronin 2027", sub: "16–22.01.2027", href: "/zimowiska/poronin-2027" }],
   },
   {
     kind: "lato", title: "Kolonie letnie", to: "/kolonie-letnie", status: "Zapisy trwają", open: true,
@@ -119,7 +119,7 @@ export const trips: TripTile[] = [
  */
 type AgeTrip = { label: string; sub: string; href: string };
 const ageTrips = (from: number, to: number): AgeTrip[] => [
-  ...(from <= 17 ? [{ label: "Zimowisko Poronin", sub: "16–22.01 i 23–29.01", href: "/zimowiska/poronin-2027" }] : []),
+  ...(from <= 17 ? [{ label: "Zimowisko Poronin", sub: "16–22.01.2027", href: "/zimowiska/poronin-2027" }] : []),
   ...summerTrips
     .filter(() => from <= 16)
     .map((t) => ({ label: t.slug === "jaroslawiec" ? "Kolonie Jarosławiec" : "Kolonie Mazury", sub: `${t.dates.replace(".2027", "")}${to > 16 ? ", do 16 lat" : ""}`, href: `/kolonie-letnie/${t.slug}` })),
@@ -270,7 +270,7 @@ export const about = {
   ],
   documents: [
     // `v` puste: pokazuje się `fallback`. Gdy Mateusz poda numer zgłoszenia i polisę, wpisz je w `v`.
-    { t: "Zgłoszenie w Kuratorium Oświaty", v: "Zimowisko Poronin 2027: turnus 1 (16–22.01.2027) nr 159/SLA/2027-Z, turnus 2 (23–29.01.2027) nr 123/SLA/2027-Z. Zgłoszenie można sprawdzić w bazie wypoczynku na wypoczynek.mein.gov.pl.", fallback: "Każdy wyjazd zgłaszamy do Kuratorium Oświaty. Numer zgłoszenia podamy na prośbę rodzica." },
+    { t: "Zgłoszenie w Kuratorium Oświaty", v: "Zimowisko Poronin 2027 (16–22.01.2027): nr 159/SLA/2027-Z. Zgłoszenie można sprawdzić w bazie wypoczynku na wypoczynek.mein.gov.pl.", fallback: "Każdy wyjazd zgłaszamy do Kuratorium Oświaty. Numer zgłoszenia podamy na prośbę rodzica." },
     // Z certyfikatu Compensa TU S.A. VIG (PDF od Mateusza, 02.12.2026). Po `validTo` wiersz znika przy następnym buildzie: odnów gwarancję i podmień PDF.
     {
       t: "Gwarancja ubezpieczeniowa organizatora turystyki",
@@ -385,11 +385,11 @@ export const categories: Record<"zimowiska" | "kolonie", CategoryData> = {
         slug: "poronin-2027",
         title: "Zimowisko Poronin 2027",
         place: "Poronin, Tatry",
-        dates: ["16–22.01.2027", "23–29.01.2027"],
+        dates: ["16–22.01.2027"],
         age: "8–17 lat",
         ages: ["8–11", "12–14", "15–17"],
         price: "od 2500 zł",
-        status: "Turnus 1: ostatnie miejsca, turnus 2: wolne miejsca",
+        status: "Ostatnie miejsca",
         photo: 2,
         priceNote: "autokar, sprzęt, karnety i atrakcje w cenie",
       },

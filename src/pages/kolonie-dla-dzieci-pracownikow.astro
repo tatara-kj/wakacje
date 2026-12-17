@@ -52,7 +52,7 @@ const funding: { t: string; short: string; d: string; split: [Payer, number][] }
 const from = Math.min(...poronin.packages.map((p) => p.price));
 const faq = [
   { q: "Czy kolonie dla dzieci pracowników można dofinansować z ZFŚS?", a: "Tak. Wypoczynek dzieci to jedno z typowych świadczeń z Zakładowego Funduszu Świadczeń Socjalnych. O tym, kto dostaje dofinansowanie i w jakiej wysokości, decyduje regulamin funduszu w Twojej firmie. Sposób rozliczenia, także podatkowego, warto potwierdzić z księgową lub działem kadr." },
-  { q: "Na jakie wyjazdy mogą pojechać dzieci pracowników?", a: `Na kolonie letnie w Jarosławcu (${summerTrips[0]!.dates}) i na Mazurach w Ostrowie Pieckowskim (${summerTrips[1]!.dates}) oraz na zimowisko w Poroninie (${poronin.turnusy.map((t) => t.replace(/^Turnus \d: /, "")).join(" lub ")}). Wyjazd autokarem z Częstochowy.` },
+  { q: "Na jakie wyjazdy mogą pojechać dzieci pracowników?", a: `Na kolonie letnie w Jarosławcu (${summerTrips[0]!.dates}) i na Mazurach w Ostrowie Pieckowskim (${summerTrips[1]!.dates}) oraz na zimowisko w Poroninie (${poronin.terminy.join(" lub ")}). Wyjazd autokarem z Częstochowy.` },
   { q: "W jakim wieku mogą być dzieci?", a: "Zapraszamy dzieci i młodzież w wieku 8–17 lat." },
   { q: "Ile kosztuje wyjazd?", a: `Zimowisko w Poroninie kosztuje od ${from} zł za 7 dni, ceny kolonii 2027 podamy w marcu. Ofertę dla firmy przygotowujemy indywidualnie, zależnie od liczby dzieci i terminu.` },
   { q: "Kto opiekuje się dziećmi?", a: "Przez cały wyjazd dziećmi opiekuje się kadra pedagogów z doświadczeniem w pracy z dziećmi. MK SPORT zajmuje się programem, transportem i całą obsługą wyjazdu." },
@@ -65,7 +65,7 @@ const faqLd = {
 const trips = [
   ...summerTrips.map((t) => ({ title: t.title, sub: `${t.dates} · ${t.age}`, href: `/kolonie-letnie/${t.slug}`, img: photoOf(t.albumId, t.cover[0])! })),
   ...(drafts.italy ? [{ title: `${italy.title} 2027, ${italy.place}`, sub: italy.dates, href: italy.href, img: italyImg }] : []),
-  { title: "Zimowisko Poronin 2027", sub: "16–22.01 i 23–29.01.2027 · 8–17 lat", href: "/zimowiska/poronin-2027", img: photoOf("poronin", "16")! },
+  { title: "Zimowisko Poronin 2027", sub: "16–22.01.2027 · 8–17 lat", href: "/zimowiska/poronin-2027", img: photoOf("poronin", "16")! },
 ];
 ---
 <BaseLayout

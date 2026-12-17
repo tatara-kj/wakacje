@@ -45,11 +45,16 @@ const soldIdx = poronin.soldOut.findIndex(Boolean);
 const openIdx = poronin.firstOpen - 1;
 const openSeats = poronin.soldOut[openIdx] ? null : poronin.availability[openIdx]?.seats ?? null;
 const soldSeats = !summer && soldIdx >= 0 && !poronin.soldOut[openIdx]
-  ? `Turnus ${soldIdx + 1} wyprzedany. Turnus ${openIdx + 1}: ${openSeats !== null && openSeats > 0 ? seatsPlural(openSeats) : "są wolne miejsca"}`
+  ? `${poronin.names[soldIdx]} wyprzedany. ${poronin.names[openIdx]}: ${openSeats !== null && openSeats > 0 ? seatsPlural(openSeats) : "są wolne miejsca"}`
   : null;
-const lastSeats = soldSeats ?? (!summer && lastIdx >= 0 ? `Turnus ${lastIdx + 1}: ${seatsPlural(poronin.availability[lastIdx]!.seats!)}` : null);
-// Chipy w nagłówku bez terminów wyprzedanych turnusów („Turnus 1: …”).
-const heroChips = summer ? hero.chips : hero.chips.filter((c) => !poronin.soldOut.some((s, i) => s && c.startsWith(`Turnus ${i + 1}:`)));
+// Przy jednym turnusie bez nazwy, sama liczba miejsc („Zostały 3 miejsca”).
+const lastSeats = soldSeats ?? (!summer && lastIdx >= 0
+  ? poronin.turnusy.length > 1
+    ? `${poronin.names[lastIdx]}: ${seatsPlural(poronin.availability[lastIdx]!.seats!)}`
+    : seatsPlural(poronin.availability[lastIdx]!.seats!).replace(/^./, (c) => c.toUpperCase())
+  : null);
+// Chipy w nagłówku bez terminów wyprzedanych turnusów („Turnus: …”).
+const heroChips = summer ? hero.chips : hero.chips.filter((c) => !poronin.soldOut.some((s, i) => s && c.startsWith(`${poronin.names[i]}:`)));
 const field = "mt-1 w-full rounded-2xl border border-input bg-snow px-4 py-3 text-[16px] font-semibold";
 ---
 {preview && (

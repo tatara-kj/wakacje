@@ -228,7 +228,7 @@
   }
 }
 
-/* Znaczek „Turnus 1: zostały 3 miejsca” w nagłówku strony głównej: czerwony, pulsujący. */
+/* Znaczek „Turnus: zostały 3 miejsca” w nagłówku strony głównej: czerwony, pulsujący. */
 .seats-hero-crit {
   animation: seats-hero-crit 1.6s ease-in-out infinite;
 }

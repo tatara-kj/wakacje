@@ -3,7 +3,7 @@
   "kolejnosc": 1,
   "seo": {
     "title": "Zimowisko Poronin 2027 dla dzieci 8–17 lat – MK SPORT",
-    "description": "Ferie w Poroninie: narty z instruktorem, Zakopane, Gubałówka, Termy Chochołowskie i kulig. Turnusy 16–22.01 i 23–29.01.2027, od 2500 zł.",
+    "description": "Ferie w Poroninie: narty z instruktorem, Zakopane, Gubałówka, Termy Chochołowskie i kulig. Termin 16–22.01.2027, od 2500 zł.",
     "ogTitle": "Zimowisko Poronin 2027 – MK SPORT",
     "ogDescription": "Tydzień w Poroninie, wszystko w cenie. Wyjazd z Częstochowy, od 2500 zł."
   },
@@ -25,25 +25,17 @@
     }
   },
   "facts": [
-    "Turnus 1: 16–22.01.2027",
-    "Turnus 2: 23–29.01.2027",
+    "Turnus: 16–22.01.2027",
     "8–17 lat",
     "wyjazd z Częstochowy i Katowic",
     "od 2500 zł"
   ],
   "turnusy": [
     {
-      "nazwa": "Turnus 1",
+      "nazwa": "Turnus",
       "termin": "16–22.01.2027",
       "start": "2027-01-16",
       "wolne": 3,
-      "wszystkie": null
-    },
-    {
-      "nazwa": "Turnus 2",
-      "termin": "23–29.01.2027",
-      "start": "2027-01-23",
-      "wolne": 14,
       "wszystkie": null
     }
   ],
@@ -233,7 +225,7 @@
   "faq": [
     {
       "q": "Czy wyjazd jest zgłoszony do Kuratorium Oświaty?",
-      "a": "Tak. Turnus 1 (16–22.01.2027) ma numer zgłoszenia 159/SLA/2027-Z, a turnus 2 (23–29.01.2027) numer 123/SLA/2027-Z. Zgłoszenie można sprawdzić w bazie wypoczynku na wypoczynek.mein.gov.pl."
+      "a": "Tak. Turnus 16–22.01.2027 ma numer zgłoszenia 159/SLA/2027-Z. Zgłoszenie można sprawdzić w bazie wypoczynku na wypoczynek.mein.gov.pl."
     },
     {
       "q": "Czy dziecko musi umieć jeździć na nartach?",

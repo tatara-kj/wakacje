@@ -181,9 +181,14 @@ const faqLd = {
           <label class="text-sm font-semibold text-muted-foreground">Wiek dziecka
             <select name="Wiek dziecka" class={field}>{d.form.ages.map((a) => <option>{a}</option>)}</select>
           </label>
-          <label class="text-sm font-semibold text-muted-foreground sm:col-span-2">Turnus
-            <select name="Turnus" class={field}>{d.turnusy.map((t, i) => <option selected={i + 1 === d.firstOpen}>{d.soldOut[i] ? `${t} (lista rezerwowa)` : t}</option>)}<option>Jeszcze nie wiem</option></select>
-          </label>
+          {d.turnusy.length > 1 ? (
+            <label class="text-sm font-semibold text-muted-foreground sm:col-span-2">Turnus
+              <select name="Turnus" class={field}>{d.turnusy.map((t, i) => <option selected={i + 1 === d.firstOpen}>{d.soldOut[i] ? `${t} (lista rezerwowa)` : t}</option>)}<option>Jeszcze nie wiem</option></select>
+            </label>
+          ) : (
+            /* Jeden turnus: bez wyboru, termin idzie w zgłoszeniu ukrytym polem. */
+            <input type="hidden" name="Turnus" value={d.terminy[0]} />
+          )}
           <fieldset class="sm:col-span-2">
             <legend class="text-sm font-semibold text-muted-foreground">Jak dziecko jeździ na nartach?</legend>
             <div class="mt-2 flex flex-wrap gap-2">

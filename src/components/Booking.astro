@@ -19,11 +19,20 @@ const per = (d.packageDetails[0]?.per ?? "").replace(/^\/\s*/, "za ");
 ---
 <div class="rounded-photo border border-border bg-background p-6 shadow-lg" data-booking data-trip={d.slug}>
   <p class="font-display text-sm font-bold text-primary">{d.title}</p>
-  <label class="mt-4 block text-sm font-semibold text-muted-foreground">Turnus
-    <select class={field} data-booking-turnus>
-      {d.turnusy.map((t, i) => <option value={i + 1} selected={i + 1 === d.firstOpen}>{d.soldOut[i] ? `${t} (lista rezerwowa)` : t}</option>)}
-    </select>
-  </label>
+  {d.turnusy.length > 1 ? (
+    <label class="mt-4 block text-sm font-semibold text-muted-foreground">Turnus
+      <select class={field} data-booking-turnus>
+        {d.turnusy.map((t, i) => <option value={i + 1} selected={i + 1 === d.firstOpen}>{d.soldOut[i] ? `${t} (lista rezerwowa)` : t}</option>)}
+      </select>
+    </label>
+  ) : (
+    /* Jeden turnus: bez wyboru, sam termin. Ukryte pole trzyma numer turnusu dla linku i licznika miejsc. */
+    <div class="mt-4">
+      <p class="text-sm font-semibold text-muted-foreground">{d.names[0]}</p>
+      <p class="mt-1 font-display text-lg font-bold">{d.terminy[0]}</p>
+      <input type="hidden" value="1" data-booking-turnus />
+    </div>
+  )}
   <SeatsMeter class="mt-3" trip={d} />
   <fieldset class="mt-4">
     <legend class="text-sm font-semibold text-muted-foreground">Pakiet</legend>
@@ -48,7 +57,7 @@ const per = (d.packageDetails[0]?.per ?? "").replace(/^\/\s*/, "za ");
 <script>
   import { signupHref } from "@/data/links";
   document.querySelectorAll<HTMLElement>("[data-booking]").forEach((box) => {
-    const turnus = box.querySelector<HTMLSelectElement>("[data-booking-turnus]")!;
+    const turnus = box.querySelector<HTMLSelectElement | HTMLInputElement>("[data-booking-turnus]")!;
     const price = box.querySelector<HTMLElement>("[data-booking-price]")!;
     const link = box.querySelector<HTMLAnchorElement>("[data-booking-link]")!;
     const update = () => {

@@ -84,6 +84,10 @@ function build(slug: string, P: WinterJson, reviews: Review[]) {
     hero: [pic(P.hero.glowne), pic(P.hero.boczne1), pic(P.hero.boczne2)],
     facts: P.facts,
     turnusy: P.turnusy.map((t) => `${t.nazwa}: ${t.termin}`),
+    /** Nazwy turnusów z panelu („Turnus” przy jednym, „Turnus 1”, „Turnus 2” przy kilku). */
+    names: P.turnusy.map((t) => t.nazwa),
+    /** Same terminy turnusów, np. „16–22.01.2027”. */
+    terminy: P.turnusy.map((t) => t.termin),
     /** Wolne miejsca: tylko prawdziwe liczby od Mateusza. null = nie pokazujemy. 10 i mniej = boks „Ostatnie miejsca”. */
     availability: P.turnusy.map((t) => ({ start: t.start ?? "", seats: t.wolne ?? null, total: t.wszystkie ?? null })),
     /** Turnus z 0 wolnych miejsc = wyprzedany: nie promujemy go, w formularzach zostaje jako lista rezerwowa. */
