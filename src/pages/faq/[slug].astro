@@ -91,7 +91,7 @@ const title = `${a.title} – Dla rodziców | MK SPORT`;
                               <span class="min-w-0 flex-1">
                                 <span class="block font-display text-lg font-bold leading-snug group-hover:text-primary">{f.t}</span>
                                 <span class="mt-1 block text-[15px] text-muted-foreground">{f.d}</span>
-                                <span class="mt-2 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">{f.sign}</span>
+                                <span class="mt-2 flex flex-wrap gap-1.5">{[f.sign].flat().map((x) => <span class="inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">{x}</span>)}</span>
                               </span>
                               <span class="mt-2.5 hidden shrink-0 items-center gap-1 font-display text-[15px] font-bold text-primary sm:inline-flex">Pobierz <Icon name="arrow-right" class="h-4 w-4 rotate-90" /></span>
                             </a>
